@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '5e83c77f';</script>
-  <script src="/config.js?v=5e83c77f"></script>
+  <script>window.NIDD_V = '7c5dbc4d';</script>
+  <script src="/config.js?v=7c5dbc4d"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -5205,6 +5205,7 @@ var ACT = {
     if ((S.boot.settings || {}).gym) call('machineConfirm', { exId: id }, { quiet: true }).then(function (r) { S.gymM = r.machines; }).catch(function () {});
     ACT.pickEx({ dataset: { id: id } });
   },
+  hKeyCopy: function () { try { navigator.clipboard.writeText(S.hKey || ''); toast('نسخناه'); } catch (x) { toast('حدد النص وانسخه'); } },
   hcHide: function () { LS.set('hcHide', 1); render(); },
   hLink: function () {
     var os = devOS(), cfg = S.boot.config || {};
@@ -5213,7 +5214,9 @@ var ACT = {
       if (os === 'ios' || (os === 'other' && cfg.hShortcut)) {
         // الاختصار يطلب المفتاح أول مرة: ننسخه للحافظة ونفتح إضافة الاختصار مباشرة
         try { navigator.clipboard.writeText(r.key); } catch (x) {}
-        S.hKey = r.key; render(); location.href = cfg.hShortcut;
+        S.hKey = r.key; render();
+        if (!cfg.hShortcut) { openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">مفتاح الربط</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut">انسخه والصقه في خانة key في الاختصار. لا ترسله لأحد.</p><textarea readonly rows="3" dir="ltr" style="width:100%;font-size:12px" onclick="this.select()">' + esc(r.key) + '</textarea><button class="btn sm" data-act="hKeyCopy">' + ic('copy') + ' انسخ المفتاح</button></div>'); return; }
+        location.href = cfg.hShortcut;
         toast('نسخنا مفتاح الربط. الصقه لما يطلبه الاختصار');
       } else {
         S.hKey = null; render();

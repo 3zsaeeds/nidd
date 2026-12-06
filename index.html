@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'c94fb639';</script>
-  <script src="/config.js?v=c94fb639"></script>
+  <script>window.NIDD_V = '09fdc5bb';</script>
+  <script src="/config.js?v=09fdc5bb"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -900,6 +900,83 @@ body[data-th="bold"] .v-home .wk-d.w-done .wk-c,body[data-th="volt"] .v-home .wk
 .dv-brands{display:flex;flex-wrap:wrap;gap:8px}
 /* H2: نص البروتين ما يركب على الحلقة */
 .v-home .v-tile .vt-s{padding-left:34px}
+/* ===================== v3.5: الكوتش وصوّر الجهاز ===================== */
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-b{appearance:none;display:flex;align-items:center;gap:8px;text-align:right;font:inherit;color:inherit;padding:10px 12px}.co-b>.ti{font-size:22px;color:var(--acc-tx)}.co-b .grow{display:flex;flex-direction:column}
+.co-list{display:flex;flex-direction:column;gap:8px;padding-bottom:84px}
+.co-m{max-width:86%;padding:10px 12px;border-radius:16px;line-height:1.7;font-size:15px}
+.co-m.u{align-self:flex-start;background:var(--acc-bg);color:var(--fg);border-bottom-right-radius:4px}
+.co-m.a{align-self:flex-end;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.co-m.wait{display:flex;gap:5px}.co-m.wait i{width:7px;height:7px;border-radius:4px;background:var(--mut);animation:coDot 1s infinite}.co-m.wait i:nth-child(2){animation-delay:.15s}.co-m.wait i:nth-child(3){animation-delay:.3s}
+@keyframes coDot{0%,100%{opacity:.3}50%{opacity:1}}
+.co-sug{flex-wrap:wrap}
+.co-in{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:8px 0}
+.co-in textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:16px;border:1px solid var(--bd2);background:var(--card);color:var(--fg);font:inherit;padding:11px 12px}
+.co-send{appearance:none;width:46px;height:46px;border-radius:23px;border:0;background:var(--btn);color:var(--on-acc);font-size:20px;display:flex;align-items:center;justify-content:center}
+.co-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.co-ok h2{margin:0}
+.co-wk{line-height:1.9;font-size:15px}
+.ph-btn{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--acc-bg);border:1px solid var(--acc-bd);border-radius:14px;padding:11px 12px;color:var(--fg);font:inherit;margin:0 0 8px}
+.ph-btn>.ti:first-child{font-size:22px;color:var(--acc-tx)}.ph-btn .grow{display:flex;flex-direction:column}
+/* ===================== v3.5: جدول الأكل ===================== */
+.fd-h{padding:12px 14px}.fd-k{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.fd-k b{display:block;font-size:20px}.fd-k span{font-size:12px;color:var(--mut)}
+.fd-m{display:flex;flex-direction:column;gap:6px}.fd-kind{font-size:11px;font-weight:600;color:var(--acc-tx);background:var(--acc-bg);border-radius:999px;padding:2px 7px;vertical-align:middle}
+.fd-t{display:flex;flex-direction:column;font-size:12.5px}
+.fd-r{display:grid;grid-template-columns:minmax(0,2.2fr) 0.9fr 0.8fr 0.55fr 0.55fr 0.55fr 26px;gap:4px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+.fd-r>span:not(.fd-n){text-align:center}.fd-r.h{color:var(--mut);font-size:11.5px}.fd-r.tot{font-weight:700;border-bottom:0}
+.fd-n{display:flex;flex-direction:column}.fd-n small{color:var(--mut);font-size:11.5px}
+.fd-x{appearance:none;width:24px;height:24px;border-radius:12px;border:1px solid var(--bd2);background:none;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0}
+.fd-note{font-size:12.5px;color:var(--ok-tx);background:var(--ok-bg);border-radius:10px;padding:6px 10px}
+.fd-day{display:flex;flex-direction:column;gap:2px;padding:12px 14px}.fd-tips{margin:10px 0 0;padding-inline-start:18px;line-height:1.8;font-size:14px}
+.adh{display:flex;flex-direction:column;gap:8px;padding:12px 14px}.tc-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* ===================== v3.5: نِدّ البيت ===================== */
+.yt-b{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:999px;background:var(--bad-bg);color:var(--bad-tx);font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--bad-bd)}
+.yt-b .ti{font-size:18px}
+.hs{display:flex;flex-direction:column;gap:10px}.hs-safe{display:flex;gap:8px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-tx);border-radius:12px;padding:10px 12px;font-size:14px}
+.hs-ex{display:flex;flex-direction:column;gap:6px}.hs-ex.done{opacity:.6}.hs-ex .ck{width:40px;height:40px}
+.hs-dose{font-size:15px;color:var(--fg2)}.hs-log{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hs-in{width:58px;height:42px;border-radius:10px;border:1px solid var(--bd2);background:var(--card2);color:var(--fg);text-align:center;font:inherit;font-size:16px}
+.hs-emom{display:flex;flex-direction:column;align-items:center;gap:2px}.hs-big{font-size:44px;font-weight:800}
+.ob-opt.lock{opacity:.55}
+body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-height:58px}body.bigf .hs-dose{font-size:18px}body.bigf .yt-b{font-size:16px;padding:10px 14px}body.bigf .tc-title{font-size:30px}
+/* ===================== v3.5: بطاقة نِدّ ===================== */
+/* CARD-FIXED: ألوان البطاقة ثابتة بكل الأنماط (مثل الشعار)، لأنها هوية المستوى (قرارات 6 ديسمبر) */
+.nc{--nc1:#FFF4C8;--nc2:#E8B53A;--nc3:#B8860B;--ncink:#2A1A00;--ncav:#4A3000;--ncavt:#FFF4D6;--ncglow:rgba(255,200,60,.55)}
+.nc.bronze{--nc1:#E9C2A0;--nc2:#B07040;--nc3:#7A4A26;--ncink:#2B1608;--ncav:#4A2A14;--ncavt:#F6E1CC;--ncglow:rgba(176,112,64,.35)}
+.nc.silver{--nc1:#F4F6FA;--nc2:#BFC6D2;--nc3:#8E97A6;--ncink:#1E2430;--ncav:#3A4252;--ncavt:#F1F3F8;--ncglow:rgba(200,210,230,.45)}
+.nc.special{--nc1:#F6C8FF;--nc2:#BDE7FF;--nc3:#FFE7A8;--ncink:#2A0F5C;--ncav:#5B2BD9;--ncavt:#FFF3C4;--ncglow:rgba(160,120,255,.6)}
+.nc.ramadan{--nc1:#2E7D5B;--nc2:#14533A;--nc3:#0B3A28;--ncink:#F2D88A;--ncav:#0F4A33;--ncavt:#F2D88A;--ncglow:rgba(242,216,138,.4)}
+.nc-page{position:relative;min-height:100vh;display:flex;flex-direction:column;gap:14px;padding-bottom:30px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.06),transparent 60%),repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,255,255,.05) 0 6deg,transparent 6deg 18deg)}
+.nc-head{display:flex;align-items:flex-start;gap:10px}.nc-head h2{margin:0;font-size:26px}.nc-sub{color:var(--yel-tx);font-size:15px}
+.nc-stage{perspective:1400px;display:flex;justify-content:center;padding:8px 0}
+.nc{width:min(86vw,340px);aspect-ratio:7/10;position:relative;cursor:pointer}
+.nc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.nc.back .nc-in{transform:rotateY(180deg)}
+.nc-f{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.nc-front{background:linear-gradient(135deg,var(--nc1),var(--nc2) 50%,var(--nc3));color:var(--ncink);box-shadow:0 0 60px var(--ncglow);padding:22px 18px;display:flex;flex-direction:column;align-items:center}
+.nc-front::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 10px,transparent 10px 20px),repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 10px,transparent 10px 20px);pointer-events:none}
+.nc.special .nc-front{background:linear-gradient(calc(135deg + var(--tilt,0deg)),#F6C8FF,#BDE7FF 35%,#FFF3C4 65%,#F6C8FF);animation:ncHue 6s linear infinite}
+@keyframes ncHue{to{filter:hue-rotate(360deg)}}
+.nc.ramadan .nc-front::after{background:radial-gradient(circle,rgba(242,216,138,.18) 0 9px,transparent 10px) 0 0/34px 34px}
+.nc-backf{transform:rotateY(180deg);background:linear-gradient(135deg,#1A1538,#0E0B22);border:3px solid var(--nc2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#F2D88A;box-shadow:0 0 50px var(--ncglow)}
+.nc-backf b{font-size:26px}.nc-backf span:last-child{color:#B8B4D6}
+.nc.back{animation:ncShake 1.6s ease-in-out infinite}@keyframes ncShake{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-2deg)}95%{transform:rotate(2deg)}}
+.nc-shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.nc.flip .nc-shine{animation:ncShine 1.6s .5s ease-out 1}@keyframes ncShine{to{transform:translateX(120%)}}
+.nc-top{display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between}
+.nc-av{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--ncav),#000 140%);border:5px solid var(--nc1);box-shadow:0 0 0 3px var(--nc3);display:flex;align-items:center;justify-content:center}
+.nc-av span{font-size:clamp(54px,18vw,86px);font-weight:800;color:var(--ncavt);line-height:1}
+.nc-r{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.nc-o{font-size:clamp(46px,15vw,66px);font-weight:900;line-height:1;font-family:Cairo,inherit;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.nc-t{font-weight:800;font-size:17px}.nc-line{display:block;width:70%;height:2px;background:currentColor;opacity:.35;margin:4px 0}.nc-line.w{width:80%;margin:6px 0}
+.nc-d{font-size:13px;font-weight:800;background:var(--ncink);color:var(--nc1);border-radius:999px;padding:1px 10px;opacity:0;transition:opacity .4s 1.4s}.nc.done .nc-d{opacity:1}
+.nc-m{font-size:13px;opacity:.7;margin-top:8px}.nc-n{font-size:clamp(24px,8vw,32px);font-weight:900}
+.nc-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;width:85%;text-align:center;position:relative;z-index:1}
+.nc-s b{display:block;font-size:22px;font-weight:900}.nc-s span{font-size:13px;font-weight:700;display:inline-flex;gap:3px;align-items:center}.nc-s .ti{font-size:14px}
+.nc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:0;animation:ncIn .5s 1.6s forwards}@keyframes ncIn{to{opacity:1}}
+.nc-tip{font-size:14px}.nc-tip b{color:var(--yel-tx)}.nc-g{font-weight:800;color:var(--ok-tx)}
+.nc-row{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;color:inherit;padding:10px 12px}.nc-row .grow{display:flex;flex-direction:column}
+.nc-mini{width:42px;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FFF4C8,#E8B53A 50%,#B8860B);color:#2A1A00}
+.nc-row.bronze .nc-mini{background:linear-gradient(135deg,#E9C2A0,#B07040 50%,#7A4A26);color:#2B1608}.nc-row.silver .nc-mini{background:linear-gradient(135deg,#F4F6FA,#BFC6D2 50%,#8E97A6);color:#1E2430}.nc-row.special .nc-mini{background:linear-gradient(135deg,#F6C8FF,#BDE7FF,#FFF3C4);color:#2A0F5C}
 </style>
 
 </head>
@@ -1738,6 +1815,475 @@ var Calc = (function () {
   };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;
+/**
+ * v3.5 (ج): جدول الأكل. خطة جاهزة، مو تسجيل.
+ * القيم من «جدول أكل نِدّ — مثال.pdf» (تقريبية). كل مكوّن: مرجع (جرام، سعرات، بروتين، كارب، دهون)، ومقياس البيت، والمجموعات للاستبعاد.
+ * كل وصفة: مكوّنات ثابتة، ومكوّن مرن (f) يتعدّل لين توصل سعرات الوجبة لهدفها، والمكوّن الأساسي (m) للبروتين. الزيت سطر مستقل.
+ */
+var Food = (function () {
+  // [الاسم، جرام المرجع، سعرات، بروتين، كارب، دهون، المقياس، جرام المقياس، المجموعات]
+  var U = {
+    cup: ['كوب', 'كوبين', 'أكواب'], pc: ['حبة', 'حبتين', 'حبات'], tsp: ['ملعقة صغيرة', 'ملعقتين صغار', 'ملاعق صغار'], tbsp: ['ملعقة كبيرة', 'ملعقتين كبار', 'ملاعق كبار'],
+    loaf: ['رغيف', 'رغيفين', 'أرغفة'], slice: ['شريحة', 'شريحتين', 'شرائح'], palm: ['قطعة بحجم الكف', 'قطعتين بحجم الكف', 'قطع بحجم الكف'],
+    can: ['علبة', 'علبتين', 'علب'], plate: ['صحن', 'صحنين', 'صحون'], scoop: ['سكوب', 'سكوبين', 'سكوبات'], date: ['تمرة', 'تمرتين', 'تمرات'],
+    white: ['بياض حبة', 'بياض حبتين', 'بياض حبات'], bar: ['لوح', 'لوحين', 'ألواح'], piece: ['قطعة صغيرة', 'قطعتين صغار', 'قطع صغار'], tamees: ['تميسة', 'تميستين', 'تميسات']
+  };
+  var F = {
+    fava: ['فول مدمس', 170, 187, 13, 33, 1, 'cup', 170, ['legume']],
+    egg: ['بيض كامل', 100, 143, 13, 1, 10, 'pc', 50, ['egg']],
+    eggw: ['بياض بيض', 99, 51, 11, 1, 0, 'white', 33, ['egg']],
+    oil: ['زيت (طبخ أو سلطة)', 5, 40, 0, 0, 5, 'tsp', 5, ['oil']],
+    salad: ['سلطة خضار', 150, 38, 2, 8, 0, 'plate', 150, ['veg']],
+    tamees: ['خبز تميس', 50, 138, 5, 28, 1, 'tamees', 200, ['gluten']],
+    tomsauce: ['صلصة طماطم', 120, 36, 2, 7, 0, 'cup', 240, ['veg']],
+    toast: ['توست بر', 90, 225, 11, 39, 3, 'slice', 30, ['gluten']],
+    whey: ['بروتين واي', 30, 120, 24, 3, 2, 'scoop', 30, ['dairy']],
+    milk: ['حليب قليل الدسم', 240, 101, 8, 12, 2, 'cup', 240, ['dairy']],
+    banana: ['موز', 120, 107, 1, 28, 0, 'pc', 120, ['fruit']],
+    oats: ['شوفان (ني)', 60, 233, 10, 40, 4, 'cup', 80, ['grain']],
+    gyog: ['زبادي يوناني خالي الدسم', 170, 100, 17, 6, 1, 'can', 170, ['dairy']],
+    dates: ['تمر', 30, 85, 1, 23, 0, 'date', 10, ['fruit']],
+    almond: ['لوز', 15, 87, 3, 3, 8, 'pc', 1.25, ['nuts']],
+    cottage: ['جبن قريش قليل الدسم', 110, 89, 12, 5, 3, 'cup', 220, ['dairy']],
+    avocado: ['أفوكادو', 40, 64, 1, 3, 6, 'pc', 160, ['fruit']],
+    labneh: ['لبنة قليلة الدسم', 40, 56, 3, 2, 4, 'tbsp', 20, ['dairy']],
+    arab: ['خبز عربي بر', 60, 156, 6, 33, 2, 'loaf', 60, ['gluten']],
+    turkey: ['شرائح ديك رومي', 100, 104, 17, 4, 2, 'slice', 20, ['poultry']],
+    cslice: ['جبن شرائح لايت', 20, 46, 4, 1, 3, 'slice', 20, ['dairy']],
+    tortilla: ['خبز تورتيلا بر', 90, 261, 7, 43, 6, 'loaf', 60, ['gluten']],
+    chicken: ['صدر دجاج مشوي', 160, 264, 50, 0, 6, 'palm', 120, ['poultry']],
+    hummus: ['حمص بالطحينة', 30, 50, 2, 4, 3, 'tbsp', 15, ['legume']],
+    rice: ['رز بسمتي مطبوخ', 250, 325, 7, 70, 1, 'cup', 160, ['grain']],
+    lamb: ['لحم غنم بدون شحم', 170, 391, 44, 0, 24, 'palm', 100, ['red']],
+    laban: ['لبن قليل الدسم', 240, 96, 8, 12, 2, 'cup', 240, ['dairy']],
+    jareesh: ['جريش مطبوخ', 430, 357, 13, 80, 1, 'cup', 170, ['grain', 'dairy']],
+    hammour: ['سمك هامور مشوي', 220, 260, 53, 0, 3, 'palm', 125, ['fish']],
+    mince: ['لحم مفروم قليل الدسم (مطبوخ)', 150, 326, 39, 0, 18, 'palm', 100, ['red']],
+    pasta: ['مكرونة مطبوخة', 170, 269, 10, 53, 2, 'cup', 140, ['gluten']],
+    sveg: ['خضار سوتيه', 150, 53, 3, 9, 1, 'plate', 150, ['veg']],
+    sweetpot: ['بطاطا حلوة مشوية', 390, 351, 8, 82, 1, 'pc', 156, ['starch']],
+    thigh: ['فخذ دجاج بدون جلد', 160, 334, 42, 0, 18, 'palm', 128, ['poultry']],
+    steak: ['ستيك لحم قليل الدهن', 170, 340, 49, 0, 15, 'palm', 113, ['red']],
+    potato: ['بطاطس مسلوقة', 370, 322, 7, 74, 0, 'pc', 150, ['starch']],
+    shrimp: ['روبيان مطبوخ', 220, 218, 53, 0, 1, 'palm', 125, ['fish']],
+    brice: ['رز بني مطبوخ', 370, 414, 9, 87, 3, 'cup', 185, ['grain']],
+    quinoa: ['كينوا مطبوخة', 290, 348, 13, 61, 6, 'cup', 190, ['grain']],
+    saleeg: ['سليق (تقريبي)', 330, 462, 12, 66, 17, 'cup', 190, ['grain', 'dairy']],
+    tuna: ['تونة بالماء (مصفّاة)', 120, 139, 31, 0, 1, 'can', 120, ['fish']],
+    salmon: ['سلمون مشوي', 170, 350, 37, 0, 20, 'palm', 135, ['fish']],
+    lentil: ['عدس مطبوخ', 270, 313, 24, 54, 1, 'cup', 215, ['legume']],
+    apple: ['تفاح', 180, 94, 0, 25, 0, 'pc', 180, ['fruit']],
+    pbar: ['لوح بروتين', 60, 200, 20, 20, 7, 'bar', 60, ['dairy']],
+    straw: ['فراولة', 150, 48, 1, 12, 0, 'cup', 150, ['fruit']],
+    popcorn: ['فشار بدون زبدة', 24, 93, 3, 19, 1, 'cup', 8, ['grain']],
+    orange: ['برتقال', 150, 71, 1, 18, 0, 'pc', 150, ['fruit']],
+    sweet: ['حلى (قطعة صغيرة)', 60, 210, 3, 27, 10, 'piece', 60, ['sweets']],
+    soup: ['شوربة شوفان أو عدس', 250, 150, 8, 23, 3, 'plate', 250, ['grain', 'legume']],
+    pb: ['زبدة فول سوداني', 16, 94, 4, 3, 8, 'tbsp', 16, ['nuts']]
+  };
+  // المجموعات اللي يقدر يستبعدها كاملة (الإعدادات ← «ما آكله»)
+  var GROUPS = [['veg', 'الخضار'], ['fish', 'السمك والروبيان'], ['dairy', 'الألبان'], ['red', 'اللحم الأحمر'], ['poultry', 'الدجاج والديك الرومي'], ['egg', 'البيض'], ['gluten', 'الخبز والقمح'], ['nuts', 'المكسرات'], ['legume', 'البقوليات']];
+  // تقسيم اليوم (الخطة: الفطور 23%، الغدا 34%، العشا 25%، وسناكين كل واحد 9%)
+  var MEALS = [['b', 'الفطور', 0.23], ['s1', 'سناك', 0.09], ['l', 'الغدا', 0.34], ['s2', 'سناك', 0.09], ['d', 'العشا', 0.25]];
+  // الوصفات: [id، الوجبة، الاسم، النوع (sa سعودي / dy يومي / in عالمي)، [[مكوّن، جرام، دور]]] الدور: m أساسي، f مرن، o زيت
+  var R = [
+    ['b1', 'b', 'فول وبيض وتميس', 'sa', [['fava', 170, 'm'], ['egg', 100], ['oil', 5, 'o'], ['salad', 100], ['tamees', 50, 'f']]],
+    ['b2', 'b', 'شكشوكة وتوست', 'sa', [['egg', 100, 'm'], ['eggw', 99], ['tomsauce', 120], ['oil', 9, 'o'], ['toast', 90, 'f']]],
+    ['b3', 'b', 'شوفان بالبروتين والموز', 'dy', [['whey', 30, 'm'], ['milk', 240], ['banana', 60], ['oats', 60, 'f']]],
+    ['b4', 'b', 'زبادي يوناني بالشوفان والتمر', 'dy', [['gyog', 340, 'm'], ['dates', 20], ['almond', 15], ['oats', 40, 'f']]],
+    ['b5', 'b', 'بيض مسلوق وجبن قريش وتوست', 'dy', [['egg', 100, 'm'], ['eggw', 66], ['cottage', 110], ['salad', 100], ['toast', 90, 'f']]],
+    ['b6', 'b', 'توست بالأفوكادو والبيض', 'in', [['egg', 100, 'm'], ['eggw', 66], ['avocado', 40], ['toast', 90, 'f']]],
+    ['b7', 'b', 'لبنة وبيض وخبز بر', 'sa', [['labneh', 40], ['egg', 100, 'm'], ['eggw', 66], ['salad', 100], ['oil', 5, 'o'], ['arab', 75, 'f']]],
+    ['b8', 'b', 'بانكيك شوفان بالبروتين', 'in', [['whey', 30, 'm'], ['eggw', 99], ['banana', 60], ['oil', 5, 'o'], ['oats', 60, 'f']]],
+    ['b9', 'b', 'راب ديك رومي وجبن', 'in', [['turkey', 100, 'm'], ['cslice', 20], ['salad', 100], ['tortilla', 105, 'f']]],
+    ['b10', 'b', 'ساندويتش دجاج بالحمص', 'dy', [['chicken', 90, 'm'], ['hummus', 30], ['salad', 100], ['toast', 120, 'f']]],
+    ['l1', 'l', 'كبسة دجاج', 'sa', [['chicken', 160, 'm'], ['salad', 150], ['oil', 14, 'o'], ['rice', 250, 'f']]],
+    ['l2', 'l', 'كبسة لحم', 'sa', [['lamb', 170, 'm'], ['salad', 150], ['oil', 9, 'o'], ['rice', 190, 'f']]],
+    ['l3', 'l', 'جريش بالدجاج', 'sa', [['chicken', 140, 'm'], ['laban', 120], ['salad', 150], ['oil', 9, 'o'], ['jareesh', 430, 'f']]],
+    ['l4', 'l', 'سمك مشوي ورز', 'sa', [['hammour', 220, 'm'], ['oil', 9, 'o'], ['salad', 150], ['rice', 290, 'f']]],
+    ['l5', 'l', 'مكرونة باللحم المفروم', 'in', [['mince', 150, 'm'], ['tomsauce', 120], ['salad', 150], ['oil', 9, 'o'], ['pasta', 170, 'f']]],
+    ['l6', 'l', 'دجاج مع بطاطا حلوة', 'dy', [['chicken', 160, 'm'], ['sveg', 150], ['oil', 9, 'o'], ['sweetpot', 390, 'f']]],
+    ['l7', 'l', 'مندي دجاج', 'sa', [['thigh', 160, 'm'], ['oil', 9, 'o'], ['salad', 150], ['rice', 230, 'f']]],
+    ['l8', 'l', 'ستيك مع بطاطس وخضار', 'in', [['steak', 170, 'm'], ['sveg', 150], ['oil', 5, 'o'], ['potato', 370, 'f']]],
+    ['l9', 'l', 'روبيان مع رز بني', 'in', [['shrimp', 220, 'm'], ['oil', 9, 'o'], ['salad', 150], ['brice', 370, 'f']]],
+    ['l10', 'l', 'دجاج مع كينوا وخضار', 'in', [['chicken', 160, 'm'], ['sveg', 150], ['oil', 9, 'o'], ['quinoa', 290, 'f']]],
+    ['l11', 'l', 'برياني دجاج', 'dy', [['chicken', 160, 'm'], ['oil', 14, 'o'], ['salad', 150], ['gyog', 100], ['rice', 210, 'f']]],
+    ['l12', 'l', 'سليق بالدجاج', 'sa', [['chicken', 150, 'm'], ['salad', 150], ['saleeg', 330, 'f']]],
+    ['d1', 'd', 'تونة وسلطة وتوست', 'dy', [['tuna', 120, 'm'], ['salad', 150], ['oil', 9, 'o'], ['toast', 120, 'f']]],
+    ['d2', 'd', 'دجاج مشوي مع خضار وبطاطس', 'dy', [['chicken', 120, 'm'], ['sveg', 150], ['oil', 9, 'o'], ['potato', 250, 'f']]],
+    ['d3', 'd', 'شاورما دجاج بيتية', 'sa', [['chicken', 120, 'm'], ['hummus', 30], ['salad', 100], ['oil', 5, 'o'], ['arab', 90, 'f']]],
+    ['d4', 'd', 'بيض وجبن قريش وتوست', 'dy', [['egg', 100, 'm'], ['eggw', 66], ['cottage', 110], ['salad', 100], ['toast', 90, 'f']]],
+    ['d5', 'd', 'سلمون مع رز وسلطة', 'in', [['salmon', 170, 'm'], ['salad', 150], ['oil', 5, 'o'], ['rice', 90, 'f']]],
+    ['d6', 'd', 'كفتة مشوية وخبز وسلطة', 'sa', [['mince', 140, 'm'], ['salad', 150], ['oil', 5, 'o'], ['arab', 60, 'f']]],
+    ['d7', 'd', 'شوربة عدس ودجاج وسلطة', 'sa', [['chicken', 100, 'm'], ['salad', 150], ['oil', 5, 'o'], ['lentil', 270, 'f']]],
+    ['d8', 'd', 'راب دجاج بالجبن', 'in', [['chicken', 120, 'm'], ['cslice', 20], ['salad', 100], ['tortilla', 90, 'f']]],
+    ['d9', 'd', 'روبيان مع خضار وخبز', 'in', [['shrimp', 180, 'm'], ['sveg', 150], ['oil', 9, 'o'], ['arab', 90, 'f']]],
+    ['d10', 'd', 'أومليت خضار وتوست', 'in', [['egg', 150, 'm'], ['eggw', 66], ['sveg', 150], ['oil', 5, 'o'], ['toast', 90, 'f']]],
+    ['s1', 's', 'زبادي يوناني وتمرتين ولوز', 'sa', [['gyog', 170, 'm'], ['dates', 20, 'f'], ['almond', 8]]],
+    ['s2', 's', 'سكوب واي وموزة صغيرة', 'dy', [['whey', 30, 'm'], ['banana', 90, 'f']]],
+    ['s3', 's', 'جبن قريش وتوست', 'dy', [['cottage', 110, 'm'], ['toast', 30, 'f'], ['salad', 100]]],
+    ['s4', 's', '3 تمرات وكوب لبن', 'sa', [['dates', 30, 'f'], ['laban', 240, 'm']]],
+    ['s5', 's', 'بيضتين مسلوقة وتفاحة', 'dy', [['egg', 100, 'm'], ['apple', 100, 'f']]],
+    ['s6', 's', 'حمص وخضار', 'sa', [['hummus', 60, 'm'], ['salad', 150], ['toast', 30, 'f']]],
+    ['s7', 's', 'لوح بروتين', 'dy', [['pbar', 60, 'm']]],
+    ['s8', 's', 'زبادي يوناني بالفراولة', 'in', [['gyog', 170, 'm'], ['straw', 150, 'f'], ['almond', 10]]],
+    ['s9', 's', 'فشار وكوب لبن', 'dy', [['popcorn', 24, 'f'], ['laban', 240, 'm']]],
+    ['s10', 's', 'برتقالة وجبن لايت', 'dy', [['orange', 150, 'f'], ['cslice', 40, 'm']]],
+    ['s11', 's', 'توست بالديك الرومي', 'in', [['toast', 30, 'f'], ['turkey', 60, 'm'], ['cslice', 20]]]
+  ];
+  var RECIPES = {}; R.forEach(function (r) { RECIPES[r[0]] = { id: r[0], meal: r[1], name: r[2], kind: r[3], items: r[4].map(function (x) { return { f: x[0], g: x[1], role: x[2] || '' }; }) }; });
+  // «عندي ظرف»: أيام كاملة من المثال (تتعدّل على سعراتك) ونصايح
+  var SIT = {
+    feast: { name: 'عزيمة أو زواج', sub: 'يوم كامل فيه عزيمة بالليل', meals: [
+      ['الفطور (خفيف)', [['egg', 100, 'm'], ['eggw', 99], ['salad', 100], ['toast', 60, 'f']]],
+      ['الغدا (خفيف)', [['chicken', 200, 'm'], ['salad', 150], ['oil', 9, 'o']]],
+      ['سناك العصر', [['whey', 30, 'm'], ['apple', 180, 'f']]],
+      ['سفرة العزيمة', [['lamb', 220, 'm'], ['rice', 240, 'f'], ['oil', 9, 'o'], ['salad', 150], ['dates', 30], ['sweet', 60]]]],
+      tips: ['خفّف الفطور والغدا من بدري، عشان يبقى لك مكان في السفرة.', 'في السفرة: ابدأ باللحم والسلطة، وبعدها الرز.', 'الحلى قطعة صغيرة وحدة، والقهوة بدون سكر.', 'إذا زاد عليك شي، لا تعوّضه بكرة بالتجويع. ارجع لجدولك عادي.'] },
+    ramadan: { name: 'رمضان', sub: 'يوم صيام كامل', meals: [
+      ['الفطور (الإفطار)', [['dates', 30], ['laban', 240], ['soup', 250, 'f'], ['oil', 5, 'o']]],
+      ['الوجبة الرئيسية', [['chicken', 180, 'm'], ['rice', 280, 'f'], ['salad', 150], ['oil', 14, 'o']]],
+      ['بين الوجبتين', [['gyog', 170, 'm'], ['banana', 120, 'f'], ['pb', 16]]],
+      ['السحور', [['oats', 80, 'f'], ['milk', 240], ['egg', 100, 'm'], ['eggw', 66], ['dates', 20], ['toast', 30]]]],
+      tips: ['افطر على تمر ولبن وشوربة، وصلّ، وبعدها الوجبة الرئيسية.', 'اشرب موية بين الفطور والسحور على دفعات.', 'السحور فيه شوفان وبيض، عشان يشبعك لين المغرب.', 'تمرينك يكون بعد الفطور بساعتين، أو قبل الفطور بساعة إذا تتحمل.'] },
+    rest: { name: 'مطعم', sub: 'بدون حساب دقيق', tips: ['مشويات: شيش طاووق أو كباب مع سلطة ونص رغيف، والصوصات على جنب.', 'برجر: واحد بدون صوص، وبدون بطاطس، ومعه موية أو مشروب بدون سكر.', 'شاورما: ساندويتش واحد، أو صحن بدون بطاطس.', 'مندي أو مظبي: قطعة لحم أو دجاج بحجم كفين، وكوب رز، وسلطة.', 'إيطالي: مكرونة بصوص أحمر بدل الأبيض، أو بيتزا شريحتين مع سلطة.', 'باقي وجبات اليوم خلّها خفيفة: بروتين وخضار.'] },
+    travel: { name: 'سفر', sub: 'بدون مطبخ', tips: ['في المطار أو الطريق: ساندويتش دجاج أو تونة، وموية بدل العصير.', 'خذ معك سناك جاهز: لوح بروتين، أو مكسرات بحجم الكف، أو تمر.', 'فطور الفندق: بيض وفول وخبز بر، والحلويات قطعة وحدة بس.', 'المطاعم: اختر مشوي مع سلطة ورز أو خبز، والصوصات على جنب.', 'إذا ما فيه نادي، امش 30 دقيقة باليوم وتمرّن بوزن جسمك.'] },
+    long: { name: 'دوام طويل', sub: 'يوم ما فيه وقت', tips: ['جهّز من الليل: علبة رز ودجاج، وعلبة زبادي يوناني.', 'وجبة بالدوام كل 3 إلى 4 ساعات، لا تطوّل الجوع.', 'سناك المكتب: تمر وكوب لبن، أو لوح بروتين، أو تفاحة وجبن قريش.', 'إذا اضطريت تطلب، اختر مشوي مع سلطة بدل الوجبات المقلية.', 'العشا خفيف: بيض وتوست، أو تونة وسلطة.'] }
+  };
+
+  function per(f) { var x = F[f]; return { k: x[2] / x[1], p: x[3] / x[1], c: x[4] / x[1], fa: x[5] / x[1] }; }
+  function r5(g) { return Math.max(5, Math.round(g / 5) * 5); }
+  var FR = [[0, ''], [0.25, 'ربع'], [0.5, 'نص'], [0.75, 'ثلاث أرباع'], [1, '']];
+  /** مقياس البيت: «كوب ونص»، «حبتين»، «3 شرائح»، «ثلاث أرباع صحن» */
+  function home(f, g) {
+    var x = F[f], u = U[x[6]], n = g / x[7];
+    if (x[6] === 'tsp') { var t = Math.max(1, Math.round(g / 5)); return t === 3 ? 'ملعقة كبيرة' : t === 1 ? u[0] : t === 2 ? u[1] : t + ' ' + u[2]; }
+    if (x[6] === 'pc' && x[7] < 5) { var c = Math.max(1, Math.round(n)); return c === 1 ? 'حبة' : c === 2 ? 'حبتين' : c + ' حبات'; }
+    var whole = Math.floor(n + 0.125), rest = n - whole, q = '';
+    if (rest > 0.125) q = rest < 0.375 ? 'ربع' : rest < 0.625 ? 'نص' : 'ثلاث أرباع';
+    if (rest >= 0.875) { whole++; q = ''; }
+    if (!whole) return (q || 'ربع') + ' ' + u[0];
+    var w = whole === 1 ? u[0] : whole === 2 ? u[1] : whole + ' ' + u[2];
+    return q ? w + ' و' + q : w;
+  }
+  function line(f, g) { var p = per(f); return { f: f, name: F[f][0], g: g, home: home(f, g), k: Math.round(p.k * g), p: Math.round(p.p * g), c: Math.round(p.c * g), fa: Math.round(p.fa * g), grp: F[f][8] }; }
+  function sum(ls) { return ls.reduce(function (a, l) { a.k += l.k; a.p += l.p; a.c += l.c; a.fa += l.fa; return a; }, { k: 0, p: 0, c: 0, fa: 0 }); }
+  function kcalOf(items) { return items.reduce(function (a, it) { return a + per(it.f).k * it.g; }, 0); }
+
+  /**
+   * يبني وصفة على هدف سعرات الوجبة.
+   * o: {target, style, no:{foodId:1}, grp:{group:1}, once:{foodId:1}}
+   * يرجع {id, name, kind, lines, tot, notes[], hidden}
+   */
+  function build(rid, o) {
+    var r = RECIPES[rid] || o.recipe; o = o || {};
+    var no = o.no || {}, grp = o.grp || {}, once = o.once || {}, style = o.style || 'balanced', notes = [];
+    var items = r.items.map(function (it) { return { f: it.f, g: it.g, role: it.role }; });
+    var banned = function (it) { return no[it.f] || once[it.f] || F[it.f][8].some(function (g) { return grp[g]; }); };
+    // المكوّن الأساسي ممنوع ← الوصفة تنشال من الخيارات
+    var main = items.filter(function (it) { return it.role === 'm'; })[0];
+    if (main && (no[main.f] || F[main.f][8].some(function (g) { return grp[g]; })) && !once[main.f]) return { id: r.id, hidden: true };
+    // نمط الأكل: عالي بروتين يزيد الأساسي، وقليل الكارب والكيتو يقللون المرن
+    if (style === 'high' && main) main.g *= 1.2;
+    var flex = items.filter(function (it) { return it.role === 'f'; })[0];
+    if (style === 'lowcarb' && main) main.g *= 1.15;
+    // الكيتو: كارب 40 جم باليوم تقريباً، فالفواكه والتمر والحليب تنقص للنص
+    if (style === 'keto') items.forEach(function (it) { if (it.role !== 'm' && F[it.f][4] / F[it.f][1] > 0.04 && it.role !== 'f') it.g *= 0.5; });
+    // شيل الممنوع مع التعويض (50 سعرة وأكثر)
+    items = items.filter(function (it) {
+      if (!banned(it)) return true;
+      var k = per(it.f).k * it.g, pr = per(it.f).p * it.g, cb = per(it.f).c * it.g;
+      if (k >= 50) {
+        var cand = items.filter(function (x) { return x !== it && !banned(x) && x.role !== 'o'; });
+        var by = pr >= cb ? 'p' : 'c', share = function (x) { var q = per(x.f); return q.k ? q[by] * (by === 'p' ? 4 : 4) / q.k : 0; };
+        cand.sort(function (a, b) { return share(b) - share(a); });
+        var c = cand[0];
+        if (c && share(c) > 0.25) { var add = Math.min(k / per(c.f).k, c.g * 1.5); c.g += add; notes.push('زدنا ' + F[c.f][0] + ' عشان توصل ' + (by === 'p' ? 'بروتينك' : 'سعراتك') + '.'); }
+        else notes.push('ما لقينا شي نزيده بداله، جرّب «بدّل».');
+      }
+      if (once[it.f]) notes.push('شلنا ' + F[it.f][0] + ' لهذي المرة.');
+      return false;
+    });
+    flex = items.filter(function (it) { return it.role === 'f'; })[0];
+    var oil = items.filter(function (it) { return it.role === 'o'; })[0];
+    var target = o.target || kcalOf(items);
+    if (flex && style === 'keto') { notes.push('بدون ' + F[flex.f][0] + ' (كيتو).'); items.splice(items.indexOf(flex), 1); flex = null; }
+    if (flex && style === 'lowcarb') flex.g *= 0.4;
+    // المرن يتعدّل لين توصل الوجبة لهدفها
+    var fixedK = kcalOf(items.filter(function (it) { return it !== flex; }));
+    if (flex) {
+      var need = (target - fixedK) / per(flex.f).k, base = RECIPES[r.id] ? RECIPES[r.id].items.filter(function (x) { return x.role === 'f'; })[0].g : flex.g;
+      flex.g = Math.max(base * (style === 'lowcarb' ? 0.2 : 0.35), Math.min(base * 3, need));
+    }
+    // لو باقي فرق كبير: الأساسي يتعدّل، وبعدها الزيت (قليل الكارب والكيتو)
+    var gap = target - kcalOf(items);
+    if (main && items.indexOf(main) >= 0 && Math.abs(gap) > target * 0.12 ) main.g = Math.max(main.g * 0.6, Math.min(main.g * (style === 'keto' ? 1.3 : 1.8), main.g + (style === 'keto' && gap > 0 ? gap * 0.4 : gap) / per(main.f).k));
+    gap = target - kcalOf(items);
+    if ((style === 'keto' || style === 'lowcarb') && gap > 40) {
+      if (!oil) { oil = { f: 'oil', g: 0, role: 'o' }; items.push(oil); }
+      oil.g = Math.min(oil.g + gap / per('oil').k, 50);
+    }
+    var lines = items.map(function (it) { return line(it.f, it.f === 'oil' ? Math.max(5, Math.round(it.g)) : (it.g < 25 ? Math.max(5, Math.round(it.g)) : r5(it.g))); });
+    return { id: r.id, name: r.name, kind: r.kind, lines: lines, tot: sum(lines), notes: notes };
+  }
+
+  /** وجبات اليوم حسب الأهداف. sel: {mealKey: recipeId} */
+  function day(t, o) {
+    o = o || {};
+    var kcal = t.kcal, sel = o.sel || {}, d = o.date || '', seed = 0;
+    for (var i = 0; i < d.length; i++) seed += d.charCodeAt(i) * (i + 1);
+    var used = {};
+    return MEALS.map(function (m, mi) {
+      var type = m[0].charAt(0), list = R.filter(function (r) { return r[1] === type; }).map(function (r) { return r[0]; });
+      var opts = list.map(function (id) { return build(id, { target: kcal * m[2], style: o.style, no: o.no, grp: o.grp, once: (o.once || {})[m[0]] }); }).filter(function (x) { return !x.hidden; });
+      if (o.grp && o.grp.veg) opts.sort(function (a, b) { return fiber(b) - fiber(a); });
+      if (o.style === 'keto' || o.style === 'lowcarb') opts.sort(function (a, b) { return a.tot.c - b.tot.c; });
+      var pick = opts.filter(function (x) { return x.id === sel[m[0]]; })[0];
+      if (!pick && opts.length) { var free = opts.filter(function (x) { return !used[x.id]; }); pick = (free.length ? free : opts)[(seed + mi * 7) % (free.length || opts.length)]; }
+      if (pick) used[pick.id] = 1;
+      return { key: m[0], name: m[1], target: Math.round(kcal * m[2]), pick: pick || null, opts: opts };
+    });
+  }
+  function fiber(r) { return r.lines.filter(function (l) { return l.grp.some(function (g) { return g === 'fruit' || g === 'legume'; }) || l.f === 'oats'; }).length; }
+  /** «بدّل»: بدائل بنفس الأرقام تقريباً (الأقرب بالبروتين أول) */
+  function swaps(meal) {
+    var p = meal.pick; if (!p) return [];
+    return meal.opts.filter(function (x) { return x.id !== p.id; }).sort(function (a, b) { return Math.abs(a.tot.p - p.tot.p) - Math.abs(b.tot.p - p.tot.p); });
+  }
+  /** «عندي ظرف»: يوم كامل يتعدّل على سعراتك */
+  function situation(key, t, o) {
+    var s = SIT[key]; if (!s) return null;
+    o = o || {};
+    if (!s.meals) return { key: key, name: s.name, sub: s.sub, tips: s.tips };
+    var base = s.meals.reduce(function (a, m) { return a + kcalOf(m[1].map(function (x) { return { f: x[0], g: x[1] }; })); }, 0);
+    var k = t.kcal / base;
+    var meals = s.meals.map(function (m) {
+      var rec = { id: key + m[0], name: m[0], kind: 'sa', items: m[1].map(function (x) { return { f: x[0], g: x[1], role: x[2] || '' }; }) };
+      return build(null, { recipe: rec, target: kcalOf(rec.items) * k, style: o.style === 'keto' ? 'balanced' : o.style, no: o.no, grp: o.grp });
+    });
+    return { key: key, name: s.name, sub: s.sub, meals: meals, tot: sum(meals.reduce(function (a, m) { return a.concat(m.lines || []); }, [])), tips: s.tips };
+  }
+  return { FOODS: F, GROUPS: GROUPS, MEALS: MEALS, RECIPES: RECIPES, SIT: SIT, build: build, day: day, swaps: swaps, situation: situation, home: home, line: line };
+})();
+
+if (typeof module !== 'undefined') module.exports.Food = Food;
+/**
+ * v3.5 (د): نِدّ البيت. البرامج من «برامج نِدّ البيت — كبار السن والأمهات» و«— المتوسط والمتقدم»،
+ * والروابط والبدائل من «روابط يوتيوب — برامج نِدّ البيت». الرابط الافتراضي هنا، وورقة HomeExercises في السيرفر تغيّره بدون تحديث.
+ */
+var Home = (function () {
+  var Y = 'https://www.youtube.com/watch?v=';
+  // id: [الاسم، الرابط، s = بالثواني / st = خطوات]
+  var EX = {
+    sr_stand: ['القيام من الكرسي', 'y6NUWq_AEvI'], sr_wallpush: ['ضغط على الجدار', 'jAUeJV4TCus'], sr_calf: ['رفع الكعب، ماسك الكرسي', 'dV4Yjv-gsyY'],
+    sr_lat: ['رفع الذراع للجنب بعلبة موية، وأنت جالس', '23iEm-I4fvU'], sr_kneeext: ['مد الركبة، وأنت جالس', 'VuJZ6dqMf8M'], sr_kneeup: ['رفع الركبة، وأنت جالس', '6gOv516iooU'],
+    sr_sidestep: ['خطوة جانبية، ماسك الكرسي', 'qgLVrlNAjhg'], sr_curl: ['ثني الذراع بعلبة موية أو دنبل', '8I640AY2j-U'], sr_legback: ['رفع الرجل للخلف، ماسك الكرسي', 'SWvnWGd0yQQ'],
+    sr_slowsit: ['جلوس بطيء على الكرسي (ينزل في 4 ثواني)', 'y6NUWq_AEvI'], sr_bandrow: ['سحب الحبل للصدر، وأنت جالس', 'ZIAQvUA_wbs'], sr_overhead: ['رفع الذراعين فوق الرأس بعلبة موية', 'VPiawRHRpmY'],
+    sr_feet: ['وقوف والقدمين ملاصقة', 'IyWVCBxgKJE', 's'], sr_heeltoe: ['مشي كعب قدام أصابع (على خط)', 'z_GKdFf3qv4', 'st'], sr_oneleg: ['وقوف على رجل وحدة', 'QT5d4tTXW6U', 's'],
+    sqz: ['عصر لوحي الكتف', 'UWvkIBG42Ww'],
+    chairsq: ['سكوات للكرسي بالدنبل', 'rvpC9QkTc3Y'], bandrow: ['تجديف بالحبل', 'ysAjxPSFC7M'], kneepush: ['ضغط على الجدار أو على الركب', '8XQ-okb5NWE'],
+    glutebr: ['جسر الأرداف', 'lyvwUSqQOb4'], dbpress_s: ['ضغط كتف بالدنبل، وأنت جالس', 'VPiawRHRpmY'], deadbug: ['الحشرة الميتة', 'xtTIb6dC-vI'],
+    revlunge: ['خطوة للخلف (لانج)، ماسك الكرسي', 'Mp_krpIFqUM'], rdl: ['رفعة رومانية بالدنبل', 'dgdxrmXJE6I'], bandpa: ['فتح الحبل قدام الصدر', 'B5pg51YcXiU'],
+    latraise: ['رفع جانبي بالدنبل', '23iEm-I4fvU'], glutebr_band: ['جسر الأرداف، وحبل فوق الركبة', 'lyvwUSqQOb4'], sideplank_k: ['بلانك جانبي على الركب', '0eDKNkxvGBY', 's'],
+    dbrow_c: ['تجديف بالدنبل، ماسك الكرسي', 'YT4p79-BxVY'], wbrow: ['تجديف بعلبة موية، ماسك الكرسي', 'YT4p79-BxVY'], reardelt: ['رفع خلفي بالدنبل، منحني', 'UO_v23hHAdM'],
+    bandsq: ['سكوات والحبل تحت القدم', 'duP-UZsfOaQ'], chairsq_bw: ['سكوات للكرسي بدون وزن', 'rvpC9QkTc3Y'], bandrdl: ['رفعة رومانية بالحبل', 'CA7_orMSiFY'],
+    wrdl: ['رفعة رومانية بعلب الموية', 'dgdxrmXJE6I'], bandpress: ['ضغط كتف بالحبل', '_E94vW5y_Lw'], wpress: ['ضغط كتف بعلب الموية', 'VPiawRHRpmY'],
+    dbbridge: ['جسر والدنبل على الحوض', 'K4zsUnHchJ8'], slbridge: ['جسر برجل وحدة', 'mXO4D6DvOMY'], wlat: ['رفع جانبي بعلب الموية', '23iEm-I4fvU'],
+    pushup: ['ضغط عادي', 'LM0JKjyoYoQ'], dbpress: ['ضغط كتف بالدنبل', 'VPiawRHRpmY'], dbcurl: ['ثني الذراع بالدنبل', 'XTzhGGInABk'], chairdip: ['غطس ترايسبس على الكرسي', 'ktSTgz8KXvo'],
+    goblet: ['سكوات بالدنبل قدام الصدر (قوبلت)', 'CkFzgR55gho'], revlunge2: ['لانج للخلف', 'Mp_krpIFqUM'], hipthrust: ['هيب ثرست على الكنبة', '7WgXfyUeBPs'], calfr: ['رفع الكعب', 'dV4Yjv-gsyY'],
+    pike: ['ضغط بايك للأكتاف', 'pHR5yG6xBps'], closepush: ['ضغط ضيق', '0LZF3OY87uU'], plank: ['بلانك', 'vX6xSyxdsRo', 's'],
+    bulgarian: ['سكوات بلغاري (الرجل الخلفية على الكرسي)', 'zFbhMqkvg6o'], slrdl: ['رفعة رومانية برجل وحدة', '3ed_5PmwLMU'], stepup: ['طلوع على الكرسي', 'Nix6kDX8svo'],
+    sideplank: ['بلانك جانبي', 'LPZ7JawCHP4', 's'], wallsit: ['جلوس على الجدار', 'pJ7Wqg0oc70', 's'],
+    declpush: ['ضغط بأرجل مرفوعة على الكرسي', '4aUUcfwyfE0'], invrow: ['تجديف معكوس تحت الطاولة', '6NTruShwwKk'], elevpike: ['ضغط بايك بأرجل مرفوعة', 'GoMrYWx6Cy8'],
+    archer: ['ضغط آرتشر', 'MxVbNel13Ek'], nordic: ['نوردك للخلفية (رجولك تحت الكنبة)', 'F-AaE8mw_pY'], jumpsq: ['سكوات بالقفز', 'tZSYZdtbONc'],
+    slhipthrust: ['هيب ثرست برجل وحدة', '0HA3E2o0iz0'], hollow: ['هولو هولد للبطن', '0yPin8hSc8o', 's'], pullup: ['عقلة بمساعدة الحبل، أو تجديف بالدنبل ثقيل', 'H4gbznM-wkI'],
+    diamond: ['ضغط دايموند', '_6AvEX9-k8E'], pistol: ['بستول سكوات للكرسي', 'Huy0Le3k_Ak'], goblet_slow: ['سكوات قوبلت بطيء (نزول 4 ثواني)', 'CkFzgR55gho'],
+    stepup_db: ['طلوع على الكرسي بالدنبل', 'Nix6kDX8svo'], hipthrust_db: ['هيب ثرست بالدنبل على الكنبة', '7WgXfyUeBPs'], slcalf: ['رفع الكعب برجل وحدة', 'NLV5HbYKgxg'],
+    burpee: ['بيربي', 'OO7-dWIy0W8'], mtclimb: ['متسلق الجبل', 'gW-q50V6Z_0', 's']
+  };
+  // البدائل حسب الأدوات (نِدّ للأمهات وتمرين البيت): {db: دنابل بس، band: حبل بس، none: بدون أدوات}
+  var ALT = {
+    bandrow: { db: 'dbrow_c', none: 'wbrow' }, bandpa: { db: 'reardelt', none: 'sqz' }, chairsq: { band: 'bandsq', none: 'chairsq_bw' },
+    rdl: { band: 'bandrdl', none: 'wrdl' }, dbpress_s: { band: 'bandpress', none: 'wpress' }, glutebr_band: { db: 'dbbridge', none: 'slbridge' },
+    latraise: { band: 'wlat', none: 'wlat' }, sr_bandrow: { db: 'sqz', none: 'sqz' }
+  };
+  var NEED = { bandrow: 'band', bandpa: 'band', glutebr_band: 'band', sr_bandrow: 'band', chairsq: 'db', rdl: 'db', dbpress_s: 'db', latraise: 'db' };
+  // تمرين: [id، [المرحلة1، 2، 3]] وكل مرحلة [مجموعات، عدّات/ثواني، ملاحظة]
+  var P = {
+    senior: { name: 'لياقة العمر', big: 1, min: '20 إلى 30', days: [0, 2, 4], walk: [[10, 'بخطوة مريحة', 3], [15, 'إلى 20 دقيقة', 4], [20, 'إلى 30 دقيقة، أسرع شوي', 5]],
+      warm: ['مشي في المكان وأنت جالس: دقيقة', 'تدوير الكتفين: 10 مرات', 'تدوير الكاحل: 10 مرات لكل رجل', 'رفع الذراعين للأمام: 10 مرات'],
+      ses: {
+        A: { name: 'قوة وتوازن A', items: [['sr_stand', [[2, 8, 'باليدين إذا احتجت'], [2, 10, 'يدين أقل'], [3, 10, 'بدون يدين']]], ['sr_wallpush', [[2, 8], [2, 10], [3, 10]]], ['sr_calf', [[2, 10], [3, 10], [3, 12]]], ['sr_lat', [[2, 8], [2, 10], [3, 10]]], ['sr_kneeext', [[2, 10, 'لكل رجل'], [3, 10, 'لكل رجل'], [3, 12, 'لكل رجل، ببطء']]], ['sr_kneeup', [[2, 8, 'لكل رجل'], [2, 10, 'لكل رجل'], [3, 10, 'لكل رجل']]]] },
+        B: { name: 'قوة وتوازن B', items: [['sr_sidestep', [[2, 8, 'لكل جهة'], [2, 10, 'لكل جهة'], [3, 10, 'لكل جهة']]], ['sr_curl', [[2, 10], [3, 10], [3, 12]]], ['sr_legback', [[2, 8, 'لكل رجل'], [2, 10, 'لكل رجل'], [3, 10, 'لكل رجل']]], ['sr_slowsit', [[2, 5], [2, 8], [3, 8]]], ['sr_bandrow', [[2, 10], [3, 10], [3, 12]]], ['sr_overhead', [[2, 8], [2, 10], [3, 10]]]] }
+      },
+      balance: [['sr_feet', [[3, 20, 'ماسك بيدين'], [3, 30, 'بيد وحدة'], [3, 30, 'يدينك قريبة من الكرسي']]], ['sr_heeltoe', [[2, 6, 'ماسك الجدار'], [2, 10], [3, 10]]], ['sr_oneleg', [[2, 5, 'لكل رجل، ماسك'], [2, 10, 'لكل رجل'], [3, 15, 'لكل رجل']]]],
+      tests: ['كم مرة تقوم من الكرسي في 30 ثانية بدون يدين', 'كم ثانية توقف على رجل وحدة', 'كم دقيقة تمشي بدون تعب'] },
+    moms: { name: 'نِدّ للأمهات', min: '20 إلى 25', days: [0, 2, 4], abab: 1, walk: [[20, '', 2], [25, '', 3], [30, 'وأسرع شوي آخر 5 دقايق', 3]],
+      warm: ['مشي في المكان: دقيقة', 'تدوير الكتفين والورك: 10 مرات لكل واحد', 'سكوات بدون وزن: 10 مرات', 'لمس الكتف وأنت واقف: 10 مرات'],
+      ses: {
+        A: { name: 'الجلسة A', items: [['chairsq', [[2, 10], [3, 10], [3, 12, 'تنزل في 3 ثواني']]], ['bandrow', [[2, 12], [3, 12], [3, 12, 'حبل أقوى']]], ['kneepush', [[2, 8], [3, 8], [3, 10]]], ['glutebr', [[2, 12], [3, 12], [3, 12, 'ثبات ثانيتين فوق']]], ['dbpress_s', [[2, 10], [2, 12], [3, 10, 'أثقل']]], ['deadbug', [[2, 6, 'لكل جهة'], [2, 8, 'لكل جهة'], [3, 8, 'لكل جهة']]]] },
+        B: { name: 'الجلسة B', items: [['revlunge', [[2, 8, 'لكل رجل'], [3, 8, 'لكل رجل'], [3, 10, 'لكل رجل، بدنبل']]], ['rdl', [[2, 10, 'الظهر مستقيم'], [3, 10], [3, 12]]], ['bandpa', [[2, 12], [3, 12], [3, 15]]], ['latraise', [[2, 10], [2, 12], [3, 12]]], ['glutebr_band', [[2, 12], [3, 12], [3, 15]]], ['sideplank_k', [[2, 15, 'لكل جهة'], [2, 20, 'لكل جهة'], [3, 25, 'لكل جهة']]]] }
+      },
+      tests: ['عدد السكوات للكرسي في 30 ثانية', 'مدة البلانك الجانبي', 'مقاس الخصر', 'كيف طاقتك هذا الشهر من 1 إلى 5'] },
+    mid: { name: 'المستوى المتوسط', min: '35 إلى 45', rest: '60 إلى 90 ثانية', days: [0, 1, 3, 4], log: 1,
+      phaseNote: ['', 'النزول في 3 ثواني', '4 مجموعات لأول تمرينين، ووزن أثقل أو حبل أقوى إذا موجود'],
+      ses: {
+        UA: { name: 'علوي A', items: [['pushup', 3, '8–15'], ['dbrow_c', 3, '10–12', 'لكل يد'], ['dbpress', 3, '10–12'], ['bandpa', 3, '15'], ['dbcurl', 2, '12'], ['chairdip', 2, '10–15']] },
+        LA: { name: 'سفلي A', items: [['goblet', 3, '10–12'], ['rdl', 3, '10'], ['revlunge2', 3, '10', 'لكل رجل'], ['hipthrust', 3, '12'], ['calfr', 3, '15'], ['deadbug', 3, '10', 'لكل جهة']] },
+        UB: { name: 'علوي B', items: [['pike', 3, '6–10'], ['bandrow', 3, '12'], ['closepush', 3, '8–12'], ['latraise', 3, '12–15'], ['reardelt', 3, '12–15'], ['plank', 3, '30–45']] },
+        LB: { name: 'سفلي B', items: [['bulgarian', 3, '8–10', 'لكل رجل'], ['slrdl', 3, '8–10', 'لكل رجل'], ['stepup', 3, '10', 'لكل رجل'], ['slbridge', 3, '12', 'لكل رجل'], ['sideplank', 3, '30', 'لكل جهة'], ['wallsit', 2, '45']] }
+      }, order: ['UA', 'LA', 'UB', 'LB'] },
+    adv: { name: 'المستوى المتقدم', min: '45 إلى 55', rest: '60 إلى 120 ثانية', days: [0, 1, 3, 4], emom: 5, log: 1,
+      phaseNote: ['', 'النزول في 4 ثواني، ووقفة ثانيتين تحت', 'نسخة أصعب أو وزن أثقل: الضغط بأرجل مرفوعة يصير آرتشر، والبلغاري بدنابل أثقل، والبستول بكرسي أوطى'],
+      ses: {
+        UA: { name: 'علوي A', items: [['declpush', 4, '10–15'], ['invrow', 4, '8–12'], ['elevpike', 3, '6–10'], ['archer', 3, '5–8', 'لكل جهة'], ['dbcurl', 3, '12'], ['chairdip', 3, '15–20']] },
+        LA: { name: 'سفلي A', items: [['bulgarian', 4, '10', 'لكل رجل، بالدنبل'], ['slrdl', 4, '10', 'لكل رجل'], ['nordic', 3, '4–6'], ['jumpsq', 3, '8–10'], ['slhipthrust', 3, '12', 'لكل رجل'], ['hollow', 3, '20–40']] },
+        UB: { name: 'علوي B', items: [['pullup', 4, '6–10'], ['diamond', 4, '10–15'], ['dbpress', 4, '10'], ['latraise', 3, '15'], ['reardelt', 3, '15'], ['plank', 3, '45–60']] },
+        LB: { name: 'سفلي B', items: [['pistol', 4, '5–8', 'لكل رجل'], ['goblet_slow', 4, '10'], ['stepup_db', 3, '10', 'لكل رجل'], ['hipthrust_db', 4, '12'], ['slcalf', 4, '15', 'لكل رجل'], ['sideplank', 3, '45', 'لكل جهة']] },
+        EM: { name: 'تحمل 20 دقيقة (اختياري)', emom: 1, items: [['burpee', 5, '8–12'], ['mtclimb', 5, '30'], ['jumpsq', 5, '12–15'], ['pushup', 5, '10–15']] }
+      }, order: ['UA', 'LA', 'UB', 'LB'] }
+  };
+  P.homem = JSON.parse(JSON.stringify(P.moms)); P.homem.name = 'تمرين البيت';
+  var FLOOR_HARD = { deadbug: 1, plank: 1, sideplank: 1, hollow: 1, jumpsq: 1, nordic: 1, burpee: 1, mtclimb: 1 };
+  var LEVELS = [['beginner', 'مبتدئ', 'توني أبدأ، أو راجع بعد انقطاع طويل'], ['intermediate', 'متوسط', 'أتمرن بانتظام من 6 شهور أو أكثر'], ['advanced', 'متقدم', 'رياضي، أو أتمرن من سنوات ولياقتي عالية']];
+  var TOOLS = [['band', 'حبل مقاومة', 'line'], ['db', 'دنابل خفيفة', 'barbell'], ['chair', 'كرسي', 'armchair'], ['none', 'بدون أدوات', 'hand-stop']];
+  var SAFE = [['heart', 'عندك مشكلة في القلب؟'], ['bp', 'ضغط أو سكر؟'], ['joints', 'وجع في الركب أو الظهر؟'], ['dizzy', 'تجيك دوخة أو إغماء؟']];
+
+  function senior(age) { return +age >= 65; }
+  /** هل يظهر سؤال الولادة؟ أنثى تحت 45 بس */
+  function askBirth(g, age) { return g === 'female' && +age > 0 && +age < 45; }
+  /** أعلى مستوى مسموح: 65+ لين متوسط، واللي ولدت قريب مبتدئ لين «طبيبتي سمحت لي» */
+  function maxLevel(h, age) { if (h.pp && !h.docOk) return 'beginner'; if (senior(age)) return 'intermediate'; return 'advanced'; }
+  function clampLevel(lv, h, age) { var o = ['beginner', 'intermediate', 'advanced'], m = o.indexOf(maxLevel(h, age)); return o[Math.min(o.indexOf(lv) < 0 ? 0 : o.indexOf(lv), m)]; }
+  /** أسئلة السلامة: 65+ = «أيوه» تلقائياً */
+  function safety(h, age) { var s = h.safe || {}, any = SAFE.some(function (q) { return s[q[0]]; }) || senior(age) || (h.pp && !h.docOk); return { any: any, auto: senior(age) }; }
+  /** التوزيع: 65+ لياقة العمر، أنثى أقل من 65 نِدّ للأمهات، ذكر تمرين البيت. المتوسط والمتقدم نفس البرنامج للكل */
+  function progOf(h, u) {
+    var lv = clampLevel(h.level, h, u.age);
+    if (lv === 'intermediate') return 'mid';
+    if (lv === 'advanced') return 'adv';
+    return senior(u.age) ? 'senior' : u.gender === 'female' ? 'moms' : 'homem';
+  }
+  function phaseOf(h, today) {
+    if (!h.start) return 1;
+    var d = Math.floor((Date.parse(today + 'T12:00:00Z') - Date.parse(h.start + 'T12:00:00Z')) / 864e5);
+    var ph = Math.min(3, Math.max(1, Math.floor(d / 28) + 1)) - (+h.back || 0);
+    if (h.pp && !h.docOk && d < 28) ph = 1;
+    return Math.max(1, ph);
+  }
+  function alt(id, tools) {
+    var t = tools || [], has = function (x) { return t.indexOf(x) >= 0; };
+    var need = NEED[id]; if (!need || has(need) || !ALT[id]) return id;
+    var a = ALT[id]; return (has('db') && a.db) || (has('band') && a.band) || a.none || id;
+  }
+  function ex(id, lib) { var e = EX[id] || ['?', '']; var v = lib && lib[id] && lib[id].video; return { id: id, name: (lib && lib[id] && lib[id].name) || e[0], video: v || (e[1] ? Y + e[1] : ''), unit: e[2] || '' }; }
+  function fmt(n, unit) { return unit === 's' ? n + ' ثانية' : unit === 'st' ? n + ' خطوات' : n; }
+  /**
+   * جلسة اليوم: {key, name, items:[{id,name,video,unit,sets,reps,note}], warm, balance, walk, phase, safetyLine}
+   * kind: 'strength' أو 'walk' أو 'rest'. doneCount = عدد جلسات القوة المحفوظة (للتبديل A/B)
+   */
+  function today(h, u, dateStr, wd, doneCount, lib) {
+    var pid = progOf(h, u), p = P[pid], ph = phaseOf(h, dateStr), tools = h.tools || [], out = { prog: pid, progName: p.name, phase: ph, big: !!p.big || senior(u.age) };
+    var noFloor = senior(u.age);
+    var mk = function (row, emom) {
+      var id = alt(row[0], tools);
+      if (noFloor && FLOOR_HARD[id]) return null;
+      var e = ex(id, lib), st;
+      if (Array.isArray(row[1])) st = row[1][ph - 1];
+      else { st = [row[1], row[2], row[3]]; if ((pid === 'mid' && ph === 3) || false) st = st.slice(); }
+      return { id: id, name: e.name, video: e.video, unit: e.unit, sets: st[0], reps: st[1], note: st[2] || '' };
+    };
+    var dayIdx = p.days.indexOf(wd);
+    if (p.order) {
+      if (dayIdx >= 0) {
+        var key = p.order[dayIdx % p.order.length], s = p.ses[key];
+        out.kind = 'strength'; out.key = key; out.name = s.name;
+        out.items = s.items.map(function (r, i) { var it = mk(r); if (it && pid === 'mid' && ph === 3 && i < 2) it.sets = 4; return it; }).filter(Boolean);
+        out.note = p.phaseNote[ph - 1]; out.rest = p.rest; out.min = p.min; out.log = 1;
+      } else if (p.emom && wd === p.emom) {
+        var e2 = p.ses.EM; out.kind = 'emom'; out.key = 'EM'; out.name = e2.name; out.items = e2.items.map(function (r) { return mk(r); }).filter(Boolean);
+        out.note = 'كل دقيقة تبدأ تمرين، وتكمّل باقي الدقيقة راحة. تدور على الأربعة 5 مرات. وتقدر تبدله بجري أو مشي سريع 30 دقيقة.';
+      } else out.kind = 'rest';
+      return out;
+    }
+    if (dayIdx >= 0) {
+      var k2 = p.abab ? ((doneCount % 2) ? 'B' : 'A') : (dayIdx % 2 ? 'B' : 'A'), s2 = p.ses[k2];
+      if (pid === 'senior') k2 = dayIdx === 1 ? 'B' : 'A', s2 = p.ses[k2];
+      out.kind = 'strength'; out.key = k2; out.name = s2.name; out.min = p.min; out.warm = p.warm;
+      out.items = s2.items.map(function (r) { return mk(r); }).filter(Boolean);
+      if (p.balance) out.balance = p.balance.map(function (r) { return mk(r); });
+    } else {
+      var w = p.walk[ph - 1]; out.kind = 'walk'; out.walk = { min: w[0], note: w[1], days: w[2] }; out.name = 'مشي ' + w[0] + ' دقيقة';
+    }
+    return out;
+  }
+  /** كل تمارين البرنامج (للفحص: كل تمرين معه رابطه) */
+  function allItems(pid, tools) {
+    var p = P[pid], ids = [];
+    Object.keys(p.ses).forEach(function (k) { p.ses[k].items.forEach(function (r) { ids.push(alt(r[0], tools)); }); });
+    (p.balance || []).forEach(function (r) { ids.push(r[0]); });
+    return ids.filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (id) { return ex(id); });
+  }
+  return { EX: EX, P: P, ALT: ALT, LEVELS: LEVELS, TOOLS: TOOLS, SAFE: SAFE, senior: senior, askBirth: askBirth, maxLevel: maxLevel, clampLevel: clampLevel, safety: safety, progOf: progOf, phaseOf: phaseOf, alt: alt, today: today, allItems: allItems, fmt: fmt };
+})();
+
+if (typeof module !== 'undefined') module.exports.Home = Home;
+/**
+ * v3.5: بطاقة نِدّ الشهرية. التقييم العام = متوسط خمسة (قوة، التزام، تحمل، أكل، تطور)، و«جلسات» عدد بس.
+ * الألوان (قرارات 6 ديسمبر): أقل من 60 برونزية «المبتدئ»، 60–74 فضية «الجاد»، 75–89 ذهبية «المنضبط»، 90+ الخاصة «الأسطورة»، ورمضان نسخة خاصة.
+ */
+var Card = (function () {
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function addD(d, n) { var t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function clamp(v) { return Math.max(30, Math.min(99, Math.round(v))); }
+  function tierOf(o) { return o >= 90 ? ['special', 'الأسطورة', 'خاصة'] : o >= 75 ? ['gold', 'المنضبط', 'ذهبي'] : o >= 60 ? ['silver', 'الجاد', 'فضي'] : ['bronze', 'المبتدئ', 'برونزي']; }
+  /** الشهر = من أول الشهر لين اليوم. ramadan = true لو الشهر رمضان (من الإعدادات أو التقويم الهجري) */
+  function stats(b, today, month) {
+    var st = b.settings || {}, m = month || today.slice(0, 7), from = m + '-01', to = today.slice(0, 7) === m ? today : addD(m.slice(0, 7) === '' ? today : addD(m + '-28', 4).slice(0, 7) + '-01', -1);
+    var days = Math.floor((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
+    var ss = (b.sessions || []).filter(function (s) { return s.date >= from && s.date <= to; });
+    var lift = ss.filter(function (s) { return s.dayId !== 'act'; });
+    var plannedWk = Object.keys(st.schedule || {}).length || (st.mode === 'home' ? 3 : +st.days || 3);
+    var planned = Math.max(1, Math.round(plannedWk * days / 7));
+    var commit = clamp(40 + 59 * Math.min(1, lift.length / planned));
+    // قوة: الأرقام القياسية هذا الشهر
+    var prs = Object.keys(b.prs || {}).filter(function (k) { var p = b.prs[k]; return p.wDate && p.wDate >= from && p.wDate <= to; }).length;
+    var strength = clamp(55 + prs * 5 + Math.min(10, lift.length));
+    // تحمل: دقائق الكارديو مقابل الهدف
+    var cmin = ss.reduce(function (a, s) { return a + (s.cardio || []).reduce(function (x, c) { return x + (+c.min || 0); }, 0); }, 0);
+    var goalMin = (st.goal === 'fit' || st.goal === 'bulk' ? 150 : 250) * days / 7;
+    var endur = clamp(40 + 59 * Math.min(1, cmin / Math.max(1, goalMin)));
+    // أكل: «مشيت على جدولي» (أيوه = 1، تقريباً = نص، لا = 0)
+    var adh = st.adh || {}, ad = Object.keys(adh).filter(function (d) { return d >= from && d <= to; });
+    var food = ad.length ? clamp(40 + 59 * ad.reduce(function (a, d) { return a + (adh[d] === 'yes' ? 1 : adh[d] === 'almost' ? 0.5 : 0); }, 0) / Math.max(ad.length, Math.min(days, 7))) : 40;
+    // تطور: التمارين اللي زاد فيها أعلى وزن أو عدّات عن الشهر الماضي
+    var hist = b.hist || {}, up = 0, n = 0, pm = addD(from, -1).slice(0, 7);
+    Object.keys(hist).forEach(function (k) {
+      var cur = hist[k].filter(function (h) { return h[0] >= from && h[0] <= to; }), prev = hist[k].filter(function (h) { return h[0].slice(0, 7) === pm; });
+      if (!cur.length || !prev.length) return; n++;
+      var bc = Math.max.apply(null, cur.map(function (h) { return h[2]; })), bp = Math.max.apply(null, prev.map(function (h) { return h[2]; }));
+      if (bc > bp) up++;
+    });
+    var progress = clamp(n ? 45 + 54 * up / n : 50 + Math.min(20, lift.length * 2));
+    var overall = Math.round((strength + commit + endur + food + progress) / 5);
+    var t = tierOf(overall);
+    return { month: m, monthAr: MONTHS[+m.slice(5, 7) - 1], year: m.slice(0, 4), overall: overall, tier: t[0], title: t[1], tierAr: t[2],
+      s: { strength: strength, commit: commit, endur: endur, food: food, progress: progress, sessions: lift.length }, prs: prs, cmin: cmin, adhN: ad.length, planned: planned };
+  }
+  /** «وش يرفع تقييمي؟»: أقرب خطوة لكل رقم، مرتبة من الأسهل */
+  function tips(c) {
+    var out = [];
+    if (c.s.food < 90) out.push({ k: 'food', gain: Math.min(99, c.s.food + 12) - c.s.food, t: 'امش على جدول أكلك 5 أيام', why: 'واضغط «أيوه» آخر اليوم' });
+    if (c.s.commit < 95) out.push({ k: 'commit', gain: Math.min(10, 99 - c.s.commit), t: 'كمّل أيام برنامجك هذا الأسبوع', why: 'كل جلسة ناقصة تنزّل الالتزام' });
+    if (c.s.endur < 90) out.push({ k: 'endur', gain: Math.min(8, 99 - c.s.endur), t: 'زد الكارديو 60 دقيقة هذا الأسبوع', why: 'مشي أو دراجة، أي نشاط يحسب' });
+    if (c.s.strength < 95) out.push({ k: 'strength', gain: 5, t: 'كسّر رقم قياسي وحد', why: 'وزن أعلى أو عدّات أكثر' });
+    if (c.s.progress < 90) out.push({ k: 'progress', gain: 6, t: 'زد وزن أو عدّة على تمارينك الأساسية', why: 'نقارن بأفضل أرقامك الشهر الماضي' });
+    return out.sort(function (a, b) { return b.gain - a.gain; });
+  }
+  return { stats: stats, tips: tips, tierOf: tierOf, MONTHS: MONTHS };
+})();
+
+if (typeof module !== 'undefined') module.exports.Card = Card;
 </script>
 
   <script>
@@ -2115,9 +2661,11 @@ function render() {
   if (!open && !S.boot) { S.route = 'splash'; fn = SC.splash; }
   $('app').className = isV3(S.route) ? 'v3' + (S.route === 'onboard' ? ' ob' : '') : '';
   document.body.classList.toggle('on-home', S.route === 'home' && !!S.boot);
+  document.body.classList.toggle('bigf', !!S.boot && homeMode() && !!homeSet().big); // v3.5: الخط الكبير
   document.body.setAttribute('data-th', curTheme());
   $('app').innerHTML = fn(S.params || {});
   if (S.route === 'library' && S.libQ) filterLib(S.libQ);
+  if (S.route === 'card') cardAnim(!LS.get('cardSeen_' + ymd().slice(0, 7), 0));
 }
 
 /* ===================== مكونات ===================== */
@@ -2466,6 +3014,183 @@ function watchCard() {
   return '<div class="v-card wcard">' + ic('device-watch') + '<span class="grow"><b>عندك ساعة؟ اربطها</b><span class="vt-l">نومك ونبضك وخطواتك تنضاف لحالها</span></span><button class="v-chip" data-act="go" data-to="devices">اربط</button><button class="vs-x" data-act="hcHide" aria-label="إخفاء">' + ic('x') + '</button></div>';
 }
 function hAppName() { return devOS() === 'android' ? 'هيلث كونكت' : 'صحتي'; }
+/* ===================== v3.5: الكوتش الذكي ===================== */
+var COACH_SUG = ['ما قدرت أزيد على البنش من أسبوعين', 'وزني واقف من 3 أسابيع', 'كم أحتاج بروتين؟', 'نمت قليل، أتمرن اليوم؟'];
+function aiOk() { return !!((S.boot.settings || {}).aiOk); }
+/** البيانات اللي تنحسب على الجوال وتروح مع السؤال (بدون إيميل ولا جوال) */
+function coachCtx(exId) {
+  var ws = Calc.weekStart(ymd()), c = { muscles: {} };
+  try { Calc.muscleVol(S.boot, ws, Calc.addDays(ws, 6)).forEach(function (x) { if (x.n) c.muscles[MUS[x.m] || x.m] = Math.round(x.n); }); } catch (e) {}
+  try { var h = Calc.home(S.boot, ymd()), cd = h.card || {}; c.todayDay = cd.type === 'train' ? cd.dayName || cd.name || 'تمرين' : cd.type === 'full-rest' ? 'راحة كاملة' : cd.type === 'active-rest' ? 'راحة نشطة' : cd.type || ''; var k = h.food; if (k) c.targets = { kcal: k.kcal, protein: k.protein, carbs: k.carbs, fat: k.fat, style: k.style }; } catch (e) {}
+  var m = hLinked() && hModel(); if (m) c.watch = { sleepMin: m.sleep, rhr: m.rhr, rhrAvg7: Math.round(m.aRhr), hrv: m.hrv };
+  var adh = LS.get('adh', {}) || {}, n = 0, y = 0; Object.keys(adh).forEach(function (d) { if (daysBetween(d, ymd()) < 7) { n++; if (adh[d] === 'yes') y++; } }); if (n) c.adh = y + ' أيام من 7';
+  if (exId) c.exId = exId;
+  return c;
+}
+SC.coach = function () {
+  if (!aiOk()) return topbar('كوتش نِدّ') + '<div class="card co-ok"><span class="dv-ic">' + ic('message-chatbot') + '</span><h2>كوتش نِدّ</h2>' +
+    '<p>الكوتش يقرأ أرقام تمرينك وجدول أكلك وساعتك عشان يرد عليك. موافق؟</p><p class="xs mut">ما يوصله إيميلك ولا جوالك. وتقدر تسحب موافقتك من «حسابي». <button class="lnk" data-act="go" data-to="privacy">الخصوصية</button></p>' +
+    '<button class="v-btn" data-act="coachYes">موافق</button><button class="v-btn2" data-act="back">مو الحين</button></div>';
+  var chat = LS.get('coachChat', []) || [];
+  var wk = (S.boot.settings || {}).aiWeek;
+  return topbar('كوتش نِدّ', { right: '<button class="icon-btn" data-act="coachWeek" aria-label="ملخص الأسبوع">' + ic('calendar-stats') + '</button>' }) +
+    '<div class="co-list" id="coList">' + (chat.length ? '' : '<div class="co-m a">اسألني عن تمرينك أو أكلك. أرد من أرقامك.</div>') +
+    chat.map(function (m) { return '<div class="co-m ' + (m.r === 'a' ? 'a' : 'u') + '">' + esc(m.t).replace(/\n/g, '<br>') + '</div>'; }).join('') +
+    (S.coachWait ? '<div class="co-m a wait"><i></i><i></i><i></i></div>' : '') + '</div>' +
+    (chat.length ? '' : '<div class="chips co-sug">' + COACH_SUG.map(function (q) { return '<button class="chip" data-act="coachSug" data-q="' + esc(q) + '">' + q + '</button>'; }).join('') + '</div>') +
+    '<div class="co-in"><textarea id="coQ" rows="1" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"></textarea><button class="co-send" data-act="coachSend" aria-label="أرسل"' + (S.coachWait ? ' disabled' : '') + '>' + ic('send') + '</button></div>';
+};
+function coachPush(r, t) { var c = LS.get('coachChat', []) || []; c.push({ r: r, t: t }); LS.set('coachChat', c.slice(-30)); }
+function coachErr(e) { return e && e.code === 'AI_LIMIT' ? e.message : e && e.code === 'AI_CONSENT' ? e.message : 'الكوتش مشغول الحين، جرّب بعد شوي'; }
+
+/* ---------- صوّر الجهاز ---------- */
+/** v3.5: «صوّر الجهاز» مخفي لين نجرّبه، والأدمن يشوفه عشان يجمع الصور */
+function photoOn() { return (S.boot.user || {}).role === 'admin'; }
+function photoInput() { return '<input type="file" id="mPhoto" accept="image/*" capture="environment" hidden>'; }
+/** يصغّر الصورة لـ 1024 ويرجع base64 jpeg */
+function shrinkImg(file) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 1024 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.8));
+      };
+      im.onerror = rej; im.src = fr.result;
+    };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+function photoResult(r) {
+  var st = S.boot.settings || {}, picks = (r.picks || []).filter(function (id) { return S.ex[id]; });
+  var startW = function (id) { var l = (S.boot.last || {})[id]; if (!l) return 'أول مرة لك عليه، ابدأ بوزن خفيف'; var w = l.sets.filter(function (x) { return !x.wu; }).map(function (x) { return x.w; }); return 'آخر مرة رفعت ' + fw(Math.max.apply(null, w.concat([0]))) + ' كجم'; };
+  var row = function (id) { var e = S.ex[id]; return '<button class="list-item" data-act="photoPick" data-id="' + esc(id) + '">' + thumb(e) + '<div class="grow"><div class="en b ell">' + esc(e.name) + '</div>' + (e.ar ? '<div class="ex-ar">' + esc(e.ar) + '</div>' : '') + '<div class="xs mut">' + startW(id) + '</div></div>' + ic('plus') + '</button>'; };
+  var gymLine = st.gym ? '' : '<p class="xs mut">اكتب اسم ناديك من «حسابي ← ناديك»، والأجهزة اللي تأكدها تنحفظ لكل أعضاء النادي.</p>';
+  if (!picks.length) return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما عرفته</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm">جرّب صورة أقرب للجهاز أو للملصق، أو اختر من القائمة.</p><button class="v-btn" data-act="photoAgain">' + ic('camera') + ' صوّر مرة ثانية</button><button class="v-btn2" data-act="closeSheet">اختر من القائمة</button></div>');
+  if (r.sure) return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">هذا جهاز ' + esc(S.ex[picks[0]].ar || S.ex[picks[0]].name) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' + row(picks[0]) +
+    (picks.length > 1 ? '<p class="xs mut" style="margin:6px 0 0">مو هو؟</p>' + picks.slice(1).map(row).join('') : '') + gymLine + '</div>');
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">وش منها؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">أقرب ' + picks.length + ' أجهزة للصورة:</p>' + picks.map(row).join('') +
+    '<button class="v-btn2" data-act="closeSheet">ولا وحدة منها، أختار بنفسي</button>' + gymLine + '</div>');
+}
+
+/* ===================== v3.5: جدول الأكل ===================== */
+var FOOD_KIND = { sa: 'سعودي', dy: 'يومي', in: 'عالمي' };
+function foodPrefs() {
+  var st = S.boot.settings || {}, no = {}, grp = {};
+  (st.foodNo || []).forEach(function (x) { no[x] = 1; }); (st.foodGrp || []).forEach(function (x) { grp[x] = 1; });
+  return { no: no, grp: grp, style: st.foodStyle || 'balanced' };
+}
+function foodDay(date) {
+  var h = Calc.home(S.boot, ymd()), f = h.food; if (!f) return null;
+  var pr = foodPrefs(), sel = (LS.get('foodSel', {}) || {})[date] || {}, once = (LS.get('foodOnce', {}) || {})[date] || {};
+  return { f: f, meals: Food.day({ kcal: f.kcal }, { style: f.style || pr.style, no: pr.no, grp: pr.grp, sel: sel, once: once, date: date }) };
+}
+function foodTable(r, mk) {
+  return '<div class="fd-t"><div class="fd-r h"><span>المكوّن</span><span>الكمية</span><span>سعرات</span><span>ب</span><span>ك</span><span>د</span><span></span></div>' +
+    r.lines.map(function (l) {
+      return '<div class="fd-r"><span class="fd-n">' + esc(l.name) + '<small>' + esc(l.home) + '</small></span><span><bdi>' + l.g + '</bdi> جم</span><span>' + l.k + '</span><span>' + l.p + '</span><span>' + l.c + '</span><span>' + l.fa + '</span>' +
+        (mk ? '<button class="fd-x" data-act="foodNo" data-m="' + mk + '" data-f="' + l.f + '" aria-label="ما آكل ' + esc(l.name) + '">' + ic('x') + '</button>' : '<span></span>') + '</div>';
+    }).join('') +
+    '<div class="fd-r tot"><span>المجموع</span><span></span><span>' + r.tot.k + '</span><span>' + r.tot.p + '</span><span>' + r.tot.c + '</span><span>' + r.tot.fa + '</span><span></span></div></div>' +
+    (r.notes && r.notes.length ? '<div class="fd-note">' + r.notes.map(esc).join('<br>') + '</div>' : '');
+}
+SC.food = function () {
+  var t = ymd(), d = foodDay(t);
+  if (!d) return topbar('جدول أكلك') + '<div class="card">كمّل بياناتك (العمر والطول والوزن) عشان نطلع لك جدولك. <button class="lnk" data-act="macros">السعرات</button></div>';
+  var f = d.f, pr = foodPrefs(), tot = d.meals.reduce(function (a, m) { if (m.pick) { a.k += m.pick.tot.k; a.p += m.pick.tot.p; a.c += m.pick.tot.c; a.f += m.pick.tot.fa; } return a; }, { k: 0, p: 0, c: 0, f: 0 });
+  var vegNote = pr.grp.veg && !LS.get('vegNote', 0) ? '<div class="fd-note">جدولك بدون خضار، فزدنا الفواكه والبقوليات عشان الألياف. <button class="lnk" data-act="vegOk">تمام</button></div>' : '';
+  return topbar('جدول أكلك', { right: '<button class="icon-btn" data-act="foodNoAsk" aria-label="ما آكله">' + ic('ban') + '</button>' }) +
+    '<div class="card fd-h"><div class="fd-k"><div><b>' + fmtN(f.kcal) + '</b><span>سعرة</span></div><div><b>' + f.protein + '</b><span>بروتين</span></div><div><b>' + f.carbs + '</b><span>كارب</span></div><div><b>' + f.fat + '</b><span>دهون</span></div></div>' +
+    '<p class="xs mut" style="margin:6px 0 0">اختر خيار واحد من كل وجبة. الكميات بالجرام وبمقاييس البيت، وزيت الطبخ محسوب. <button class="lnk" data-act="macros">نمط الأكل</button></p></div>' +
+    '<button class="ph-btn" data-act="sitAsk">' + ic('calendar-event') + '<span class="grow"><b>عندي ظرف</b><span class="xs mut d">عزيمة، مطعم، رمضان، سفر، دوام طويل</span></span>' + ic('chevron-left', 'mut') + '</button>' + vegNote +
+    d.meals.map(function (m) {
+      var r = m.pick; if (!r) return '<div class="card"><b>' + m.name + '</b><p class="xs mut">ما بقى خيارات بعد الاستبعاد. خفّف «ما آكله».</p></div>';
+      return '<section class="card fd-m"><div class="row between"><div><span class="vt-l">' + m.name + ' · حوالي ' + fmtN(m.target) + ' سعرة</span><h3 style="margin:2px 0 0">' + esc(r.name) + ' <span class="fd-kind">' + FOOD_KIND[r.kind] + '</span></h3></div><button class="v-chip" data-act="foodSwap" data-m="' + m.key + '">' + ic('replace') + 'بدّل</button></div>' + foodTable(r, m.key) + '</section>';
+    }).join('') +
+    '<div class="card fd-day"><b>مجموع اليوم</b><span>' + fmtN(tot.k) + ' سعرة · بروتين ' + tot.p + ' · كارب ' + tot.c + ' · دهون ' + tot.f + '</span></div>' +
+    '<p class="xs mut">الأرقام تقريبية من قيم غذائية عامة، وتختلف حسب الطبخ والمكونات. إذا عندك مرض مزمن، أو حامل، أو تاخذ علاج، استشر طبيبك أو أخصائي تغذية قبل تبدأ.</p>';
+};
+/** سؤال آخر اليوم: «مشيت على جدولي اليوم؟» (من 7 المغرب لين 4 الفجر، مرة وحدة) */
+function adhCard() {
+  var hr = new Date().getHours(); if (!(hr >= 19 || hr < 4)) return '';
+  var adh = (S.boot.settings || {}).adh || {}; if (adh[ymd()]) return '';
+  if (!Calc.home(S.boot, ymd()).food) return '';
+  return '<section class="v-card adh"><b>مشيت على جدولي اليوم؟</b><div class="tc-3">' + [['yes', 'أيوه'], ['almost', 'تقريباً'], ['no', 'لا']].map(function (x) { return '<button class="btn sm' + (x[0] === 'no' ? ' dark' : '') + '" data-act="adh" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
+}
+
+/* ===================== v3.5: بطاقة نِدّ ===================== */
+var CARD_STATS = [['strength', 'قوة', 'barbell'], ['commit', 'التزام', 'calendar-check'], ['endur', 'تحمل', 'heartbeat'], ['food', 'أكل', 'salad'], ['progress', 'تطور', 'trending-up'], ['sessions', 'جلسات', 'flame']];
+function ramadanNow() { try { var p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date()); var m = +(p.filter(function (x) { return x.type === 'month'; })[0] || {}).value, y = (p.filter(function (x) { return x.type === 'year'; })[0] || {}).value; return m === 9 ? String(y).replace(/\D/g, '') : ''; } catch (e) { return ''; } }
+function cardNow() {
+  var t = ymd(), c = Card.stats(S.boot, t), pe = Calc.addDays(t.slice(0, 7) + '-01', -1), prev = Card.stats(S.boot, pe);
+  c.delta = (S.boot.sessions || []).some(function (s) { return s.date.slice(0, 7) === pe.slice(0, 7); }) ? c.overall - prev.overall : null;
+  c.prevTier = prev.tier; c.ram = ramadanNow();
+  return c;
+}
+function cardHtml(c, face) {
+  var u = S.boot.user || {}, nm = String(u.name || '').split(' ')[0], cls = c.ram ? 'ramadan' : c.tier;
+  return '<div class="nc ' + cls + (face ? ' back' : '') + '" id="ncard"><div class="nc-in">' +
+    '<div class="nc-f nc-front"><span class="nc-shine"></span><div class="nc-top">' +
+    '<div class="nc-r"><b class="nc-o" data-n="' + c.overall + '">' + c.overall + '</b><span class="nc-t">' + c.title + '</span><i class="nc-line"></i><span class="nc-logo">' + logo(46) + '</span>' +
+    (c.delta != null && c.delta !== 0 ? '<span class="nc-d"><bdi dir="ltr">' + (c.delta > 0 ? '+' : '−') + Math.abs(c.delta) + '</bdi></span>' : '') + '</div>' +
+    '<div class="nc-av"><span>' + esc(nm.slice(0, 1)) + '</span></div></div>' +
+    '<div class="nc-m">' + (c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year) + '</div><div class="nc-n">' + esc(nm) + '</div><i class="nc-line w"></i>' +
+    '<div class="nc-s">' + CARD_STATS.map(function (x) { return '<div><b>' + c.s[x[0]] + '</b><span>' + ic(x[2]) + x[1] + '</span></div>'; }).join('') + '</div></div>' +
+    '<div class="nc-f nc-backf"><span class="nc-logo big">' + logo(120) + '</span><b>بطاقتك جاهزة</b><span>اضغط لكشفها</span></div></div></div>';
+}
+SC.card = function () {
+  var c = cardNow(), key = 'cardSeen_' + c.month, seen = LS.get(key, 0);
+  var tip = Card.tips(c)[0];
+  return '<div class="nc-page ' + (c.ram ? 'ramadan' : c.tier) + '"><div class="nc-head"><button class="icon-btn" data-act="back" aria-label="رجوع">' + ic('arrow-right') + '</button><div class="grow"><h2>بطاقتك' + (c.prevTier && c.prevTier !== c.tier && c.delta != null ? ' الجديدة' : '') + '</h2>' +
+    '<span class="nc-sub">' + (c.ram ? 'نسخة رمضان' : 'صرت ' + c.tierAr + ' هذا الشهر') + '</span></div><span class="vt-l">' + c.monthAr + '</span></div>' +
+    '<div class="nc-stage">' + cardHtml(c, !seen) + '</div>' +
+    '<div class="nc-btns"><button class="v-btn" data-act="cardShare">' + ic('share') + ' شاركها</button><button class="v-btn2" data-act="cardTips">وش يرفع تقييمي؟</button></div>' +
+    (tip ? '<div class="card nc-tip">أقرب لك: <b>' + tip.t + '</b> ويرتفع ' + ({ food: 'الأكل', commit: 'الالتزام', endur: 'التحمل', strength: 'القوة', progress: 'التطور' })[tip.k] + ' ' + tip.gain + '</div>' : '') + '</div>';
+};
+/** العدّاد من 0 للتقييم، واللمعة، والانقلاب أول مرة بالشهر */
+function cardAnim(reveal) {
+  var el = $('ncard'); if (!el) return;
+  var o = el.querySelector('.nc-o'), n = +o.dataset.n, t0 = 0;
+  var run = function () {
+    el.classList.remove('back'); el.classList.add('flip');
+    var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); o.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else el.classList.add('done'); };
+    requestAnimationFrame(step);
+  };
+  if (reveal) el.addEventListener('click', function f() { el.removeEventListener('click', f); LS.set('cardSeen_' + ymd().slice(0, 7), 1); run(); });
+  else run();
+  // الخاصة: اللون يتغير مع ميلان الجوال
+  if (el.classList.contains('special') && window.DeviceOrientationEvent) window.addEventListener('deviceorientation', function (e) { el.style.setProperty('--tilt', Math.round((e.gamma || 0) * 3) + 'deg'); });
+}
+/** صورة البطاقة للمشاركة (رسم على canvas) */
+function cardPng(c) {
+  var W = 720, H = 1000, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), cs = getComputedStyle($('ncard'));
+  var c1 = cs.getPropertyValue('--nc1').trim(), c2 = cs.getPropertyValue('--nc2').trim(), c3 = cs.getPropertyValue('--nc3').trim(), ink = cs.getPropertyValue('--ncink').trim();
+  var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c3);
+  var rr = function (X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  rr(0, 0, W, H, 56); x.fillStyle = g; x.fill();
+  x.fillStyle = cs.getPropertyValue('--ncav').trim(); x.beginPath(); x.arc(230, 240, 150, 0, 7); x.fill();
+  x.strokeStyle = c1; x.lineWidth = 10; x.stroke();
+  x.fillStyle = cs.getPropertyValue('--ncavt').trim(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
+  var nm = String((S.boot.user || {}).name || '').split(' ')[0];
+  x.font = '800 150px Cairo, "IBM Plex Sans Arabic", sans-serif'; x.fillText(nm.slice(0, 1), 230, 250);
+  x.fillStyle = ink; x.font = '800 130px Cairo, sans-serif'; x.fillText(String(c.overall), 540, 190);
+  x.font = '700 40px Cairo, sans-serif'; x.fillText(c.title, 540, 290);
+  x.font = '600 30px Cairo, sans-serif'; x.globalAlpha = 0.7; x.fillText(c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year, W / 2, 470); x.globalAlpha = 1;
+  x.font = '800 64px Cairo, sans-serif'; x.fillText(nm, W / 2, 545);
+  x.fillRect(110, 600, W - 220, 4);
+  CARD_STATS.forEach(function (s2, i) {
+    var col = i % 3, row = Math.floor(i / 3), X = W - 180 - col * 180, Y = 680 + row * 150;
+    x.font = '800 58px Cairo, sans-serif'; x.fillText(String(c.s[s2[0]]), X, Y);
+    x.font = '600 32px Cairo, sans-serif'; x.fillText(s2[1], X, Y + 56);
+  });
+  x.font = '700 30px Cairo, sans-serif'; x.globalAlpha = 0.65; x.fillText('نِدّ · Nidd', W / 2, H - 50); x.globalAlpha = 1;
+  return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+}
+
 SC.devices = function () {
   var u = S.boot.user, os = devOS(), cfg = S.boot.config || {}, lk = hLinked(), m = hModel();
   var head = topbar('الأجهزة الصحية');
@@ -2543,7 +3268,79 @@ function homeNote() {
 }
 
 /** بطاقة اليوم */
+/* ===================== v3.5: نِدّ البيت ===================== */
+function homeMode() { return (S.boot.settings || {}).mode === 'home'; }
+function homeSet() { return (S.boot.settings || {}).home || {}; }
+function homeUser() { var u = S.boot.user || {}; return { age: +u.age || 0, gender: u.gender || 'male' }; }
+function homeDone() { return (S.boot.sessions || []).filter(function (x) { return String(x.dayId).indexOf('h_') === 0; }); }
+function homeToday() { return Home.today(homeSet(), homeUser(), ymd(), lnow().getDay(), homeDone().length, S.boot.homeLib || {}); }
+function ytBtn(v) { return v ? '<a class="yt-b" href="' + esc(v) + '" target="_blank" rel="noopener">' + ic('brand-youtube') + 'شوف الحركة في يوتيوب</a>' : ''; }
+function homeCard() {
+  var t = homeToday(), h = homeSet(), sf = Home.safety(h, homeUser().age), doneToday = homeDone().some(function (x) { return x.date === ymd(); });
+  var warn = sf.any && !LS.get('hSafeOk', 0) ? '<div class="tc-w stale">' + ic('stethoscope') + '<span class="grow">استشر طبيبك قبل تبدأ' + (sf.auto ? '، لأن عمرك 65 أو أكثر' : '') + '</span><button class="lnk" data-act="hSafeOk">تمام</button></div>' : '';
+  var head = '<div class="tc-head"><div><div class="tc-sub">اليوم · ' + WD[lnow().getDay()] + ' · ' + esc(t.progName) + ' · المرحلة ' + t.phase + '</div>';
+  if (t.kind === 'strength' || t.kind === 'emom') {
+    return '<section class="tcard train">' + head + '<div class="tc-title">' + esc(t.name) + '</div></div></div>' +
+      '<div class="tc-meta">' + exCount(t.items.length) + (t.min ? ' · ' + t.min + ' دقيقة' : '') + (t.kind === 'emom' ? ' · اختياري' : '') + '</div>' + warn +
+      (doneToday ? '<div class="tc-opts done"><span>' + ic('check') + ' خلّصت جلسة اليوم</span></div>' : '') +
+      '<button class="tc-go" data-act="go" data-to="hsess"><span class="tc-play">' + ic('player-play-filled') + '</span>' + (doneToday ? 'شوف الجلسة' : 'ابدأ الجلسة') + '</button><span class="tc-band" aria-hidden="true"></span></section>';
+  }
+  if (t.kind === 'walk') {
+    var walked = (S.boot.sessions || []).some(function (x) { return x.date === ymd() && x.dayId === 'act'; });
+    return '<section class="tcard rest">' + head + '<div class="tc-title">' + esc(t.name) + '</div></div></div>' +
+      '<div class="tc-meta">' + (t.walk.note ? esc(t.walk.note) + ' · ' : '') + daysAr(t.walk.days) + ' بالأسبوع. تقدر تقسمه على مرتين، ووقت الحر في المول أو داخل البيت.</div>' + warn +
+      (walked ? '<div class="tc-opts done"><span>' + ic('check') + ' مشيت اليوم</span></div>' : '<button class="tc-go" data-act="hWalk" data-min="' + t.walk.min + '">' + ic('walk') + ' مشيت ' + t.walk.min + ' دقيقة</button>') + '</section>' +
+      '<button class="tc-link" data-act="otherAct">' + ic('walk') + 'مدة ثانية؟ سجّل نشاط</button>';
+  }
+  return '<section class="tcard rest full">' + head + '<div class="tc-title">راحة</div></div></div><div class="tc-meta">استرجاع. ومشي خفيف إذا تبي.</div>' + warn + '</section>';
+}
+/** «جلسة تمشي معك» */
+SC.hsess = function () {
+  var t = homeToday(), d = S.hs = S.hs && S.hs.date === ymd() && S.hs.key === t.key ? S.hs : { date: ymd(), key: t.key, start: Date.now(), reps: {}, done: {} };
+  if (!t.items) return topbar('جلسة اليوم') + '<div class="card">اليوم ' + esc(t.name || 'راحة') + '.</div>';
+  var row = function (it, i, pre) {
+    var k = pre + i, unit = it.unit, log = t.log && unit !== 's' && unit !== 'st';
+    var sets = []; for (var n = 0; n < it.sets; n++) sets.push(n);
+    return '<div class="card hs-ex' + (d.done[k] ? ' done' : '') + '"><div class="row between"><b>' + esc(it.name) + '</b><button class="ck' + (d.done[k] ? ' on' : '') + '" data-act="hsDone" data-k="' + k + '" aria-label="خلّصته">' + ic('check') + '</button></div>' +
+      '<div class="hs-dose"><bdi>' + it.sets + '</bdi> × <bdi>' + Home.fmt(it.reps, unit) + '</bdi>' + (it.note ? ' · ' + esc(it.note) : '') + '</div>' +
+      (unit === 's' ? '<button class="v-chip" data-act="hsTimer" data-s="' + parseInt(String(it.reps), 10) + '">' + ic('stopwatch') + ' مؤقت ' + parseInt(String(it.reps), 10) + ' ثانية</button>' : '') +
+      (log ? '<div class="hs-log">' + sets.map(function (n) { return '<input type="number" inputmode="numeric" class="hs-in" data-k="' + k + '" data-n="' + n + '" placeholder="' + parseInt(String(it.reps).split('–').pop(), 10) + '" value="' + esc((d.reps[k] || [])[n] || '') + '" aria-label="عدّات المجموعة ' + (n + 1) + '">'; }).join('') + '<span class="xs mut">عدّاتك</span></div>' : '') +
+      ytBtn(it.video) + '</div>';
+  };
+  return topbar(esc(t.name)) + '<div class="hs">' +
+    '<div class="hs-safe">' + ic('alert-triangle') + '<span>إذا حسيت بدوخة أو ألم في صدرك أو ضيق نفس، وقف فوراً.</span></div>' +
+    '<p class="xs mut">' + esc(t.progName) + ' · المرحلة ' + t.phase + (t.rest ? ' · الراحة ' + t.rest : '') + '. تقدر تتكلم وأنت تتمرن؟ إذا ما تقدر، خفّف.' + (t.note ? ' ' + esc(t.note) : '') + '</p>' +
+    (t.kind === 'emom' ? '<button class="v-btn2" data-act="hsEmom">' + ic('clock') + ' مؤقت الدقيقة (20 دقيقة)</button><div id="emom" class="hs-emom"></div>' : '') +
+    (t.warm ? '<div class="card"><b>الإحماء</b><ul class="fd-tips">' + t.warm.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>' : '') +
+    t.items.map(function (it, i) { return row(it, i, 'm'); }).join('') +
+    (t.balance ? '<div class="sec-h"><h3>التوازن (جنب كرسي أو جدار)</h3></div>' + t.balance.map(function (it, i) { return row(it, i, 'b'); }).join('') : '') +
+    '<p class="xs mut">بعد الجلسة: تمدد 3 دقايق.</p>' +
+    '<div class="tc-2"><button class="v-btn" data-act="hsFinish" data-v="ok">' + ic('check') + ' خلصتها</button><button class="v-btn2" data-act="hsFinish" data-v="hard">كانت صعبة</button></div></div>';
+};
+/** برنامجي في وضع البيت: المستوى والأدوات والخط الكبير */
+function homeProgram() {
+  var h = homeSet(), u = homeUser(), t = homeToday(), mx = Home.maxLevel(h, u.age), ord = ['beginner', 'intermediate', 'advanced'];
+  var lv = Home.clampLevel(h.level, h, u.age);
+  return '<div class="v-prog"><header class="v-head"><div><div class="vh-n">برنامجي</div><div class="vh-g">' + esc(t.progName) + ' · المرحلة ' + t.phase + ' من 3</div></div></header>' +
+    '<div class="sec-h"><h3>وش مستواك؟</h3></div><div class="ob-list">' + Home.LEVELS.map(function (x) {
+      var locked = ord.indexOf(x[0]) > ord.indexOf(mx);
+      return '<button class="ob-opt' + (lv === x[0] ? ' on' : '') + (locked ? ' lock' : '') + '" data-act="hLevel" data-v="' + x[0] + '"' + (locked ? ' aria-disabled="true"' : '') + '><b>' + x[1] + (locked ? ' ' + ic('lock') : '') + '</b><span class="vt-l">' + (locked ? (h.pp && !h.docOk ? 'بعد إذن طبيبتك' : 'مو متاح لعمرك') : x[2]) + '</span></button>';
+    }).join('') + '</div>' +
+    (h.pp && !h.docOk ? '<button class="v-btn2" data-act="hDocOk">' + ic('stethoscope') + ' طبيبتي سمحت لي</button>' : '') +
+    '<div class="sec-h"><h3>أدواتك</h3></div><div class="chips" style="flex-wrap:wrap">' + Home.TOOLS.map(function (x) { var on = (h.tools || []).indexOf(x[0]) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-act="hTool" data-v="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="card sws"><button class="swrow" data-act="hBig"><span class="grow"><span class="b">الخط الكبير</span><span class="xs mut d">خط وأزرار أكبر</span></span><span class="sw ' + (h.big ? 'on' : '') + '"><i></i></span></button></div>' +
+    '<div class="sec-h"><h3>جلسات البرنامج</h3></div>' + Object.keys(Home.P[t.prog].ses).map(function (k) {
+      var s2 = Home.P[t.prog].ses[k]; return '<div class="card"><b>' + esc(s2.name) + '</b><div class="xs mut">' + s2.items.map(function (r) { return esc((Home.EX[Home.alt(r[0], h.tools)] || [''])[0]); }).join('، ') + '</div></div>';
+    }).join('') +
+    '<button class="v-btn2" data-act="obStart">غيّر مكان تمرينك أو بياناتك</button></div>';
+}
+function saveHomeLocal(patch) {
+  var st = S.boot.settings, h = Object.assign({}, st.home || {}, patch); st.home = h; setBoot(S.boot); render();
+  call('saveHome', { home: h }, { quiet: true }).then(function (r) { S.boot.settings = r.settings; setBoot(S.boot); render(); }).catch(function (e) { toast(e.message); });
+}
+
 function todayCard(h) {
+  if (homeMode()) return homeCard();
   var c = h.card, d = S.draft;
   if (d) {
     var t = sessTotals();
@@ -2663,6 +3460,13 @@ function musclesCard() {
     return '<div class="mus-r"><span class="mus-m">' + x.name + '</span><span class="mus-b"><i class="' + (ok ? 'ok' : '') + '" style="width:' + Math.min(100, Math.round(x.n / 10 * 100)) + '%"></i></span><b class="en">' + x.n + '</b>' + (ok ? ic('check') : '<span></span>') + '</div>';
   }).join('') + '</button>';
 }
+/** v3.5: «اسأل الكوتش» و«ملخص الأسبوع» */
+function coachRow() {
+  var c = Card.stats(S.boot, ymd());
+  return '<button class="v-card nc-row ' + c.tier + '" data-act="go" data-to="card"><span class="nc-mini">' + c.overall + '</span><span class="grow"><b>بطاقتك لشهر ' + c.monthAr + '</b><span class="vt-l">' + c.title + ' · شوفها وشاركها</span></span>' + ic('chevron-left', 'mut') + '</button>' +
+    '<div class="co-row"><button class="v-card co-b" data-act="go" data-to="coach">' + ic('message-chatbot') + '<span class="grow"><b>اسأل الكوتش</b><span class="vt-l">يرد من أرقامك</span></span></button>' +
+    '<button class="v-card co-b" data-act="coachWeek">' + ic('calendar-stats') + '<span class="grow"><b>ملخص الأسبوع</b><span class="vt-l">وش تسوي الأسبوع الجاي</span></span></button></div>';
+}
 function tiles3(h) {
   var st = S.boot.settings || {}, g = goalOf(), lvl = st.level;
   if (g === 'cut' && lvl === 'beginner') g = 'recomp';
@@ -2675,7 +3479,7 @@ function tiles3(h) {
   if (w) wt = '<button class="v-tile" data-act="quickWeight"><span class="vt-l">وزنك</span><b>' + fw(w.now) + '</b><span class="vt-s ' + (w.dir === 'down' ? 'g' : w.dir === 'up' ? 'o' : '') + '">' + (w.dir === 'down' ? '↓ ' + Math.abs(w.delta) + ' أسبوعيًا' : w.dir === 'up' ? '↑ ' + w.delta + ' أسبوعيًا' : w.dir === 'flat' ? 'ثابت' : 'كجم') + '</span>' + spark(w.spark) + '</button>';
   else wt = '<button class="v-tile" data-act="quickWeight"><span class="vt-l">وزنك</span><b>—</b><span class="vt-s b-l">سجّل وزنك</span></button>';
   var f = h.food;
-  var food = '<button class="v-tile' + (f && !h.isNew ? '' : '') + '" data-act="macros"><span class="vt-l">سعرات أكلك المقترحة</span><b>' + (f ? fmtN(f.kcal) : '—') + '</b><span class="vt-s">' + (f ? 'بروتين ' + f.protein + ' جم' : 'كمّل بياناتك') + '</span>' +
+  var food = '<button class="v-tile' + (f && !h.isNew ? '' : '') + '" data-act="' + (f ? 'foodGo' : 'macros') + '"><span class="vt-l">سعرات أكلك المقترحة</span><b>' + (f ? fmtN(f.kcal) : '—') + '</b><span class="vt-s">' + (f ? 'بروتين ' + f.protein + ' جم' : 'كمّل بياناتك') + '</span>' +
     (f ? '<span class="vt-ring">' + ring(f.kP / Math.max(1, f.kcal), 'var(--h-ring2)', 30, 4, '', 'البروتين ' + Math.round(f.kP / f.kcal * 100) + '% من السعرات') + '</span>' : '') + '</button>';
   // v3.3 (H3): بطاقة «هدفك» انشالت، والوزن والسعرات بطاقتين جنب بعض
   return '<div class="v-tiles t2">' + wt + food + '</div>';
@@ -2832,6 +3636,7 @@ function agoDay(d) { var n = daysBetween(d, ymd()); return n <= 0 ? 'اليوم'
 
 var SETUP_STEPS = [['plan', 'حدد هدفك وخطتك', 'onboard'], ['tools', 'اختر أدواتك المتوفرة', 'onboard'], ['first', 'سجّل أول تمرين', ''], ['friend', 'أضف صديق يتمرن معك', 'friends']];
 function setupCard(h, small) {
+  if (homeMode()) return ''; // v3.5: خطوات البداية للنادي، ما تخص نِدّ البيت
   var st = h.setup.steps, done = SETUP_STEPS.filter(function (x) { return st[x[0]]; }).length;
   if (small) {
     var nx = SETUP_STEPS.filter(function (x) { return !st[x[0]]; })[0];
@@ -2863,7 +3668,8 @@ SC.home = function () {
   } else {
     // أول أسبوعين: «بدايتك في نِدّ» تاخذ مكان مربع «آخر جلسة» عشان الرئيسية تبقى بدون تمرير
     var t2 = h.setup.visible && !h.show.pr && !h.show.friends ? '' : tiles2(h);
-    body = todayCard(h) + watchCard() + kcalCard(h) + weekCard(h) + tiles3(h) + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : '');
+    body = homeMode() ? todayCard(h) + adhCard() + watchCard() + kcalCard(h) + tiles3(h) + coachRow() + t2 :
+      todayCard(h) + adhCard() + watchCard() + kcalCard(h) + weekCard(h) + tiles3(h) + coachRow() + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : '');
   }
   if (h.food && h.food.reset && !S.styleReset) {
     S.styleReset = 1;
@@ -2950,7 +3756,9 @@ function obInit(edit) {
   var g = st.goal || { cut: 'cut', bulk: 'bulk', maintain: 'fit' }[u.goal] || '';
   var nd = +st.days || trainDays();
   S.ob = {
-    step: 1, edit: !!edit, mig: mig, mode: st.mode === 'cardio' ? 'cardio' : '',
+    step: 1, edit: !!edit, mig: mig, mode: st.mode === 'cardio' ? 'cardio' : st.mode === 'home' ? 'home' : '',
+    where: st.mode === 'home' ? 'home' : st.mode === 'cardio' ? 'walk' : (edit || mig ? 'gym' : ''),
+    home: clone(st.home || { level: '', tools: [], safe: {}, pp: 0 }),
     goal: edit || mig ? g : (st.goal || ''), level: st.level || '', days: mig ? Math.max(1, nd || 3) : nd >= 3 && nd <= 6 ? nd : 0,
     tools: (st.tools && st.tools.length ? st.tools : ['machine', 'cable', 'dumbbell', 'barbell']).slice(),
     gender: u.gender || 'male', age: +u.age || '', height: +u.height || '', weight: lw || +u.startWeight || '', active: !!+st.active,
@@ -2963,7 +3771,9 @@ function obInit(edit) {
 function obSteps() {
   var o = S.ob;
   if (o.mig) return ['goal', 'level', 'tools'].concat(o.needData ? ['data'] : [], ['plan']);
-  return o.mode === 'cardio' ? ['goal', 'level', 'days', 'data', 'plan'] : ['goal', 'level', 'days', 'tools', 'data', 'plan'];
+  // v3.5: أول سؤال «وين تتمرن؟». البيت: أدواتك ثم السلامة ثم «وش مستواك؟»
+  if (o.where === 'home') return ['where', 'goal', 'data', 'htools', 'hsafe', 'hlevel', 'hplan'];
+  return ['where'].concat(o.mode === 'cardio' ? ['goal', 'level', 'days', 'data', 'plan'] : ['goal', 'level', 'days', 'tools', 'data', 'plan']);
 }
 function obKey() { return obSteps()[S.ob.step - 1]; }
 /** يقرأ خانات شاشة البيانات قبل أي إعادة رسم */
@@ -2985,7 +3795,34 @@ SC.onboard = function () {
   var head = '<div class="ob-top">' + (n > 1 || o.edit ? '<button class="icon-btn" data-act="obBack" aria-label="رجوع">' + ic('arrow-right') + '</button>' : '<span></span>') +
     (n <= total ? '<div class="ob-dots">' + steps.slice(0, total).map(function (x, i) { return '<i class="' + (i + 1 < n ? 'd' : i + 1 === n ? 'c' : '') + '"></i>'; }).join('') + '</div><span class="vt-l">' + n + ' من ' + total + '</span>' : '<span></span>') + '</div>';
   var cardio = o.mode === 'cardio';
-  if (key === 'goal') {
+  var hh = o.home || {};
+  if (key === 'where') {
+    body = '<h1 class="ob-h">وين تتمرن؟</h1><div class="ob-list">' + obOpt('obWhere', 'gym', o.where === 'gym', 'نادي', 'أجهزة ودنابل وبار') + obOpt('obWhere', 'home', o.where === 'home', 'بيت', 'حبال مقاومة أو دنابل خفيفة أو بدون أدوات') + obOpt('obWhere', 'walk', o.where === 'walk', 'مشي بس', 'مشي وكارديو بدون حديد') + '</div>';
+  } else if (key === 'htools') {
+    body = '<h1 class="ob-h">أدواتك</h1><p class="vt-l">اختر اللي عندك في البيت. التمرين اللي ما تتوفر أداته نحط بداله الأقرب له.</p><div class="ob-tools">' + Home.TOOLS.map(function (t) {
+      var on = (hh.tools || []).indexOf(t[0]) >= 0; return '<button class="ob-tool' + (on ? ' on' : '') + '" data-act="obHTool" data-v="' + t[0] + '" aria-pressed="' + on + '">' + ic(t[2]) + '<b>' + t[1] + '</b></button>';
+    }).join('') + '</div>';
+    foot = '<button class="v-btn" data-act="obNext"' + ((hh.tools || []).length ? '' : ' disabled') + '>التالي</button>';
+  } else if (key === 'hsafe') {
+    var sen = Home.senior(o.age), sf = hh.safe || {};
+    body = '<h1 class="ob-h">قبل ما تبدأ</h1><p class="vt-l">جاوب بصدق. أي «أيوه» نبدأ معك بالأخف، وننصحك تستشير طبيبك.</p>' +
+      Home.SAFE.map(function (q) { var v = sen ? 1 : sf[q[0]]; return '<div class="rd-q"><span class="sm b">' + q[1] + '</span><div class="rd-o">' + [[1, 'أيوه'], [0, 'لا']].map(function (x) { return '<button class="chip' + (v === x[0] || (x[0] === 0 && v === 0) ? ' on' : '') + '" data-act="obSafe" data-k="' + q[0] + '" data-v="' + x[0] + '"' + (sen ? ' disabled' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('') +
+      (sen ? '<p class="vs-note">عمرك 65 أو أكثر، فاعتبرنا الجواب «أيوه». استشر طبيبك قبل تبدأ.</p>' : '') +
+      (Home.askBirth(o.gender, o.age) ? '<div class="rd-q"><span class="sm b">ولدتي آخر 3 شهور؟</span><div class="rd-o">' + [[1, 'أيوه'], [0, 'لا']].map(function (x) { return '<button class="chip' + ((+hh.pp || 0) === x[0] && hh.ppA ? ' on' : '') + '" data-act="obPP" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' : '');
+    var anyY = sen || Home.SAFE.some(function (q) { return sf[q[0]]; }) || hh.pp;
+    foot = (anyY ? '<p class="vs-note">استشر طبيبك قبل تبدأ.</p>' : '') + '<button class="v-btn" data-act="obNext">التالي</button>';
+  } else if (key === 'hlevel') {
+    var mx = Home.maxLevel(hh, o.age), ord = ['beginner', 'intermediate', 'advanced'];
+    body = '<h1 class="ob-h">وش مستواك؟</h1><div class="ob-list">' + Home.LEVELS.map(function (x) {
+      var locked = ord.indexOf(x[0]) > ord.indexOf(mx);
+      return '<button class="ob-opt' + (hh.level === x[0] ? ' on' : '') + (locked ? ' lock' : '') + '" data-act="obHLevel" data-v="' + x[0] + '"><b>' + x[1] + (locked ? ' ' + ic('lock') : '') + '</b><span class="vt-l">' + (locked ? (hh.pp ? 'بعد إذن طبيبتك' : 'مو متاح لعمرك') : x[2]) + '</span></button>';
+    }).join('') + '</div><p class="vt-l">تقدر تغيّره وقت ما تبي من «برنامجي».</p>';
+  } else if (key === 'hplan') {
+    var pid = Home.progOf(hh, { age: o.age, gender: o.gender }), pp2 = Home.P[pid];
+    body = '<h1 class="ob-h">خطتك</h1><div class="ob-prog on"><span class="vt-l">نِدّ البيت</span><b>' + esc(pp2.name) + '</b><span class="vt-l">' + daysAr(pp2.days.length) + ' قوة بالأسبوع' + (pp2.walk ? ' ومشي في الأيام الثانية، يبدأ ' + pp2.walk[0][0] + ' دقايق' : '') + (pp2.emom ? '، ويوم تحمل اختياري' : '') + ' · الجلسة ' + pp2.min + ' دقيقة</span></div>' +
+      '<p class="vt-l">كل تمرين معه زر «شوف الحركة في يوتيوب».</p>';
+    foot = '<button class="v-btn" data-act="obFinish"' + (o.saving ? ' disabled' : '') + '>' + (o.saving ? 'جارٍ تجهيز خطتك…' : 'ابدأ') + '</button>';
+  } else if (key === 'goal') {
     body = (o.mig ? OB_NEWS + '<h1 class="ob-h">حدّث خطتك: وش هدفك؟</h1>' : '<h1 class="ob-h">وش هدفك؟</h1>') + '<div class="ob-list">' + OB_GOALS.map(function (g) { return obOpt('obGoal', g[0], o.goal === g[0], g[1], g[2]); }).join('') + '</div>';
   } else if (key === 'level') {
     body = '<h1 class="ob-h">وش مستواك؟</h1><div class="ob-list">' + OB_LEVELS.map(function (g) { return obOpt('obLevel', g[0], o.level === g[0], g[1], g[2]); }).join('') + '</div>';
@@ -3049,6 +3886,7 @@ function saveSettingsLocal(obj) {
 
 /* ---------- برنامجي (الشاشة ٤) ---------- */
 SC.program = function () {
+  if (homeMode()) return homeProgram();
   var b = S.boot, p = b.program || [];
   if (!p.length) return SC.choose();
   var sch = b.settings.schedule || {}, today = lnow().getDay(), ws = Calc.weekStart(ymd());
@@ -3135,6 +3973,7 @@ SC.library = function (p) {
   var list = all.filter(function (e) { return !m || e.muscle === m; });
   return topbar(pick ? (p.swap != null ? 'اختر البديل' : 'أضف تمرين') : 'مكتبة التمارين') +
     '<div class="search">' + ic('search') + '<input data-filter="1" placeholder="ابحث عن تمرين…" value="' + esc(S.libQ) + '" dir="auto" aria-label="بحث"></div>' +
+    (pick && photoOn() ? '<button class="ph-btn" data-act="photoGo">' + ic('camera') + '<span class="grow"><b>صوّر الجهاز</b><span class="xs mut d">نعرفه لك ونضيفه</span></span>' + ic('chevron-left', 'mut') + '</button>' + photoInput() : '') +
     '<div class="chips"><button class="chip ' + (!m ? 'on' : '') + '" data-act="libM" data-m="">الكل</button>' +
     Object.keys(MUS).map(function (k) { return '<button class="chip ' + (m === k ? 'on' : '') + '" data-act="libM" data-m="' + k + '">' + MUS[k] + '</button>'; }).join('') + '</div>' +
     '<div class="xs mut" id="libCount">' + list.length + ' تمرين</div><div class="col" id="libList">' +
@@ -3727,18 +4566,20 @@ SC.friends = function () {
 /* ---------- المزيد ---------- */
 SC.more = function () {
   var u = S.boot.user;
-  var items = [['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
+  var items = [['coach', 'message-chatbot', 'كوتش نِدّ'], ['gym', 'building-community', 'ناديك'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
     ['me', 'heart-rate-monitor', 'جسمي: الوزن والتغذية'], ['friends', 'users', 'الأصدقاء'], ['notify', 'bell', 'التنبيهات'], ['feedback', 'message-2', 'أرسل ملاحظاتك'], ['account', 'user-cog', 'الحساب والأمان'], ['privacy', 'shield-check', 'الخصوصية والشروط']];
   if (!RAMADAN_UI) items = items.filter(function (x) { return x[0] !== 'ramadan'; });
   if (u.role === 'admin') items.push(['admin', 'shield-lock', 'لوحة الأدمن']);
   return '<h1 class="pg-h">حسابي</h1>' +
     '<button class="profile" data-act="go" data-to="account"><div class="avatar">' + esc(initials(u.name)) + '</div><div class="grow"><div class="b">' + esc(u.name) + '</div><div class="xs mut en" style="text-align:right">' + (u.username ? '@' + esc(u.username) + ' · ' : '') + esc(u.phone) + '</div></div>' + ic('chevron-left', 'mut') + '</button>' +
     '<div class="menu">' + items.map(function (x) {
+      if (x[0] === 'gym') return '<button data-act="gymAsk">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + ((S.boot.settings || {}).gym ? '<span class="xs d mut">' + esc(S.boot.settings.gym) + '</span>' : '') + '</span>' + ic('chevron-left', 'mut') + '</button>';
+      if (x[0] === 'coach' && aiOk()) return '<button data-act="go" data-to="coach">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d ok-tx">موافق · <span class="lnk" data-act="coachNo">اسحب الموافقة</span></span></span>' + ic('chevron-left', 'mut') + '</button>';
       var sub = x[0] === 'devices' && hLinked() ? '<span class="xs d ok-tx">مربوطة' + (+u.hlast ? ' · آخر تحديث ' + hAgo(+u.hlast) : '') + '</span>' : '';
       return '<button data-act="' + (TABS.indexOf(x[0]) >= 0 ? 'tabgo' : 'go') + '" data-to="' + x[0] + '">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + sub + '</span>' + ic('chevron-left', 'mut') + '</button>';
     }).join('') + '<button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
     (u.role !== 'admin' ? '<div class="center xs mut sub-me">' + ic('calendar') + ' اشتراكك: ' + subTxt(u.subEnd) + '</div>' : '') +
-    '<div class="center xs mut"><span class="en">Nidd v3.4 · All You Nidd</span></div>' + nav('more');
+    '<div class="center xs mut"><span class="en">Nidd v3.5 · All You Nidd</span></div>' + nav('more');
 };
 
 SC.feedback = function () {
@@ -3985,6 +4826,21 @@ var ACT = {
 
   /* أسئلة البداية (الخطوة ٥) */
   obStart: function () { obInit(true); go('onboard', {}); },
+  obWhere: function (el) {
+    var o = S.ob, v = el.dataset.v; o.where = v; o.mode = v === 'walk' ? 'cardio' : v === 'home' ? 'home' : ''; o.step = 2; render(); window.scrollTo(0, 0);
+  },
+  obHTool: function (el) {
+    var h = S.ob.home, t = h.tools || [], v = el.dataset.v, i = t.indexOf(v);
+    if (v === 'none') t = i >= 0 ? [] : ['none']; else { t = t.filter(function (x) { return x !== 'none'; }); if (i >= 0) t.splice(t.indexOf(v), 1); else t.push(v); }
+    h.tools = t; render();
+  },
+  obSafe: function (el) { var h = S.ob.home; h.safe = h.safe || {}; h.safe[el.dataset.k] = +el.dataset.v; render(); },
+  obPP: function (el) { var h = S.ob.home; h.pp = +el.dataset.v; h.ppA = 1; if (h.pp) h.docOk = 0; render(); },
+  obHLevel: function (el) {
+    var h = S.ob.home, v = el.dataset.v;
+    if (Home.clampLevel(v, h, S.ob.age) !== v) { h.level = Home.clampLevel(v, h, S.ob.age); render(); return toast(h.pp ? 'مبتدئ بس لين تضغطين «طبيبتي سمحت لي» من «برنامجي»' : 'أعلى مستوى لعمرك متوسط'); }
+    h.level = v; S.ob.step++; render(); window.scrollTo(0, 0);
+  },
   obGoal: function (el) { S.ob.goal = el.dataset.v; S.ob.step++; render(); window.scrollTo(0, 0); },
   obLevel: function (el) { S.ob.level = el.dataset.v; S.ob.step++; render(); },
   obDays: function (el) {
@@ -4021,6 +4877,13 @@ var ACT = {
   obFinish: function () {
     var o = S.ob, cardio = o.mode === 'cardio';
     if (o.saving) return;
+    if (o.where === 'home') {
+      var hh = o.home; if (Home.senior(o.age)) hh.safe = { heart: 1, bp: 1, joints: 1, dizzy: 1 };
+      hh.level = Home.clampLevel(hh.level || 'beginner', hh, o.age); hh.start = ymd();
+      o.saving = true; render();
+      return call('onboard', { goal: o.goal, level: hh.level, days: 3, tools: [], active: o.active, gender: o.gender, age: o.age, height: o.height, weight: o.weight, mode: 'home', home: hh, addW: true })
+        .then(function (b) { setBoot(b); S.ob = null; go('home', {}, { root: true }); toast('خطتك جاهزة 💪'); }).catch(function (e) { o.saving = false; render(); toast(e.message); });
+    }
     var rd = Math.min(6, Math.max(3, o.days || 3));
     var p = { goal: o.goal, level: o.level, days: o.days || 3, tools: cardio ? [] : o.tools, active: o.active, gender: o.gender, age: o.age, height: o.height, weight: o.weight,
       keep: !cardio && o.keep, mode: o.mode, mig: o.mig, addW: obSteps().indexOf('data') >= 0, tpl: cardio || o.keep ? '' : (o.tpl || Calc.recommend(rd, o.level)) };
@@ -4172,6 +5035,7 @@ var ACT = {
     var sc = S.swScope || 'once';
     var scope = ctx === 'sess' && S.draft && S.draft.dayId ? '<div class="seg2 sw-sc" role="group" aria-label="مدة التبديل"><button class="' + (sc === 'once' ? 'on' : '') + '" data-act="swScope" data-v="once" data-ctx="' + ctx + '" data-i="' + i + '" aria-pressed="' + (sc === 'once') + '">لهذي الجلسة فقط</button><button class="' + (sc === 'perm' ? 'on' : '') + '" data-act="swScope" data-v="perm" data-ctx="' + ctx + '" data-i="' + i + '" aria-pressed="' + (sc === 'perm') + '">دائم في برنامجي</button></div>' : '';
     openSheet('<h2>بدّل <span class="en">' + esc(cur.name) + '</span></h2>' + scope +
+      (ctx === 'sess' && photoOn() ? '<button class="ph-btn" data-act="photoSwap" data-i="' + i + '">' + ic('camera') + '<span class="grow"><b>الجهاز مشغول؟ صوّر البديل</b></span>' + ic('chevron-left', 'mut') + '</button>' : '') +
       (same.length ? '<p class="sm mut">نفس الحركة بأدواتك (لو الجهاز مشغول)</p><div class="col">' + same.map(function (x) {
         var e = S.ex[x.ex];
         return '<button class="list-item" data-act="swapEx" data-ctx="' + ctx + '" data-i="' + i + '" data-id="' + esc(e.id) + '">' + thumb(e) + '<div class="grow"><div class="en b ell" style="text-align:right">' + esc(e.name) + '</div><div class="xs mut">' + (Calc.TOOL_AR[x.tool] || EQ[e.equip] || '') + '</div></div></button>';
@@ -4180,6 +5044,153 @@ var ACT = {
       alts.map(function (e) {
         return '<button class="list-item" data-act="swapEx" data-ctx="' + ctx + '" data-i="' + i + '" data-id="' + esc(e.id) + '">' + thumb(e) + '<div class="grow"><div class="en b ell" style="text-align:right">' + esc(e.name) + '</div><div class="xs mut">' + (EQ[e.equip] || '') + ' • ' + (TY[e.type] || '') + '</div></div></button>';
       }).join('') + '</div><button class="btn dark" data-act="swapLib" data-ctx="' + ctx + '" data-i="' + i + '">' + ic('books') + ' كل التمارين</button>');
+  },
+  foodGo: function () { go('food'); },
+  vegOk: function () { LS.set('vegNote', 1); render(); },
+  adh: function (el) {
+    var v = el.dataset.v; S.boot.settings.adh = S.boot.settings.adh || {}; S.boot.settings.adh[ymd()] = v; setBoot(S.boot);
+    var m = LS.get('adh', {}) || {}; m[ymd()] = v; LS.set('adh', m); render(); toast(v === 'yes' ? 'كفو، كمّل كذا 💪' : 'تمام، بكرة يوم جديد');
+    call('foodAdh', { date: ymd(), v: v }, { quiet: true }).catch(function () {});
+  },
+  foodSwap: function (el) {
+    var mk = el.dataset.m, d = foodDay(ymd()), m = d.meals.filter(function (x) { return x.key === mk; })[0], list = Food.swaps(m);
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">بدّل ' + m.name + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="xs mut" style="margin:0">بنفس السعرات تقريباً، والأقرب بالبروتين أول.</p>' +
+      list.map(function (r) { return '<button class="list-item" data-act="foodPick" data-m="' + mk + '" data-id="' + r.id + '"><div class="grow"><div class="b">' + esc(r.name) + ' <span class="fd-kind">' + FOOD_KIND[r.kind] + '</span></div><div class="xs mut">' + r.tot.k + ' سعرة · بروتين ' + r.tot.p + ' · كارب ' + r.tot.c + ' · دهون ' + r.tot.fa + '</div></div>' + ic('chevron-left', 'mut') + '</button>'; }).join('') + '</div>');
+  },
+  foodPick: function (el) { var a = LS.get('foodSel', {}) || {}, t = ymd(); a = a[t] ? a : {}; a[t] = a[t] || {}; a[t][el.dataset.m] = el.dataset.id; Object.keys(a).forEach(function (k) { if (k !== t) delete a[k]; }); LS.set('foodSel', a); closeSheet(); render(); },
+  foodNo: function (el) {
+    var fid = el.dataset.f, mk = el.dataset.m, nm = Food.FOODS[fid][0];
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما تاكل ' + esc(nm) + '؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<button class="v-btn" data-act="foodOnce" data-m="' + mk + '" data-f="' + fid + '">لهذي المرة</button><button class="v-btn2" data-act="foodNever" data-f="' + fid + '">ما آكله أبداً</button><p class="xs mut">إذا سعراته كثيرة نزيد المكوّن الأساسي في نفس الوجبة عشان توصل لهدفك.</p></div>');
+  },
+  foodOnce: function (el) { var a = LS.get('foodOnce', {}) || {}, t = ymd(); var b = {}; b[t] = a[t] || {}; b[t][el.dataset.m] = b[t][el.dataset.m] || {}; b[t][el.dataset.m][el.dataset.f] = 1; LS.set('foodOnce', b); closeSheet(); render(); },
+  foodNever: function (el) {
+    var st = S.boot.settings, no = (st.foodNo || []).slice(); if (no.indexOf(el.dataset.f) < 0) no.push(el.dataset.f);
+    st.foodNo = no; setBoot(S.boot); closeSheet(); render(); toast('ما بيطلع لك بعد اليوم');
+    call('saveFood', { no: no }, { quiet: true }).catch(function () {});
+  },
+  foodNoAsk: function () {
+    var st = S.boot.settings || {}, g = st.foodGrp || [], no = st.foodNo || [];
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما آكله</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">استبعد مجموعة كاملة. أي وصفة فيها تتعدّل أو تنشال من خياراتك.</p><div class="chips" style="flex-wrap:wrap">' +
+      Food.GROUPS.map(function (x) { var on = g.indexOf(x[0]) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-act="foodGrp" data-g="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      (no.length ? '<p class="sm b" style="margin:10px 0 4px">ما تاكلها أبداً</p><div class="chips" style="flex-wrap:wrap">' + no.map(function (f) { return Food.FOODS[f] ? '<button class="chip on" data-act="foodUnNo" data-f="' + f + '">' + esc(Food.FOODS[f][0]) + ' ' + ic('x') + '</button>' : ''; }).join('') + '</div>' : '') + '</div>');
+  },
+  foodGrp: function (el) {
+    var st = S.boot.settings, g = (st.foodGrp || []).slice(), k = el.dataset.g, i = g.indexOf(k);
+    if (i >= 0) g.splice(i, 1); else g.push(k);
+    if (k === 'veg' && i < 0) LS.set('vegNote', 0);
+    st.foodGrp = g; setBoot(S.boot); ACT.foodNoAsk(); render();
+    call('saveFood', { grp: g }, { quiet: true }).catch(function () {});
+  },
+  foodUnNo: function (el) { var st = S.boot.settings; st.foodNo = (st.foodNo || []).filter(function (x) { return x !== el.dataset.f; }); setBoot(S.boot); ACT.foodNoAsk(); render(); call('saveFood', { no: st.foodNo }, { quiet: true }).catch(function () {}); },
+  sitAsk: function () {
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">عندي ظرف</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      [['feast', 'confetti'], ['rest', 'tools-kitchen-2'], ['ramadan', 'moon'], ['travel', 'plane'], ['long', 'briefcase']].map(function (x) { var s2 = Food.SIT[x[0]]; return '<button class="list-item" data-act="sitGo" data-k="' + x[0] + '">' + ic(x[1]) + '<div class="grow"><div class="b">' + s2.name + '</div><div class="xs mut">' + s2.sub + '</div></div>' + ic('chevron-left', 'mut') + '</button>'; }).join('') + '</div>');
+  },
+  sitGo: function (el) {
+    var d = foodDay(ymd()), pr = foodPrefs(), s2 = Food.situation(el.dataset.k, { kcal: d.f.kcal }, { style: d.f.style, no: pr.no, grp: pr.grp });
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">' + s2.name + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="xs mut" style="margin:0">' + s2.sub + '</p>' +
+      (s2.meals ? s2.meals.map(function (m) { return '<div class="fd-m"><b>' + esc(m.name) + ' · ' + m.tot.k + ' سعرة</b>' + foodTable(m, '') + '</div>'; }).join('') + '<div class="fd-day"><b>مجموع اليوم</b><span>' + fmtN(s2.tot.k) + ' سعرة · بروتين ' + s2.tot.p + ' · كارب ' + s2.tot.c + ' · دهون ' + s2.tot.fa + '</span></div>' : '') +
+      '<ul class="fd-tips">' + s2.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>');
+  },
+  hSafeOk: function () { LS.set('hSafeOk', 1); render(); },
+  hWalk: function (el) {
+    var m = +el.dataset.min, started = Date.now() - m * 60000, item = { dev: 'walk', name: 'مشي', min: m, when: 'solo' };
+    var payload = { id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: dayOf(started), dayId: 'act', dayName: 'مشي', startedAt: started, duration: m, sets: [], cardio: [item] };
+    enqueue('session', payload, 's:' + payload.id); render(); toast('انحفظ المشي ' + m + ' دقيقة 💪');
+  },
+  hsDone: function (el) { var d = S.hs; d.done[el.dataset.k] = !d.done[el.dataset.k]; render(); },
+  hsTimer: function (el) {
+    var n = +el.dataset.s, b = el; if (S.hsT) clearInterval(S.hsT);
+    var end = Date.now() + n * 1000;
+    S.hsT = setInterval(function () { var r = Math.ceil((end - Date.now()) / 1000); b.textContent = r > 0 ? r + ' ث' : 'خلص ✓'; if (r <= 0) { clearInterval(S.hsT); if (navigator.vibrate) navigator.vibrate(300); } }, 250);
+  },
+  hsEmom: function () {
+    var box = $('emom'), t = homeToday(), end = Date.now() + 20 * 60000; if (S.hsT) clearInterval(S.hsT);
+    S.hsT = setInterval(function () {
+      var left = end - Date.now(); if (left <= 0) { clearInterval(S.hsT); box.textContent = 'خلصت ✓'; return; }
+      var m = 19 - Math.floor(left / 60000), s2 = Math.ceil((left % 60000) / 1000), it = t.items[m % t.items.length];
+      box.innerHTML = '<b>الدقيقة ' + (m + 1) + ' من 20</b><span>' + esc(it.name) + ' · ' + Home.fmt(it.reps, it.unit) + '</span><span class="hs-big">' + s2 + '</span>';
+    }, 250);
+  },
+  hsFinish: function (el) {
+    var t = homeToday(), d = S.hs || {}, hard = el.dataset.v === 'hard', sets = [];
+    document.querySelectorAll('.hs-in').forEach(function (f) { var k = f.dataset.k; d.reps[k] = d.reps[k] || []; d.reps[k][+f.dataset.n] = f.value; });
+    t.items.forEach(function (it, i) {
+      var k = 'm' + i, num = parseInt(String(it.reps).split('–').pop(), 10) || 1;
+      for (var n = 0; n < it.sets; n++) { var r = +((d.reps[k] || [])[n]) || (t.log ? 0 : num); if (r > 0) sets.push({ exId: 'h_' + it.id, exName: it.name, setNo: n + 1, w: 0, r: r }); }
+    });
+    if (!sets.length) sets.push({ exId: 'h_' + t.items[0].id, exName: t.items[0].name, setNo: 1, w: 0, r: 1 });
+    var min = Math.max(5, Math.round((Date.now() - (d.start || Date.now())) / 60000));
+    var payload = { id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: ymd(), dayId: 'h_' + t.key, dayName: t.name, startedAt: d.start || Date.now(), duration: min, rpe: hard ? 9 : 6, sets: sets };
+    enqueue('session', payload, 's:' + payload.id);
+    // «كانت صعبة» جلستين ورا بعض يرجعك خطوة
+    var prev = homeDone().filter(function (x) { return x.id !== payload.id; })[0];
+    if (hard && prev && +prev.rpe >= 9) { saveHomeLocal({ back: Math.min(2, (+homeSet().back || 0) + 1) }); toast('خففنا لك خطوة، وترجع تزيد لما ترتاح'); }
+    else toast(hard ? 'تمام، الجلسة الجاية نشوف' : 'كفو، خلّصت جلسة اليوم 💪');
+    S.hs = null; if (S.hsT) clearInterval(S.hsT); go('home', {}, { root: true });
+  },
+  hLevel: function (el) {
+    var v = el.dataset.v, h = homeSet(), u = homeUser();
+    if (Home.clampLevel(v, h, u.age) !== v) return toast(h.pp && !h.docOk ? 'مبتدئ بس لين تضغطين «طبيبتي سمحت لي»' : 'أعلى مستوى لعمرك متوسط');
+    saveHomeLocal({ level: v, start: ymd(), back: 0 });
+  },
+  hDocOk: function () { confirmSheet('طبيبتك سمحت لك؟', 'بنفتح لك كل المستويات. لو حسيتي بثقل أو ألم أسفل البطن، توقفي وراجعي طبيبتك.', 'أيوه، سمحت لي', 'hDocGo'); },
+  hDocGo: function () { closeSheet(); saveHomeLocal({ docOk: 1 }); },
+  hTool: function (el) {
+    var t = (homeSet().tools || []).slice(), v = el.dataset.v, i = t.indexOf(v);
+    if (v === 'none') t = i >= 0 ? [] : ['none']; else { t = t.filter(function (x) { return x !== 'none'; }); if (i >= 0) t.splice(t.indexOf(v), 1); else t.push(v); }
+    saveHomeLocal({ tools: t });
+  },
+  hBig: function () { saveHomeLocal({ big: homeSet().big ? 0 : 1 }); },
+  cardShare: function () {
+    var c = cardNow();
+    cardPng(c).then(function (blob) {
+      var f = new File([blob], 'nidd-card.png', { type: 'image/png' }), txt = 'بطاقتي في نِدّ: ' + c.overall + ' «' + c.title + '» 💪';
+      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], text: txt }).catch(function () {});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nidd-card.png'; a.click(); toast('نزّلنا صورة البطاقة');
+    });
+  },
+  cardTips: function () {
+    var c = cardNow(), t = Card.tips(c), nm = { food: 'الأكل', commit: 'الالتزام', endur: 'التحمل', strength: 'القوة', progress: 'التطور' };
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">وش يرفع تقييمي؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="xs mut" style="margin:0">التقييم متوسط خمسة: القوة والالتزام والتحمل والأكل والتطور. و«جلسات» عددها هذا الشهر.</p>' +
+      t.map(function (x) { return '<div class="list-item"><div class="grow"><div class="b">' + x.t + '</div><div class="xs mut">' + x.why + '</div></div><span class="nc-g">' + nm[x.k] + ' +' + x.gain + '</span></div>'; }).join('') + '</div>');
+  },
+  coachYes: function () { call('coachConsent', { ok: 1 }).then(function (r) { S.boot.settings.aiOk = r.aiOk; setBoot(S.boot); render(); }).catch(function (e) { toast(e.message); }); },
+  coachNo: function (ev) {
+    confirmSheet('تسحب موافقتك؟', 'الكوتش يوقف ويوقف ملخص الأسبوع. تقدر توافق من جديد وقت ما تبي.', 'اسحبها', 'coachNoGo', '', true);
+  },
+  coachNoGo: function () { closeSheet(); call('coachConsent', { ok: 0 }).then(function () { S.boot.settings.aiOk = ''; LS.set('coachChat', []); setBoot(S.boot); render(); toast('سحبنا الموافقة'); }).catch(function (e) { toast(e.message); }); },
+  coachSug: function (el) { $('coQ').value = el.dataset.q; ACT.coachSend(); },
+  coachSend: function () {
+    var f = $('coQ'), q = f ? f.value.trim() : ''; if (!q || S.coachWait) return;
+    var hist = (LS.get('coachChat', []) || []).slice(-6);
+    coachPush('u', q); S.coachWait = 1; render(); var l = $('coList'); if (l) l.lastElementChild.scrollIntoView({ block: 'end' });
+    call('coachAsk', { q: q, hist: hist, ctx: coachCtx() }, { quiet: true, timeout: 45000 }).then(function (r) { coachPush('a', r.a); })
+      .catch(function (e) { coachPush('a', coachErr(e)); })
+      .then(function () { S.coachWait = 0; if (S.route === 'coach') { render(); var l2 = $('coList'); if (l2 && l2.lastElementChild) l2.lastElementChild.scrollIntoView({ block: 'end' }); } });
+  },
+  coachWeek: function () {
+    if (!aiOk()) return go('coach');
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ملخص الأسبوع</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><div class="co-wk" id="coWk"><div class="co-m a wait"><i></i><i></i><i></i></div></div></div>');
+    call('coachWeek', { ctx: coachCtx() }, { quiet: true, timeout: 60000 }).then(function (r) { S.boot.settings.aiWeek = { wk: r.wk, a: r.a }; var w = $('coWk'); if (w) w.innerHTML = esc(r.a).replace(/\n/g, '<br>'); })
+      .catch(function (e) { var w = $('coWk'); if (w) w.textContent = coachErr(e); });
+  },
+  gymAsk: function () {
+    var g = (S.boot.settings || {}).gym || '';
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ناديك</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">اسم النادي والفرع. الأجهزة اللي تأكدها بـ«صوّر الجهاز» تنحفظ لكل أعضائه.</p><input id="gymN" maxlength="60" placeholder="مثال: فتنس تايم، فرع الملقا" value="' + esc(g) + '"><button class="v-btn" data-act="gymSave">احفظ</button></div>');
+  },
+  gymSave: function () {
+    var g = ($('gymN') || {}).value || ''; closeSheet();
+    call('setGym', { gym: g }).then(function (r) { S.boot.settings.gym = r.gym; S.gymM = r.machines; setBoot(S.boot); render(); toast(r.gym ? 'حفظنا ناديك' : 'شلنا النادي'); }).catch(function (e) { toast(e.message); });
+  },
+  photoGo: function () { var f = $('mPhoto'); if (f) f.click(); },
+  photoAgain: function () { closeSheet(); var f = $('mPhoto'); if (f) f.click(); },
+  photoSwap: function (el) { closeSheet(); S.libQ = ''; S.libM = ''; go('library', { pick: 'sess', swap: +el.dataset.i }); setTimeout(function () { var f = $('mPhoto'); if (f) f.click(); }, 50); },
+  photoPick: function (el) {
+    var id = el.dataset.id; closeSheet();
+    if ((S.boot.settings || {}).gym) call('machineConfirm', { exId: id }, { quiet: true }).then(function (r) { S.gymM = r.machines; }).catch(function () {});
+    ACT.pickEx({ dataset: { id: id } });
   },
   hcHide: function () { LS.set('hcHide', 1); render(); },
   hLink: function () {
@@ -4863,6 +5874,14 @@ function autoNext() {
 /** v3.3 (U1): الجاهزية المختارة اليوم من بطاقة اليوم */
 function readyToday() { var r = LS.get('rdToday', null); return r && r.date === ymd() ? r : null; }
 function sessCount() { return (S.boot.sessions || []).filter(function (x) { return x.dayId !== 'act'; }).length; }
+
+document.addEventListener('change', function (ev) {
+  if (!ev.target || ev.target.id !== 'mPhoto' || !ev.target.files || !ev.target.files[0]) return;
+  var file = ev.target.files[0]; ev.target.value = '';
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">نشوف الجهاز…</b></div><div class="co-m a wait"><i></i><i></i><i></i></div></div>');
+  shrinkImg(file).then(function (img) { return call('machinePhoto', { img: img }, { quiet: true, timeout: 45000 }); })
+    .then(photoResult).catch(function (e) { closeSheet(); toast(coachErr(e)); });
+});
 
 /* ===================== التشغيل ===================== */
 function draftRoute() {

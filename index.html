@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '09fdc5bb';</script>
-  <script src="/config.js?v=09fdc5bb"></script>
+  <script>window.NIDD_V = '5e83c77f';</script>
+  <script src="/config.js?v=5e83c77f"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3045,7 +3045,15 @@ function coachErr(e) { return e && e.code === 'AI_LIMIT' ? e.message : e && e.co
 
 /* ---------- صوّر الجهاز ---------- */
 /** v3.5: «صوّر الجهاز» مخفي لين نجرّبه، والأدمن يشوفه عشان يجمع الصور */
-function photoOn() { return (S.boot.user || {}).role === 'admin'; }
+function photoOn() { return false; } // v3.5.1: «صوّر الجهاز» في صفحة الأدمن بس، لين نطلقه
+function photoStats() { return LS.get('photoStats', { n: 0, top1: 0, top3: 0, miss: 0 }) || { n: 0, top1: 0, top3: 0, miss: 0 }; }
+function photoAdminCard() {
+  var p = photoStats(), pc = function (x) { return p.n ? Math.round(x / p.n * 100) + '%' : '—'; };
+  return '<div class="card"><div class="b">' + ic('camera') + ' صوّر الجهاز (تجربة)</div><p class="xs mut" style="margin:6px 0 10px">مخفي عن المستخدمين. صوّر أجهزة النادي وأكّد الصح، عشان نعرف دقته قبل الإطلاق.</p>' +
+    '<button class="btn sm" data-act="photoAdmin">' + ic('camera') + ' صوّر جهاز</button>' + photoInput() +
+    '<div class="stats2" style="margin-top:10px"><div class="stat"><div class="sv en">' + p.n + '</div><div class="sl">صورة</div></div><div class="stat"><div class="sv en" style="color:var(--ok)">' + pc(p.top1) + '</div><div class="sl">الأول صح</div></div><div class="stat"><div class="sv en">' + pc(p.top1 + p.top3) + '</div><div class="sl">ضمن أول 3</div></div><div class="stat"><div class="sv en" style="color:var(--bad-tx)">' + pc(p.miss) + '</div><div class="sl">ما عرفه</div></div></div></div>';
+}
+function photoCount(k) { var p = photoStats(); p.n++; p[k]++; LS.set('photoStats', p); }
 function photoInput() { return '<input type="file" id="mPhoto" accept="image/*" capture="environment" hidden>'; }
 /** يصغّر الصورة لـ 1024 ويرجع base64 jpeg */
 function shrinkImg(file) {
@@ -3068,12 +3076,13 @@ function photoResult(r) {
   var st = S.boot.settings || {}, picks = (r.picks || []).filter(function (id) { return S.ex[id]; });
   var startW = function (id) { var l = (S.boot.last || {})[id]; if (!l) return 'أول مرة لك عليه، ابدأ بوزن خفيف'; var w = l.sets.filter(function (x) { return !x.wu; }).map(function (x) { return x.w; }); return 'آخر مرة رفعت ' + fw(Math.max.apply(null, w.concat([0]))) + ' كجم'; };
   var row = function (id) { var e = S.ex[id]; return '<button class="list-item" data-act="photoPick" data-id="' + esc(id) + '">' + thumb(e) + '<div class="grow"><div class="en b ell">' + esc(e.name) + '</div>' + (e.ar ? '<div class="ex-ar">' + esc(e.ar) + '</div>' : '') + '<div class="xs mut">' + startW(id) + '</div></div>' + ic('plus') + '</button>'; };
-  var gymLine = st.gym ? '' : '<p class="xs mut">اكتب اسم ناديك من «حسابي ← ناديك»، والأجهزة اللي تأكدها تنحفظ لكل أعضاء النادي.</p>';
+  S.photoPicks = picks; var gymLine = (st.gym || S.photoAdmin) ? '' : '<p class="xs mut">اكتب اسم ناديك من «حسابي ← ناديك»، والأجهزة اللي تأكدها تنحفظ لكل أعضاء النادي.</p>';
+  if (!picks.length && S.photoAdmin) { photoCount('miss'); render(); }
   if (!picks.length) return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما عرفته</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm">جرّب صورة أقرب للجهاز أو للملصق، أو اختر من القائمة.</p><button class="v-btn" data-act="photoAgain">' + ic('camera') + ' صوّر مرة ثانية</button><button class="v-btn2" data-act="closeSheet">اختر من القائمة</button></div>');
   if (r.sure) return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">هذا جهاز ' + esc(S.ex[picks[0]].ar || S.ex[picks[0]].name) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' + row(picks[0]) +
-    (picks.length > 1 ? '<p class="xs mut" style="margin:6px 0 0">مو هو؟</p>' + picks.slice(1).map(row).join('') : '') + gymLine + '</div>');
+    (picks.length > 1 ? '<p class="xs mut" style="margin:6px 0 0">مو هو؟</p>' + picks.slice(1).map(row).join('') : '') + (S.photoAdmin ? '<button class="v-btn2" data-act="photoMiss">ولا وحدة منها</button>' : '') + gymLine + '</div>');
   openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">وش منها؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">أقرب ' + picks.length + ' أجهزة للصورة:</p>' + picks.map(row).join('') +
-    '<button class="v-btn2" data-act="closeSheet">ولا وحدة منها، أختار بنفسي</button>' + gymLine + '</div>');
+    '<button class="v-btn2" data-act="photoMiss">ولا وحدة منها' + (S.photoAdmin ? '' : '، أختار بنفسي') + '</button>' + gymLine + '</div>');
 }
 
 /* ===================== v3.5: جدول الأكل ===================== */
@@ -4656,6 +4665,7 @@ SC.admin = function () {
     '<div class="card"><div class="row between"><div><div class="sm mut">المستخدمين</div><div class="big2 en">' + members.length + '</div></div>' +
     '<div style="text-align:left"><div class="sm mut">نشطين آخر 7 أيام</div><div class="big2 en" style="color:var(--ok)">' + act7 + '</div></div></div>' +
     '<div class="bar"><i style="width:' + (members.length ? act7 / members.length * 100 : 0) + '%"></i></div></div>' +
+    photoAdminCard() +
     (nDel ? '<div class="note" style="color:var(--bad-tx);border-color:var(--bad-bd);background:var(--bad-bg)">' + ic('trash') + '<span>' + nDel + ' طلب حذف حساب</span><button class="chip" data-act="adminF" data-v="del">عرض</button></div>' : '') +
     (HOSTED ? '<details class="card"><summary class="b">' + ic('speakerphone') + ' رسالة لكل المستخدمين</summary><div class="stack" style="margin-top:12px">' +
       '<input id="bcT" maxlength="60" placeholder="العنوان (مثال: تحديث جديد 🎉)">' +
@@ -5184,11 +5194,14 @@ var ACT = {
     var g = ($('gymN') || {}).value || ''; closeSheet();
     call('setGym', { gym: g }).then(function (r) { S.boot.settings.gym = r.gym; S.gymM = r.machines; setBoot(S.boot); render(); toast(r.gym ? 'حفظنا ناديك' : 'شلنا النادي'); }).catch(function (e) { toast(e.message); });
   },
-  photoGo: function () { var f = $('mPhoto'); if (f) f.click(); },
+  photoGo: function () { S.photoAdmin = 0; var f = $('mPhoto'); if (f) f.click(); },
+  photoMiss: function () { closeSheet(); if (S.photoAdmin) { photoCount('miss'); render(); } },
+  photoAdmin: function () { S.photoAdmin = 1; var f = $('mPhoto'); if (f) f.click(); },
   photoAgain: function () { closeSheet(); var f = $('mPhoto'); if (f) f.click(); },
   photoSwap: function (el) { closeSheet(); S.libQ = ''; S.libM = ''; go('library', { pick: 'sess', swap: +el.dataset.i }); setTimeout(function () { var f = $('mPhoto'); if (f) f.click(); }, 50); },
   photoPick: function (el) {
     var id = el.dataset.id; closeSheet();
+    if (S.photoAdmin) { photoCount((S.photoPicks || [])[0] === id ? 'top1' : 'top3'); if ((S.boot.settings || {}).gym) call('machineConfirm', { exId: id }, { quiet: true }).catch(function () {}); toast('انحفظ: ' + (S.ex[id].ar || S.ex[id].name)); return render(); }
     if ((S.boot.settings || {}).gym) call('machineConfirm', { exId: id }, { quiet: true }).then(function (r) { S.gymM = r.machines; }).catch(function () {});
     ACT.pickEx({ dataset: { id: id } });
   },

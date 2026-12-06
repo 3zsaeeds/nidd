@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'a0597906';</script>
-  <script src="/config.js?v=a0597906"></script>
+  <script>window.NIDD_V = 'c94fb639';</script>
+  <script src="/config.js?v=c94fb639"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2560,7 +2560,7 @@ function todayCard(h) {
     var pc = Math.min(100, Math.round(c.weekMin / c.goalMin * 100));
     return '<section class="tcard rest cm"><div class="tc-sub">نشاطك اليوم</div>' +
       ((c.acts || []).length ? '<div class="tc-opts done">' + c.acts.map(function (x) { return '<span>' + ic('check') + ' ' + esc(x.dayName) + ' ' + x.duration + ' د</span>'; }).join('') + '</div>' : '') +
-      '<div class="tc-meta">' + c.weekMin + ' من ' + c.goalMin + ' دقيقة هذا الأسبوع · ' + c.days + ' من ' + daysAr(c.target) + '</div><div class="cm-bar"><i style="width:' + pc + '%"></i></div>' +
+      '<div class="tc-meta">' + c.weekMin + ' من ' + c.goalMin + ' دقيقة هذا الأسبوع · ' + c.days + ' من ' + daysAr(c.target) + '</div><div class="cm-bar"><i style="width:' + pc + '%"></i></div>' + watchLine() +
       '<div class="tc-2"><button class="tc-go" data-act="cardioStart">ابدأ الكارديو ' + ic('player-play-filled') + '</button><button class="tc-ghost" data-act="otherAct">سجّل نشاط</button></div></section>';
   }
   if (!(S.boot.program || []).length) {

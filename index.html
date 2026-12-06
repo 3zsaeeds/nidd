@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '7c5dbc4d';</script>
-  <script src="/config.js?v=7c5dbc4d"></script>
+  <script>window.NIDD_V = 'ad30f70f';</script>
+  <script src="/config.js?v=ad30f70f"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3204,7 +3204,8 @@ SC.devices = function () {
   var u = S.boot.user, os = devOS(), cfg = S.boot.config || {}, lk = hLinked(), m = hModel();
   var head = topbar('الأجهزة الصحية');
   if (!lk) {
-    var soon = os === 'ios' ? !cfg.hShortcut : os === 'android' ? !cfg.hApk : !(cfg.hShortcut || cfg.hApk);
+    var soon = os === 'ios' ? !cfg.hShortcut : os === 'android' ? !cfg.hApk : !(cfg.hShortcut || cfg.hApk)
+    if ((S.boot.user || {}).role === 'admin') soon = false; // الأدمن يجرّب الربط قبل الإطلاق;
     return head + '<div class="card dv-hero"><span class="dv-ic">' + ic('device-watch') + '</span><h2>اربط ساعتك</h2><p class="vt-l">أي ساعة أو سوار</p>' +
       '<div class="dv-steps"><span><b class="en">1</b> إضافة</span><span><b class="en">2</b> السماح</span><span>وخلاص</span></div>' +
       (soon ? '<button class="v-btn" disabled>قريب</button><p class="xs mut">الربط يجهز قريب على ' + (os === 'android' ? 'أندرويد' : os === 'ios' ? 'الآيفون' : 'جوالك') + '.</p>' : '<button class="v-btn" data-act="hLink">' + ic('link') + ' اربط ساعتك</button>') + '</div>' +

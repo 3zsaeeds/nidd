@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'ad30f70f';</script>
-  <script src="/config.js?v=ad30f70f"></script>
+  <script>window.NIDD_V = '271c7e0d';</script>
+  <script src="/config.js?v=271c7e0d"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2617,6 +2617,22 @@ function scheduleRetry() {
 function afterSync() { if (['home', 'progress', 'program', 'more', 'history', 'me', 'schedule'].indexOf(S.route) >= 0) render(); }
 window.addEventListener('online', function () { backoff = 0; if (S.token && S.queue.length) flushQueue().catch(function () {}); });
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && S.token && S.queue.length) flushQueue().catch(function () {}); });
+/** v3.5.1: رجع من اختصار «نِدّ» خلال 5 دقايق؟ نجيب أرقام الساعة على طول، ونعيد المحاولة لين توصل */
+function hSyncBack() {
+  var at = +LS.get('hSyncAt', 0); if (!at || Date.now() - at > 300000 || !S.token) return;
+  LS.set('hSyncAt', 0); var was = LS.get('hSyncLast', ''), n = 0;
+  toast('نجيب أرقام ساعتك…');
+  (function poll() {
+    call('bootstrap', {}, { quiet: true }).then(function (b) {
+      var now = (b.user || {}).hlast || '';
+      if (now && now !== was) { setBoot(b); render(); toast('وصلت أرقام ساعتك'); return; }
+      if (++n < 4) return setTimeout(poll, 3000);
+      setBoot(b); render(); toast('ما وصل جديد. جرّب «حدّث الحين» مرة ثانية');
+    }).catch(function () {});
+  })();
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') hSyncBack(); });
+window.addEventListener('pageshow', function () { setTimeout(hSyncBack, 300); });
 
 /** حفظ البرنامج بعد أي تعديل (تحديث فوري على الشاشة، والسيرفر بالخلفية) */
 function saveProg(msg) {
@@ -5229,7 +5245,13 @@ var ACT = {
   },
   hSync: function () {
     var os = devOS();
-    if (os === 'ios') { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('نِدّ'); setTimeout(function () { call('bootstrap', {}, { quiet: true }).then(function (b) { setBoot(b); render(); }).catch(function () {}); }, 15000); return; }
+    if (os === 'ios') {
+      // v3.5.1: نرجع لنِدّ لحالنا بعد الاختصار. في سفاري نرجع للصفحة نفسها، والمثبّت يرجع بزر «◀» فوق، وأول ما يرجع نجيب الأرقام
+      LS.set('hSyncAt', Date.now()); LS.set('hSyncLast', (S.boot.user || {}).hlast || '');
+      var standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+      location.href = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent('نِدّ') + (standalone ? '' : '&x-success=' + encodeURIComponent(location.href.split('#')[0]));
+      return;
+    }
     toast(os === 'android' ? 'افتح «نِدّ للمزامنة» واضغط «حدّث»' : 'حدّث من جوالك');
     call('bootstrap', {}, { quiet: true }).then(function (b) { setBoot(b); render(); }).catch(function () {});
   },

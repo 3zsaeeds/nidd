@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'f07ef968';</script>
-  <script src="/config.js?v=f07ef968"></script>
+  <script>window.NIDD_V = 'ef235f5f';</script>
+  <script src="/config.js?v=ef235f5f"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -977,6 +977,46 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .nc-row{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;color:inherit;padding:10px 12px}.nc-row .grow{display:flex;flex-direction:column}
 .nc-mini{width:42px;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FFF4C8,#E8B53A 50%,#B8860B);color:#2A1A00}
 .nc-row.bronze .nc-mini{background:linear-gradient(135deg,#E9C2A0,#B07040 50%,#7A4A26);color:#2B1608}.nc-row.silver .nc-mini{background:linear-gradient(135deg,#F4F6FA,#BFC6D2 50%,#8E97A6);color:#1E2430}.nc-row.special .nc-mini{background:linear-gradient(135deg,#F6C8FF,#BDE7FF,#FFF3C4);color:#2A0F5C}
+/* ===================== v4 §٢: الشارة والباقات والدفع ===================== */
+.vh-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pbadge{appearance:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font:700 12.5px/1 inherit;font-family:inherit;border:1.5px solid #3A4157;background:rgba(255,255,255,.03);color:#AEB6C6;cursor:pointer;white-space:nowrap}
+.pbadge .pb-n{width:14px;height:13px}
+.pb-nidd{border-color:#2E6BC9;background:#0F2341;color:#7CC4FF}
+.pb-pro{border:0;background:linear-gradient(100deg,#FF3B8D,#8B3DFF);color:#fff;box-shadow:0 0 14px rgba(255,59,141,.35);position:relative;overflow:hidden}
+.pb-pro:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:pbShine 3.2s ease-in-out infinite}
+@keyframes pbShine{0%,60%{left:-60%}100%{left:130%}}
+.pb-fd{border:0;background:linear-gradient(100deg,#F6D77A,#D8A43A);color:#2A1D05;box-shadow:0 0 12px rgba(246,200,90,.3)}
+@media (prefers-reduced-motion:reduce){.pb-pro:after{animation:none;display:none}}
+.paypend{display:flex;align-items:center;gap:10px;border-color:#5A4A1A;background:linear-gradient(135deg,#2A2310,#1A1710)}
+.paypend b{display:block}.paypend.rej{border-color:var(--bad-bd);background:var(--bad-bg)}
+.plans{padding:0 16px 24px;display:flex;flex-direction:column;gap:14px}
+.pl-early{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;border:1.5px solid #6B5320;background:linear-gradient(135deg,#2A2410,#14130E);font-size:14px}
+.pl-early .ti{color:#F6C24A;font-size:24px}
+.pl-until{font-size:13px;color:var(--ok-tx)}
+.pl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
+.pl-tabs button{appearance:none;border:0;background:none;color:var(--mut);font:700 14.5px inherit;font-family:inherit;padding:11px 4px;border-radius:12px;min-height:44px}
+.pl-tabs button.on{background:var(--card2);color:var(--fg)}
+.pl-card{position:relative;padding:20px 18px;border-radius:22px;background:var(--card);border:1.5px solid var(--bd)}
+.pl-card.nidd{border-color:#12B5FF;background:linear-gradient(160deg,#0F2341,var(--card) 55%)}
+.pl-card.pro{border-color:#5B3A8F}
+.pl-tag{position:absolute;top:-13px;right:16px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:#12B5FF;color:#04121F}
+.pl-tag.pro{background:linear-gradient(100deg,#FF3B8D,#8B3DFF);color:#fff}
+.pl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.pl-hd b{font-size:20px}
+.pl-cur{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--fg2)}
+.pl-pr{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}.pl-pr b{font-size:38px;font-weight:900}.pl-pr span{color:var(--mut);font-size:14px}
+.pl-card ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.pl-card li{display:flex;align-items:center;gap:8px}.pl-card li .ti{color:var(--ok);font-size:18px}
+.pl-card li.soon{color:var(--mut)}.pl-card li.soon .ti{color:var(--mut)}
+.pl-b2{border-color:#5B3A8F !important}
+.pl-fd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:linear-gradient(100deg,#3A2F12,#2A2210);color:#F6D77A;font-weight:700;font-size:14px}
+.pay{padding:0 16px 24px}
+.pay-amt{text-align:center;padding:8px 0}.pay-amt b{display:block;font-size:34px;font-weight:900;margin-top:4px}
+.pay-row{padding:10px 0;border-bottom:1px solid var(--bd)}.pay-row:last-of-type{border-bottom:0}
+.pay-row b{font-size:16px;word-break:break-all}
+.pay-steps{margin:0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--fg2)}
+.pay-req{padding:10px 0;border-bottom:1px solid var(--bd);display:flex;flex-direction:column;gap:6px}
+.plan-cut{display:flex;align-items:center;gap:10px;margin:0 16px 12px}.plan-cut b{display:block}
+.big-i{font-size:44px;color:var(--acc)}
 </style>
 
 </head>
@@ -2445,6 +2485,7 @@ function call(action, payload, o) {
       if (r && r.ok) return res(r.data);
       var e = new Error((r && r.error) || 'صار خطأ، جرّب بعد شوي');
       e.code = r && r.code;
+      if (e.code === 'PLAN' && !o.noPlanSheet) planSheet(e.message); // v4: الحد يجي من السيرفر مع زر «رقّ باقتك»
       if (S.token && ['AUTH', 'EXPIRED', 'SUSPENDED', 'PENDING'].indexOf(e.code) >= 0) handleBlocked(e);
       rej(e);
     }
@@ -2834,6 +2875,7 @@ function logClientErr(where, msg) {
 window.addEventListener('error', function (ev) { logClientErr('js', (ev && ev.message) || 'error'); });
 window.addEventListener('unhandledrejection', function (ev) { var r = ev && ev.reason; logClientErr('promise', (r && (r.stack || r.message)) || String(r)); });
 function toast(msg) {
+  if (Date.now() - (S.planSheetT || 0) < 1500) return; // ورقة «رقّ باقتك» تكفي
   msg = friendlyMsg(msg);
   var t = document.querySelector('.toast');
   if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
@@ -3092,7 +3134,7 @@ SC.coach = function () {
     '<div class="co-in"><textarea id="coQ" rows="1" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"></textarea><button class="co-send" data-act="coachSend" aria-label="أرسل"' + (S.coachWait ? ' disabled' : '') + '>' + ic('send') + '</button></div>';
 };
 function coachPush(r, t) { var c = LS.get('coachChat', []) || []; c.push({ r: r, t: t }); LS.set('coachChat', c.slice(-30)); }
-function coachErr(e) { return e && e.code === 'AI_LIMIT' ? e.message : e && e.code === 'AI_CONSENT' ? e.message : 'الكوتش مشغول الحين، جرّب بعد شوي'; }
+function coachErr(e) { return e && (e.code === 'AI_LIMIT' || e.code === 'PLAN') ? e.message : e && e.code === 'AI_CONSENT' ? e.message : 'الكوتش مشغول الحين، جرّب بعد شوي'; }
 
 /* ---------- صوّر الجهاز ---------- */
 /** v3.5: «صوّر الجهاز» مخفي لين نجرّبه، والأدمن يشوفه عشان يجمع الصور */
@@ -3159,6 +3201,9 @@ function foodTable(r, mk) {
 }
 SC.food = function () {
   var t = ymd(), d = foodDay(t);
+  // v4 §٢: المجاني يشوف جدول أكل يوم واحد (أول يوم بعد التسجيل)
+  var fd = myPlan().lim.foodDays, cAt = (S.boot.user || {}).createdAt || t;
+  if (fd && daysBetween(cAt, t) >= fd) return topbar('جدول أكلك') + '<div class="stack"><div class="card center">' + ic('salad', 'big-i') + '<h3>جدول أكلك اليومي في باقة نِدّ وبرو</h3><p class="sm mut">جربته يوم كامل. اشترك ويطلع لك كل يوم جدول جديد يناسب هدفك، وتبدّل فيه اللي تبي.</p><button class="v-btn" data-act="go" data-to="plans">شوف الباقات</button></div></div>';
   if (!d) return topbar('جدول أكلك') + '<div class="card">كمّل بياناتك (العمر والطول والوزن) عشان نطلع لك جدولك. <button class="lnk" data-act="macros">السعرات</button></div>';
   var f = d.f, pr = foodPrefs(), tot = d.meals.reduce(function (a, m) { if (m.pick) { a.k += m.pick.tot.k; a.p += m.pick.tot.p; a.c += m.pick.tot.c; a.f += m.pick.tot.fa; } return a; }, { k: 0, p: 0, c: 0, f: 0 });
   var vegNote = pr.grp.veg && !LS.get('vegNote', 0) ? '<div class="fd-note">جدولك بدون خضار، فزدنا الفواكه والبقوليات عشان الألياف. <button class="lnk" data-act="vegOk">تمام</button></div>' : '';
@@ -3404,7 +3449,7 @@ function homeProgram() {
     '<div class="sec-h"><h3>جلسات البرنامج</h3></div>' + Object.keys(Home.P[t.prog].ses).map(function (k) {
       var s2 = Home.P[t.prog].ses[k]; return '<div class="card"><b>' + esc(s2.name) + '</b><div class="xs mut">' + s2.items.map(function (r) { return esc((Home.EX[Home.alt(r[0], h.tools)] || [''])[0]); }).join('، ') + '</div></div>';
     }).join('') +
-    '<button class="v-btn2" data-act="obStart">غيّر مكان تمرينك أو بياناتك</button></div>';
+    '<button class="v-btn2" data-act="obStart">عدّل هدفك وخطتك</button></div>';
 }
 function saveHomeLocal(patch) {
   var st = S.boot.settings, h = Object.assign({}, st.home || {}, patch); st.home = h; setBoot(S.boot); render();
@@ -3723,6 +3768,69 @@ function setupCard(h, small) {
     }).join('') + '</section>';
 }
 
+/* ===================== v4 §٢: الباقات والدفع ===================== */
+var PLAN_PRICES = { nidd: { 1: 19, 3: 49, 12: 149 }, pro: { 1: 39, 3: 99, 12: 299 } };
+function myPlan() { return ((S.boot && S.boot.user) || {}).plan || { id: 'free', name: 'مجاني', lim: { q: 3, s: 0, progDays: 30, foodDays: 1, build: 0, myEx: 0, pdfDays: 0 } }; }
+function isFree() { return myPlan().id === 'free'; }
+function nMini(c) { return '<svg class="pb-n" viewBox="0 0 120 104" aria-hidden="true"><path d="M22 88 V36 Q22 18 36 30 L72 70 Q84 84 84 66 V46" fill="none" stroke="' + c + '" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="20" r="13" fill="' + (c === 'currentColor' ? '#FF8A00' : c) + '"/></svg>'; }
+/** شارة الاشتراك جنب الاسم (الملف 22). المجاني يضغطها فتفتح الباقات */
+function planBadge() {
+  var p = myPlan(); if (p.admin) return '';
+  var k = p.founder ? 'fd' : p.id, t = p.founder ? 'برو · مؤسس' : p.name;
+  return '<button class="pbadge pb-' + k + '" data-act="go" data-to="plans" aria-label="باقتك: ' + t + '">' + nMini(k === 'free' ? '#8A93A6' : k === 'nidd' ? '#3EA8FF' : k === 'fd' ? '#2A1D05' : 'currentColor') + '<span>' + t + '</span></button>';
+}
+function payDraft() { var d = (S.boot.settings || {}).payDraft; return d && d.code ? d : null; }
+/** «اشتراكك قيد التفعيل» في الرئيسية وحسابي */
+function payPendingCard() {
+  var d = payDraft(); if (!d) return '';
+  if (d.rej) return '<div class="v-card paypend rej">' + ic('alert-circle') + '<span class="grow"><b>طلب اشتراكك ما تفعّل</b><span class="vt-l">' + esc(d.rej) + '</span></span><button class="v-chip" data-act="go" data-to="plans">الباقات</button></div>';
+  if (!d.sent) return '';
+  return '<div class="v-card paypend">' + ic('hourglass') + '<span class="grow"><b>اشتراكك قيد التفعيل</b><span class="vt-l">' + esc(PLAN_NAME[d.plan] || '') + ' · ' + monthsAr(d.months) + ' · رمز التحويل <bdi dir="ltr">' + esc(d.code) + '</bdi></span></span></div>';
+}
+var PLAN_NAME = { free: 'مجاني', nidd: 'نِدّ', pro: 'برو' };
+function monthsAr(m) { m = +m; return m === 1 ? 'شهر' : m === 3 ? '3 شهور' : m === 12 ? 'سنة' : m + ' شهور'; }
+function fmtDateAr(ymd) { if (!ymd) return ''; var d = new Date(ymd + 'T12:00:00'); return d.getDate() + ' ' + ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][d.getMonth()] + ' ' + d.getFullYear(); }
+/** ورقة «رقّ باقتك» لما يوصل حد من السيرفر (الكود PLAN) */
+function planSheet(msg) {
+  S.planSheetT = Date.now();
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">' + ic('sparkles') + ' رقّ باقتك</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+    '<p class="sm" style="margin:0 0 14px">' + esc(msg) + '</p><button class="v-btn" data-act="go" data-to="plans">شوف الباقات</button>' +
+    '<p class="xs mut center" style="margin-top:10px">التمرين ما ينقفل أبداً، وبياناتك ما تنحذف</p></div>');
+}
+/** صفحة الباقات (الملف 19) */
+SC.plans = function () {
+  var p = myPlan(), per = S.planPer || 1, cur = p.founder ? 'pro' : p.id;
+  var tabs = [[1, 'شهري'], [3, '3 شهور'], [12, 'سنوي', 'وفّر 35%']];
+  var feat = function (x, soon) { return '<li' + (soon ? ' class="soon"' : '') + '>' + ic(soon ? 'clock' : 'check') + '<span>' + x + '</span></li>'; };
+  var price = function (k) { var v = PLAN_PRICES[k][per]; return '<div class="pl-pr"><b class="en">' + v + '</b><span>ر.س / ' + (per === 1 ? 'شهر' : per === 3 ? '3 شهور' : 'سنة') + '</span></div>'; };
+  var curTag = function (k) { return cur === k ? '<span class="pl-cur">باقتك الحالية' + (p.founder ? ' · مؤسس' : '') + '</span>' : ''; };
+  var btn = function (k, label, cls) { return cur === k && p.founder ? '<div class="pl-fd">' + ic('crown') + ' أنت من المؤسسين: برو مفتوح لك للأبد</div>' : '<button class="' + cls + '" data-act="paySub" data-plan="' + k + '">' + (cur === k ? 'جدّد ' : '') + label + '</button>'; };
+  var until = p.until ? '<div class="pl-until">' + ic('calendar') + ' باقتك ' + esc(p.name) + ' لين ' + fmtDateAr(p.until) + '</div>' : '';
+  return topbar('الباقات') + '<div class="plans">' + payPendingCard() + until +
+    '<div class="pl-early">' + ic('crown') + '<span><b>سعر المؤسسين:</b> أول 100 مشترك يثبت سعرهم للأبد</span></div>' +
+    '<div class="pl-tabs">' + tabs.map(function (t) { return '<button class="' + (per === t[0] ? 'on' : '') + '" data-act="planPer" data-v="' + t[0] + '">' + t[1] + (t[2] ? ' <span class="ok-tx">' + t[2] + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+    '<section class="pl-card"><div class="pl-hd"><b>مجاني</b>' + curTag('free') + '</div><div class="pl-pr"><b class="en">0</b><span>ر.س</span></div><ul>' +
+      feat('تسجيل التمرين بلا حد') + feat('برنامج جاهز واحد') + feat('تقدمك آخر 30 يوم') + feat('3 أسئلة للكوتش') + '</ul></section>' +
+    '<section class="pl-card nidd"><span class="pl-tag">الأكثر اختياراً</span><div class="pl-hd"><b>نِدّ</b>' + curTag('nidd') + '</div>' + price('nidd') + '<ul>' +
+      feat('كل البرامج، وابنِ برنامجك') + feat('جدول أكل كامل') + feat('تقدمك وسجلك كامل') + feat('20 سؤال للكوتش بالشهر + ملخص أسبوعي') + feat('تقرير PDF (آخر 30 يوم)') + '</ul>' + btn('nidd', 'اشترك في نِدّ', 'v-btn pl-b1') + '</section>' +
+    '<section class="pl-card pro"><span class="pl-tag pro">الأقوى</span><div class="pl-hd"><b>نِدّ برو</b>' + curTag('pro') + '</div>' + price('pro') + '<ul>' +
+      feat('كل اللي في نِدّ') + feat('100 سؤال للكوتش بالشهر') + feat('تقرير PDF لكل سجلك') + feat('قريباً: صوّر الجهاز وربط الساعات', 1) + '</ul>' + btn('pro', 'اشترك في برو', 'v-btn2 pl-b2') + '</section>' +
+    '<p class="xs mut center">الدفع بتحويل بنكي، ويتفعّل خلال ساعات<br>التمرين ما ينقفل أبداً، وبياناتك ما تنحذف</p></div>';
+};
+/** «ادفع بالتحويل» */
+SC.pay = function (p) {
+  var d = S.pay; if (!d) return topbar('ادفع بالتحويل') + '<div class="card center mut">جاري التجهيز…</div>';
+  var row = function (label, val, k, ltr) { return '<div class="pay-row"><span class="vt-l">' + label + '</span><div class="row between"><b' + (ltr ? ' dir="ltr" class="en"' : '') + '>' + esc(val || '—') + '</b>' + (val ? '<button class="v-chip" data-act="payCopy" data-k="' + k + '">' + ic('copy') + ' نسخ</button>' : '') + '</div></div>'; };
+  var missing = !d.iban || !d.name;
+  return topbar('ادفع بالتحويل') + '<div class="stack pay">' +
+    '<div class="pay-amt"><span class="vt-l">' + esc(d.planName) + ' · ' + monthsAr(d.months) + '</span><b><span class="en">' + d.amount + '</span> ر.س</b></div>' +
+    (missing ? '<div class="note">' + ic('info-circle') + '<span>بيانات التحويل ما انضافت للحين. تواصل معنا بالواتساب.</span></div>' : '') +
+    '<div class="card">' + row('الآيبان', d.iban, 'iban', 1) + row('اسم المستفيد', d.name, 'name') + row('رمز التحويل', d.code, 'code', 1) +
+    '<p class="xs warn-tx" style="margin:6px 0 0">' + ic('pencil') + ' اكتب رمز التحويل في وصف التحويل</p></div>' +
+    '<ol class="pay-steps"><li>حوّل المبلغ من تطبيق بنكك.</li><li>اضغط «حوّلت، أرسل الإيصال» وأرفق صورة الإيصال في الواتساب.</li><li>نفعّل اشتراكك خلال ساعات، ويوصلك تنبيه.</li></ol>' +
+    '<button class="v-btn" data-act="paySent">' + ic('brand-whatsapp') + ' حوّلت، أرسل الإيصال</button></div>';
+};
+
 SC.home = function () {
   var b = S.boot, u = b.user, h = homeModel();
   var first = String(u.name || '').split(' ')[0];
@@ -3730,7 +3838,7 @@ SC.home = function () {
   var badge = h.show.streak ? '<span class="v-badge fire" title="' + weeksStreak(h.streak) + '" aria-label="' + weeksStreak(h.streak) + '">' + ic('flame') + '<span class="en">' + h.streak + '</span></span>' : h.firstWeek ? '<span class="v-badge new">أسبوعك الأول</span>' : '';
   var chl = cheerLine();
   // v3.2: فوق: صورة رمزية، وجرس التنبيهات، وشارة السلسلة
-  var head = '<header class="v-head"><div class="vh-who"><span class="vh-av" aria-hidden="true">' + esc(String(first || '؟').slice(0, 1)) + '</span><div><div class="vh-g' + (chl ? ' cheer' : '') + '"><span class="vh-logo">' + logo(18) + '</span>' + (chl || greet) + '</div><div class="vh-n">' + esc(first) + '</div></div></div>' +
+  var head = '<header class="v-head"><div class="vh-who"><span class="vh-av" aria-hidden="true">' + esc(String(first || '؟').slice(0, 1)) + '</span><div><div class="vh-g' + (chl ? ' cheer' : '') + '"><span class="vh-logo">' + logo(18) + '</span>' + (chl || greet) + '</div><div class="vh-n">' + esc(first) + planBadge() + '</div></div></div>' +
     '<div class="vh-r"><button class="vh-bell" data-act="go" data-to="notify" aria-label="التنبيهات">' + ic('bell') + '</button>' + badge + '</div></header>';
   var body;
   if (h.isNew) {
@@ -3741,9 +3849,10 @@ SC.home = function () {
   } else {
     // أول أسبوعين: «بدايتك في نِدّ» تاخذ مكان مربع «آخر جلسة» عشان الرئيسية تبقى بدون تمرير
     var t2 = h.setup.visible && !h.show.pr && !h.show.friends ? '' : tiles2(h);
-    body = homeMode() ? todayCard(h) + adhCard() + watchCard() + kcalCard(h) + tiles3(h) + coachRow() + t2 :
-      todayCard(h) + adhCard() + watchCard() + kcalCard(h) + weekCard(h) + tiles3(h) + coachRow() + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : '');
+    body = (homeMode() ? todayCard(h) + adhCard() + watchCard() + kcalCard(h) + tiles3(h) + coachRow() + t2 :
+      todayCard(h) + adhCard() + watchCard() + kcalCard(h) + weekCard(h) + tiles3(h) + coachRow() + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : ''));
   }
+  body = payPendingCard() + body; // v4: «اشتراكك قيد التفعيل» فوق في كل الحالات
   if (h.food && h.food.reset && !S.styleReset) {
     S.styleReset = 1;
     setTimeout(function () { S.styleReset = 0; saveSettingsLocal({ foodStyle: 'balanced' }); toast('رجّعنا نمط أكلك لـ«متوازن»: الكيتو وقليل الكارب ما ننصح فيهم مع التضخيم'); render(); }, 0);
@@ -3936,7 +4045,7 @@ SC.onboard = function () {
       var rec = Calc.recommend(rd, o.level), tid = o.tpl || rec, t = obTpl(tid), keep = o.keep;
       var nd = keep ? Calc.schedDays(Object.assign({}, S.boot.settings, { mode: '' })) : obTplDays(t).length; // F4: نفس عدد أيام الرئيسية
       var wk = function (days) { return '<div class="ob-wk">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<span class="' + (days.indexOf(i) >= 0 ? 'on' : '') + '">' + WD1[i] + '</span>'; }).join('') + '</div>'; };
-      var cur = (S.boot.program || []).length && (o.edit || o.mig);
+      var cur = (S.boot.program || []).length && (o.edit || o.mig) && trainDays() > 0; // v4: «أبقي برنامجي» ما يطلع إذا ما فيه أيام تمرين
       var progCard = '<button class="ob-prog' + (!keep ? ' on' : '') + '" data-act="obKeep" data-v="0"><span class="vt-l">' + (o.mig && cur ? 'أو اختر برنامج جديد · ' : '') + (tid === rec ? 'المقترح لك' : 'اللي اخترته') + '</span><b class="en">' + esc(t ? t.name : '') + '</b><span class="vt-l">' + esc(t ? t.desc : '') + '</span>' + wk(obTplDays(t)) + '</button>';
       var keepCard = cur ? '<button class="ob-prog' + (keep ? ' on' : '') + '" data-act="obKeep" data-v="1"><span class="vt-l">' + (o.mig ? 'برنامجك الحالي' : 'أو') + '</span><b>أبقي برنامجي</b><span class="vt-l">' + daysAr(trainDays()) + ' تمرين، ويتكيّف على أدواتك' + (o.mig ? '. اسمه بيصير «برنامج مخصص»' : '') + '</span></button>' : '';
       var others = (S.boot.templates || []).filter(function (x) { return x.id !== tid; });
@@ -4536,6 +4645,8 @@ SC.progress = function () {
         return '<button class="list-item" data-act="openEx" data-id="' + esc(x.id) + '" data-tabv="hist">' + thumb(e) + '<div class="grow"><div class="en b ell">' + esc(e.name) + '</div><div class="xs mut">' + (x.kind === 'r' || !(+x.w > 0) ? 'رقم قياسي بالعدّات' : 'رقم قياسي بالوزن') + ' · ' + relD(x.wDate) + '</div></div><div class="pr">' + esc(Calc.prText(x, e)) + '</div></button>';
       }).join('') : '<div class="card center mut">أول مرة تسوي التمرين نقطة بدايتك، وإذا زدت عليها بعدين يطلع رقمك القياسي هنا.</div>') + '</div>';
   }
+  // v4 §٢: المجاني يشوف آخر 30 يوم، ومعه سطر واضح وزر الباقات
+  if (S.boot.cut) body = '<div class="v-card plan-cut">' + ic('lock') + '<span class="grow"><b>تقدمك آخر 30 يوم</b><span class="vt-l">سجلك كامل محفوظ. افتحه بباقة نِدّ أو برو.</span></span><button class="v-chip" data-act="go" data-to="plans">الباقات</button></div>' + body;
   return head + body + nav('progress');
 };
 function relD(d) { return Calc.relDate(d, ymd()); }
@@ -4639,20 +4750,21 @@ SC.friends = function () {
 /* ---------- المزيد ---------- */
 SC.more = function () {
   var u = S.boot.user;
-  var items = [['coach', 'message-chatbot', 'كوتش نِدّ'], ['gym', 'building-community', 'ناديك'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
+  var items = [['plans', 'crown', 'الباقات'], ['coach', 'message-chatbot', 'كوتش نِدّ'], ['gym', 'building-community', 'ناديك'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
     ['me', 'heart-rate-monitor', 'جسمي: الوزن والتغذية'], ['friends', 'users', 'الأصدقاء'], ['notify', 'bell', 'التنبيهات'], ['feedback', 'message-2', 'أرسل ملاحظاتك'], ['account', 'user-cog', 'الحساب والأمان'], ['privacy', 'shield-check', 'الخصوصية والشروط والاسترجاع']];
   if (!RAMADAN_UI) items = items.filter(function (x) { return x[0] !== 'ramadan'; });
   items = items.filter(function (x) { return !(HIDE[x[0]] && !(x[0] === 'devices' && u.role === 'admin')); }); // v4 §١
   if (u.role === 'admin') items.push(['admin', 'shield-lock', 'لوحة الأدمن']);
-  return '<h1 class="pg-h">حسابي</h1>' +
+  return '<h1 class="pg-h">حسابي</h1>' + payPendingCard() +
     '<button class="profile" data-act="go" data-to="account"><div class="avatar">' + esc(initials(u.name)) + '</div><div class="grow"><div class="b">' + esc(u.name) + '</div><div class="xs mut en" style="text-align:right">' + (u.username ? '@' + esc(u.username) + ' · ' : '') + esc(u.phone) + '</div></div>' + ic('chevron-left', 'mut') + '</button>' +
     '<div class="menu">' + items.map(function (x) {
       if (x[0] === 'gym') return '<button data-act="gymAsk">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + ((S.boot.settings || {}).gym ? '<span class="xs d mut">' + esc(S.boot.settings.gym) + '</span>' : '') + '</span>' + ic('chevron-left', 'mut') + '</button>';
       if (x[0] === 'coach' && aiOk()) return '<button data-act="go" data-to="coach">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d ok-tx">موافق · <span class="lnk" data-act="coachNo">اسحب الموافقة</span></span></span>' + ic('chevron-left', 'mut') + '</button>';
+      if (x[0] === 'plans') { var mp = myPlan(); return '<button data-act="go" data-to="plans">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d mut">باقتك: ' + (mp.founder ? 'برو · مؤسس' : esc(mp.name)) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + '</span></span>' + ic('chevron-left', 'mut') + '</button>'; }
       var sub = x[0] === 'devices' && hLinked() ? '<span class="xs d ok-tx">مربوطة' + (+u.hlast ? ' · آخر تحديث ' + hAgo(+u.hlast) : '') + '</span>' : '';
       return '<button data-act="' + (TABS.indexOf(x[0]) >= 0 ? 'tabgo' : 'go') + '" data-to="' + x[0] + '">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + sub + '</span>' + ic('chevron-left', 'mut') + '</button>';
     }).join('') + '<button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
-    (u.role !== 'admin' ? '<div class="center xs mut sub-me">' + ic('calendar') + ' اشتراكك: ' + subTxt(u.subEnd) + '</div>' : '') +
+    '' + // v4: سطر «اشتراكك» القديم انشال، والباقة تطلع في «الباقات» وجنب الاسم
     '<div class="center xs mut"><span class="en">Nidd v3.5 · All You Nidd</span></div>' + nav('more');
 };
 
@@ -4719,6 +4831,20 @@ function adminMatch(u, f, today) {
   if (f === 'idle') return u.role !== 'admin' && u.state === 'active' && (!u.lastSeen || daysBetween(String(u.lastSeen).slice(0, 10), today) > 14);
   return u.state === f;
 }
+/** v4 §٢: «طلبات الاشتراك» في لوحة الأدمن */
+function payAdminCard() {
+  var P = (S.admin && S.admin.pays) || { pending: [], recent: [] };
+  var row = function (r, done) {
+    return '<div class="pay-req"><div class="row between"><b>' + esc(r.name) + ' <span class="xs mut en">@' + esc(r.username) + '</span></b><span class="tag en">' + esc(r.code) + '</span></div>' +
+      '<div class="xs mut">' + esc(PLAN_NAME[r.plan] || r.plan) + ' · ' + monthsAr(r.months) + ' · <b class="en">' + esc(r.amount) + '</b> ر.س · <span class="en">' + esc(String(r.at).slice(0, 16).replace('T', ' ')) + '</span></div>' +
+      (done ? '<div class="xs ' + (r.status === 'approved' ? 'ok-tx' : 'text-danger') + '">' + (r.status === 'approved' ? 'تفعّل' : 'انرفض: ' + esc(r.note)) + '</div>' :
+        '<div class="row wrap"><button class="btn sm" data-act="payOk" data-id="' + r.id + '">' + ic('check') + ' فعّل</button><button class="btn sm dark" data-act="payNo" data-id="' + r.id + '">رفض</button></div>') + '</div>';
+  };
+  return '<details class="card"' + (P.pending.length ? ' open' : '') + '><summary class="b">' + ic('credit-card') + ' طلبات الاشتراك' + (P.pending.length ? ' <span class="tag" style="color:var(--warn)">' + P.pending.length + ' معلّق</span>' : '') + '</summary><div class="stack" style="margin-top:10px">' +
+    (P.pending.length ? P.pending.map(function (r) { return row(r); }).join('') : '<div class="xs mut">ما فيه طلبات معلّقة.</div>') +
+    (P.recent.length ? '<div class="xs b mut" style="margin-top:6px">آخر الطلبات</div>' + P.recent.slice(0, 5).map(function (r) { return row(r, 1); }).join('') : '') + '</div></details>';
+}
+
 SC.admin = function () {
   if (!S.admin) { loadAdmin(); return topbar('لوحة الأدمن') + '<div class="card center mut">جارٍ التحميل…</div>'; }
   var us = S.admin.users, f = S.adminF, today = S.admin.today || ymd();
@@ -4730,7 +4856,7 @@ SC.admin = function () {
     '<div class="card"><div class="row between"><div><div class="sm mut">المستخدمين</div><div class="big2 en">' + members.length + '</div></div>' +
     '<div style="text-align:left"><div class="sm mut">نشطين آخر 7 أيام</div><div class="big2 en" style="color:var(--ok)">' + act7 + '</div></div></div>' +
     '<div class="bar"><i style="width:' + (members.length ? act7 / members.length * 100 : 0) + '%"></i></div></div>' +
-    photoAdminCard() +
+    payAdminCard() + photoAdminCard() +
     (nDel ? '<div class="note" style="color:var(--bad-tx);border-color:var(--bad-bd);background:var(--bad-bg)">' + ic('trash') + '<span>' + nDel + ' طلب حذف حساب</span><button class="chip" data-act="adminF" data-v="del">عرض</button></div>' : '') +
     (HOSTED ? '<details class="card"><summary class="b">' + ic('speakerphone') + ' رسالة لكل المستخدمين</summary><div class="stack" style="margin-top:12px">' +
       '<input id="bcT" maxlength="60" placeholder="العنوان (مثال: تحديث جديد 🎉)">' +
@@ -4743,8 +4869,7 @@ SC.admin = function () {
     '<div class="col">' + (list.length ? list.map(function (u) {
       var s = ST[u.state] || ['', 'var(--fg)'], acts = '';
       if (u.role !== 'admin') {
-        if (u.state === 'pending') acts += '<button class="btn sm" data-act="subSheet" data-id="' + u.id + '" data-name="' + esc(u.name) + '" data-new="1">' + ic('check') + ' موافقة</button>';
-        if (u.state === 'active' || u.state === 'expired') acts += '<button class="btn sm' + (u.state === 'expired' ? '' : ' dark') + '" data-act="subSheet" data-id="' + u.id + '" data-name="' + esc(u.name) + '">' + ic('calendar-plus') + (u.state === 'expired' ? ' جدّد' : ' المدة') + '</button>';
+        acts += '<button class="btn sm" data-act="planSheetA" data-id="' + u.id + '" data-name="' + esc(u.name) + '">' + ic('crown') + ' الباقة</button>'; // v4
         if (u.state === 'active' || u.state === 'expired') acts += '<button class="btn sm dark" data-act="adminSuspend" data-id="' + u.id + '">إيقاف</button>';
         if (u.state === 'suspended') acts += '<button class="btn sm" data-act="adminActivate" data-id="' + u.id + '">تفعيل</button>';
         acts += '<button class="btn sm dark" data-act="adminReset" data-id="' + u.id + '">' + ic('key') + ' كلمة مؤقتة</button>';
@@ -4753,7 +4878,7 @@ SC.admin = function () {
       return '<div class="card stack"><div class="row between"><div class="grow"><div class="b">' + esc(u.name) + (u.role === 'admin' ? ' <span class="tag">أدمن</span>' : '') + '</div>' +
         '<div class="xs mut en" style="text-align:right">' + (u.username ? '@' + esc(u.username) + '<br>' : '') + esc(u.phone) + '<br>' + esc(u.email) + '</div></div><span class="tag" style="color:' + s[1] + '">' + s[0] + '</span></div>' +
         (u.deleteReq ? '<div class="xs text-danger">طلب حذف حسابه بتاريخ <span class="en">' + esc(u.deleteReq) + '</span></div>' : '') +
-        (u.role !== 'admin' && u.state !== 'pending' ? '<div class="xs b sub-l" style="color:' + (u.state === 'expired' ? 'var(--warn)' : 'var(--ok)') + '">' + subTxt(u.subEnd, S.admin.today) + '</div>' : '') +
+        (u.role !== 'admin' && u.plan ? '<div class="xs b sub-l" style="color:var(--ok)">' + ic('crown') + ' ' + (u.plan.founder ? 'برو · مؤسس' : esc(u.plan.name) + (u.plan.until ? ' · لين <span class="en">' + esc(u.plan.until) + '</span>' : '')) + '</div>' : '') +
         '<div class="xs mut">التسجيل: <span class="en">' + esc(u.createdAt) + '</span><br>آخر ظهور: ' + (u.lastSeen ? '<span class="en">' + esc(u.lastSeen) + '</span>' : 'ما دخل للحين') + '</div>' +
         (acts ? '<div class="row wrap">' + acts + '</div>' : '') + '</div>';
     }).join('') : '<div class="card center mut">ما فيه حسابات في هذي القائمة.</div>') + '</div>';
@@ -5018,7 +5143,7 @@ var ACT = {
     dropQueued(['program', 'schedule']);
     call('applyTemplate', { id: el.dataset.id }).then(function (b) { setBoot(b); applyTools(); S.tab.day = null; go('program', {}, { root: true }); toast('تم تجهيز برنامجك 💪'); }).catch(function (e) { toast(e.message); });
   },
-  openBuilder: function () { S.build = S.build || {}; go('builder', {}); },
+  openBuilder: function () { if (!myPlan().lim.build) return planSheet('«صمّم برنامجك» في باقة نِدّ وبرو. تقدر تختار أي برنامج جاهز.'); S.build = S.build || {}; go('builder', {}); },
   buildPick: function (el) {
     var wd = el.dataset.wd, cur = (S.build || {})[wd] || 'rest';
     openSheet('<h2>' + WD[wd] + '</h2><div class="tgrid">' + DTYPES.map(function (x) {
@@ -5284,6 +5409,45 @@ var ACT = {
     ACT.pickEx({ dataset: { id: id } });
   },
   hKeyCopy: function () { try { navigator.clipboard.writeText(S.hKey || ''); toast('نسخناه'); } catch (x) { toast('حدد النص وانسخه'); } },
+  // v4 §٢: الباقات والدفع
+  planPer: function (el) { S.planPer = +el.dataset.v; render(); },
+  paySub: function (el) {
+    var plan = el.dataset.plan, months = S.planPer || 1; S.pay = null; go('pay', {});
+    call('payStart', { plan: plan, months: months }).then(function (r) { S.pay = r; var st = S.boot.settings || {}; st.payDraft = { code: r.code, plan: r.plan, months: r.months, amount: r.amount, sent: r.sent }; render(); })
+      .catch(function (e) { back(); toast(e.message); });
+  },
+  payCopy: function (el) {
+    var d = S.pay || {}, v = d[el.dataset.k] || '';
+    try { navigator.clipboard.writeText(v).then(function () { toast('نسخناه'); }, function () { toast('حدد النص وانسخه'); }); } catch (x) { toast('حدد النص وانسخه'); }
+  },
+  paySent: function () {
+    var d = S.pay; if (!d) return;
+    var u = S.boot.user || {};
+    var msg = 'أبي أشترك في ' + d.planName + ' ' + monthsAr(d.months) + '، المبلغ ' + d.amount + ' ريال، رمز التحويل ' + d.code + '، اسم المستخدم ' + (u.username || u.phone || '');
+    if (d.wa) window.open('https://wa.me/' + d.wa + '?text=' + encodeURIComponent(msg), '_blank');
+    call('paySent', {}).then(function (r) { S.boot.settings.payDraft = r.payDraft; setBoot(S.boot); go('home', {}, { root: true }); toast('وصلنا طلبك، ويتفعّل خلال ساعات'); }).catch(function (e) { toast(e.message); });
+  },
+  payOk: function (el) {
+    var r = ((S.admin.pays || {}).pending || []).filter(function (x) { return x.id === el.dataset.id; })[0]; if (!r) return;
+    confirmSheet('تفعّل اشتراك ' + r.name + '؟', 'تأكد إن ' + r.amount + ' ر.س وصلت حسابك، وإن وصف التحويل فيه ' + r.code + '.', 'فعّل', 'payOkGo', 'data-id="' + esc(r.id) + '"');
+  },
+  payOkGo: function (el) { closeSheet(); call('adminPayApprove', { id: el.dataset.id }).then(function (r) { S.admin = r; render(); toast('تفعّل الاشتراك'); }).catch(function (e) { toast(e.message); }); },
+  payNo: function (el) {
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">سبب الرفض</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<input id="payWhy" maxlength="120" placeholder="مثال: المبلغ ما وصل"><button class="v-btn" style="margin-top:12px" data-act="payNoGo" data-id="' + esc(el.dataset.id) + '">ارفض الطلب</button></div>');
+  },
+  payNoGo: function (el) { var w = val('payWhy'); call('adminPayReject', { id: el.dataset.id, reason: w }).then(function (r) { closeSheet(); S.admin = r; render(); toast('انرفض الطلب، ووصله السبب'); }).catch(function (e) { toast(e.message); }); },
+  planSheetA: function (el) {
+    var id = el.dataset.id, b = function (label, a) { return '<button class="btn sm' + (a.dark ? ' dark' : '') + '" data-act="planSetA" data-id="' + id + '" data-plan="' + (a.plan || '') + '" data-m="' + (a.m || 0) + '" data-f="' + (a.f || '') + '">' + label + '</button>'; };
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">باقة ' + esc(el.dataset.name) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<p class="xs mut">التفعيل اليدوي ينحفظ في السجل.</p><div class="row wrap">' + b('نِدّ شهر', { plan: 'nidd', m: 1 }) + b('نِدّ 3 شهور', { plan: 'nidd', m: 3 }) + b('نِدّ سنة', { plan: 'nidd', m: 12 }) + '</div>' +
+      '<div class="row wrap" style="margin-top:8px">' + b('برو شهر', { plan: 'pro', m: 1 }) + b('برو 3 شهور', { plan: 'pro', m: 3 }) + b('برو سنة', { plan: 'pro', m: 12 }) + '</div>' +
+      '<div class="row wrap" style="margin-top:8px">' + b('برو مؤسس', { f: 1, dark: 1 }) + b('رجّعه مجاني', { plan: 'free', dark: 1 }) + '</div></div>');
+  },
+  planSetA: function (el) {
+    var d = el.dataset, p = d.f ? { id: d.id, founder: 1 } : { id: d.id, plan: d.plan, months: +d.m };
+    call('adminSetPlan', p).then(function (r) { closeSheet(); S.admin = r; render(); toast('تم الحفظ بنجاح'); }).catch(function (e) { toast(e.message); });
+  },
   hcHide: function () { LS.set('hcHide', 1); render(); },
   hLink: function () {
     var os = devOS(), cfg = S.boot.config || {};
@@ -6004,7 +6168,7 @@ function start() {
     setBoot(b);
     if (pushState() === 'on') pushLogin();
     var hr = String(location.hash || '').slice(1);
-    if (['friends', 'progress', 'admin', 'me', 'notify'].indexOf(hr) >= 0 && !S.draft) {
+    if (['friends', 'progress', 'admin', 'me', 'notify', 'plans'].indexOf(hr) >= 0 && !S.draft) {
       try { history.replaceState(null, '', location.pathname); } catch (x) {}
       if (hr === 'admin' && b.user.role !== 'admin') hr = 'home';
       go(hr, {}, { root: ['progress'].indexOf(hr) >= 0 });

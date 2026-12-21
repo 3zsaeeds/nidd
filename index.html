@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '2a074ebf';</script>
-  <script src="/config.js?v=2a074ebf"></script>
+  <script>window.NIDD_V = '37a4466e';</script>
+  <script src="/config.js?v=37a4466e"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2561,7 +2561,7 @@ var Card = (function () {
     var endur = clamp(40 + 59 * Math.min(2 * goalMin, cmin) / Math.max(1, goalMin)); // فوق ضعف الهدف ما ينحسب
     var adh = st.adh || {}, ad = Object.keys(adh).filter(function (d) { return d >= from && d <= to; });
     var food = clamp(40 + 59 * ad.reduce(function (a, d) { return a + (adh[d] === 'yes' ? 1 : adh[d] === 'almost' ? 0.5 : 0); }, 0) / days);
-    // تطور: التمارين اللي زاد فيها أفضل رقم (وزن أو عدّات) عن كل اللي قبل الشهر
+    // تطور: التمارين اللي زاد فيها أفضل رقم (وزن أو عدّات) عن أفضل رقم قبل بداية الشهر
     var hist = b.hist || {}, up = 0, n = 0;
     Object.keys(hist).forEach(function (k) {
       var cur = hist[k].filter(function (h) { return h[0] >= from && h[0] <= to; }), prev = hist[k].filter(function (h) { return h[0] < from; });

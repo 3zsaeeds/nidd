@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '753ee1e3';</script>
-  <script src="/config.js?v=753ee1e3"></script>
+  <script>window.NIDD_V = '75856bbe';</script>
+  <script src="/config.js?v=75856bbe"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -4539,7 +4539,7 @@ SC.day = function (pa) {
       var e = exOf(it.ex);
       return '<div class="exr" data-drag="prog" data-i="' + i + '"><button class="drag" data-drag-h aria-label="اسحب لترتيب ' + esc(e.name) + '">' + ic('grip-vertical') + '</button>' +
         '<button class="grow plain exr-b" data-act="itemEdit" data-ctx="prog" data-i="' + i + '"><b class="en ell">' + esc(e.name) + '</b>' + (e.ar ? '<span class="ex-ar">' + esc(e.ar) + '</span>' : '') + '<span class="vt-l">' + (MUS[e.muscle] || '') + ' · <span class="en">' + repTxt(e, it) + '</span>' + (it.rest ? ' · راحة ' + it.rest + ' ث' : '') + '</span>' +
-        (it.from || it.fb ? '<span class="ss-sub">↩️ ' + (it.from ? 'بديل: ' : '') + Calc.subReason(it, null, S.ex) + '</span>' : '') + '</button>' +
+        '</button>' + // v4: ما نكتب «بديل: ما عندك كيبل». البرنامج من اختياراته، والأصلي في «بدّل»
         ic('pencil', 'mut') + '</div>';
     }).join('') + '</div>' +
     (lk.length ? '<div class="lk-more">' + ic('lock') + '<span>+' + exCount(lk.length) + ' تنفتح لك بعد أسبوعين</span></div>' : '') + // v4 (ملف 14): المبتدئ يبدأ بـ 5
@@ -4871,7 +4871,7 @@ SC.session = function () {
     '<div class="ss-seg" aria-hidden="true">' + segs + '</div>' +
     '<div class="ss-ex"><span class="ss-m" style="color:' + (MUS_COLOR[e.muscle] || 'var(--pink-tx)') + '">' + (MUS[e.muscle] || '') + ' · <span class="en">' + '\u2066' + it.target.sets + ' × ' + it.target.min + '–' + it.target.max + '\u2069' + (tm ? ' ث' : '') + '</span></span>' +
     '<h1 class="en">' + esc(it.name) + '</h1>' + (e.ar ? '<div class="ss-ar">' + esc(e.ar) + '</div>' : '') +
-    (it.from ? '<div class="ss-sub">↩️ بديل <span class="en">' + esc(exOf(it.from).name) + '</span>: ' + Calc.subReason(it, null, S.ex) + '</div>' : it.fb ? '<div class="ss-sub">↩️ ما له بديل بأدواتك</div>' : '') +
+
     '<div class="ss-btns"><a class="v-chip" href="' + esc(videoUrl(e)) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' +
     '<button class="v-chip" data-act="swapAsk" data-ctx="sess" data-i="' + d.cur + '">' + ic('replace') + 'بدّل</button>' +
     '<button class="v-chip sq" data-act="exMore" data-i="' + d.cur + '" aria-label="خيارات أكثر">' + ic('dots') + '</button></div></div>' +
@@ -5789,19 +5789,21 @@ var ACT = {
     if (!r) return;
     var cur = exOf(r.ex), used = {};
     r.list.forEach(function (x) { used[x.ex || x.exId] = 1; });
+    var orig = r.it && r.it.from && S.ex[r.it.from] && !used[r.it.from] ? S.ex[r.it.from] : null; // v4: التمرين الأصلي يطلع أول في «بدّل»
     var alts = Object.keys(S.ex).map(function (k) { return S.ex[k]; })
-      .filter(function (e) { return e.muscle === cur.muscle && !used[e.id]; })
+      .filter(function (e) { return e.muscle === cur.muscle && !used[e.id] && !(orig && e.id === orig.id); })
       .sort(function (a, b) { return (a.type === cur.type ? 0 : 1) - (b.type === cur.type ? 0 : 1) || a.name.localeCompare(b.name); });
     if (ctx === 'prog' && S.progDirty) { S.progDirty = false; saveProg(); }
     sheetClose = null;
     var tools = (S.boot.settings || {}).tools || ['machine', 'cable', 'dumbbell', 'barbell'];
-    var same = Calc.sameMove(cur.id, S.ex).filter(function (x) { return !used[x.ex] && (x.tool === 'bodyweight' || tools.indexOf(x.tool) >= 0); });
+    var same = Calc.sameMove(cur.id, S.ex).filter(function (x) { return !used[x.ex] && !(orig && x.ex === orig.id) && (x.tool === 'bodyweight' || tools.indexOf(x.tool) >= 0); });
     var sameIds = same.map(function (x) { return x.ex; });
     alts = alts.filter(function (e) { return sameIds.indexOf(e.id) < 0; });
     var sc = S.swScope || 'once';
     var scope = ctx === 'sess' && S.draft && S.draft.dayId ? '<div class="seg2 sw-sc" role="group" aria-label="مدة التبديل"><button class="' + (sc === 'once' ? 'on' : '') + '" data-act="swScope" data-v="once" data-ctx="' + ctx + '" data-i="' + i + '" aria-pressed="' + (sc === 'once') + '">لهذي الجلسة فقط</button><button class="' + (sc === 'perm' ? 'on' : '') + '" data-act="swScope" data-v="perm" data-ctx="' + ctx + '" data-i="' + i + '" aria-pressed="' + (sc === 'perm') + '">دائم في برنامجي</button></div>' : '';
     openSheet('<h2>بدّل <span class="en">' + esc(cur.name) + '</span></h2>' + scope +
       (ctx === 'sess' && photoOn() ? '<button class="ph-btn" data-act="photoSwap" data-i="' + i + '">' + ic('camera') + '<span class="grow"><b>الجهاز مشغول؟ صوّر البديل</b></span>' + ic('chevron-left', 'mut') + '</button>' : '') +
+      (orig ? '<div class="col"><button class="list-item" data-act="swapEx" data-ctx="' + ctx + '" data-i="' + i + '" data-id="' + esc(orig.id) + '">' + thumb(orig) + '<div class="grow"><div class="en b ell" style="text-align:right">' + esc(orig.name) + '</div><div class="xs mut">' + (EQ[orig.equip] || '') + ' • ' + (TY[orig.type] || '') + '</div></div></button></div>' : '') +
       (same.length ? '<p class="sm mut">نفس الحركة بأدواتك (لو الجهاز مشغول)</p><div class="col">' + same.map(function (x) {
         var e = S.ex[x.ex];
         return '<button class="list-item" data-act="swapEx" data-ctx="' + ctx + '" data-i="' + i + '" data-id="' + esc(e.id) + '">' + thumb(e) + '<div class="grow"><div class="en b ell" style="text-align:right">' + esc(e.name) + '</div><div class="xs mut">' + (Calc.TOOL_AR[x.tool] || EQ[e.equip] || '') + '</div></div></button>';

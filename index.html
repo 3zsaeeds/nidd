@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'ef235f5f';</script>
-  <script src="/config.js?v=ef235f5f"></script>
+  <script>window.NIDD_V = '90686672';</script>
+  <script src="/config.js?v=90686672"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1529,7 +1529,7 @@ var Calc = (function () {
     });
 
     var fr = b.friends || { n: 0, act: [] };
-    var setStep = { plan: !!st.goal, tools: cmode || !!st.tools, first: ss.length > 0, friend: fr.n > 0 };
+    var setStep = { plan: !!st.goal, tools: cmode || !!st.tools, first: ss.length > 0 || +b.nAll > 0, friend: fr.n > 0 };
     var left = Object.keys(setStep).filter(function (x) { return !setStep[x]; });
     var u = b.user || {};
     var food = null;
@@ -1539,7 +1539,7 @@ var Calc = (function () {
     if (u.age && u.height && fw) { food = foodPlan({ sex: u.gender, age: u.age, height: u.height, weight: fw, days: target, active: !!st.active, goal: goalKey(b), level: st.level, style: st.foodStyle, adj: +st.kcalAdj || 0 }); food.refresh = refresh; food.calcW = fw; }
 
     return {
-      today: today, cardioMode: cmode, isNew: !ss.length, firstWeek: !streak && age < 14, streak: streak, target: target,
+      today: today, cardioMode: cmode, isNew: !ss.length && !(+b.nAll > 0), firstWeek: !streak && age < 14, streak: streak, target: target,
       card: card, week: week, weekSum: weekSum, weight: weight, pr: pr, friends: fr.act || [],
       lastSession: ss[0] || null, food: food, setup: { steps: setStep, left: left, visible: !!left.length && age < 14 },
       kcalChk: kcalCheck(b, today),

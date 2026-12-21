@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'f8e3d0da';</script>
-  <script src="/config.js?v=f8e3d0da"></script>
+  <script>window.NIDD_V = '13dd523e';</script>
+  <script src="/config.js?v=13dd523e"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1091,8 +1091,17 @@ var Calc = (function () {
     if (!ws.length || e.type === 'time' || e.equip === 'bodyweight') return { mode: 'none', w: 0, last: 0 };
     var t = top(ws);
     if (!(t > 0)) return { mode: 'none', w: 0, last: 0 };
-    if (o.beginner) return { mode: 'repeat', w: t, last: t };
     var min = +it.min || 0, max = +it.max || 0, sets = +it.sets || ws.length;
+    // v4 «كيف كانت؟»: سهلة +5، وثقيلة −5، والعزل ±2.5. والعزل يزيد العدّات أول وبعدها الوزن
+    var feel = ws[ws.length - 1].rir, iso = e.type !== 'compound', fs = iso ? 2.5 : 5;
+    if (e.equip === 'dumbbell') fs = iso ? 1 : 2;
+    if (feel === 0) { var dn = Math.round((t - fs) * 100) / 100; return dn > 0 ? { mode: 'down', w: dn, last: t, feel: 'hard' } : { mode: 'same', w: t, last: t, feel: 'hard' }; }
+    if (feel === 3) {
+      var allMax = max && ws.every(function (x) { return +x.r >= max; }), allMin = !min || ws.every(function (x) { return +x.r >= min; });
+      if (iso && !allMax) return { mode: 'reps', w: t, last: t, feel: 'easy', reps: max };
+      if (allMin) return { mode: 'up', w: Math.round((t + fs) * 100) / 100, last: t, step: fs, feel: 'easy' };
+    }
+    if (o.beginner) return { mode: 'repeat', w: t, last: t };
     // زيادة: كمّل الحد الأعلى في كل المجموعات
     // v3.2 (A4): «كم باقي عندك؟» على آخر مجموعة: 3+ مع العدّات كاملة = زيادة أكبر (بحد 5 كجم)، و0 مع عدّات ناقصة = تخفيف من أول مرة
     var rir = ws[ws.length - 1].rir;
@@ -1446,8 +1455,11 @@ var Calc = (function () {
   function cardioPlan(kind, goal) {
     var bulk = goal === 'bulk';
     if (kind === 'legs') return { before: { txt: '8–10 د دراجة', min: 9, eff: '3–4', dev: 'bike', rpe: 4 }, after: null };
-    if (kind === 'full') return { before: null, after: { txt: bulk ? '10 د أو اختياري' : '15 د', min: bulk ? 10 : 15, eff: '5–6', dev: 'treadmill', rpe: 5 } };
-    return { before: { txt: '5–8 د أوربترك أو تجديف', min: 6, eff: '3–4', dev: 'elliptical', rpe: 4 }, after: { txt: bulk ? '10 د مشي مائل أو اختياري' : '20 د مشي مائل', min: bulk ? 10 : 20, eff: '5–6', dev: 'treadmill', rpe: 5 } };
+    // v4 (قواعد المدرب): التنشيف والنزول 20–30 د، والتضخيم 10 د خفيفة، واللياقة 15 د
+    var lean = goal === 'cut' || goal === 'lose' || goal === 'recomp';
+    var aft = bulk ? { txt: '10 د خفيفة', min: 10 } : lean ? { txt: '20–30 د', min: 25 } : { txt: '15 د', min: 15 };
+    if (kind === 'full') return { before: null, after: { txt: aft.txt, min: aft.min, eff: '5–6', dev: 'treadmill', rpe: 5 } };
+    return { before: { txt: '5–8 د أوربترك أو تجديف', min: 6, eff: '3–4', dev: 'elliptical', rpe: 4 }, after: { txt: aft.txt + ' مشي مائل', min: aft.min, eff: '5–6', dev: 'treadmill', rpe: 5 } };
   }
   function goalKey(b) {
     var g = (b.settings || {}).goal || (b.user || {}).goal;
@@ -1717,13 +1729,55 @@ var Calc = (function () {
    * البرنامج المقترح من عدد الأيام والمستوى (معتمد 14 نوفمبر).
    * 3: مبتدئ Full Body، غيره PPL · 4: Upper/Lower · 5: PPL+UL · 6: PPL×2، والمبتدئ PPL+UL
    */
-  function recommend(days, level) {
-    var beg = level === 'beginner';
+  /** v4 (P2): 3 أيام Full Body، و4 Upper / Lower، و5 UL + PPL، و6 PPL × 2 (لكل المستويات، والمستوى يحدد عدد التمارين) */
+  function recommend(days) {
     days = +days || 3;
-    if (days <= 3) return beg ? 'fb' : 'ppl';
+    if (days <= 3) return 'fb';
     if (days === 4) return 'ul';
     if (days === 5) return 'pplul';
-    return beg ? 'pplul' : 'ppl2';
+    return 'ppl2';
+  }
+  /** v4 (P1 وP4): المبتدئ 5 تمارين والمتوسط 7 والمتقدم البرنامج كامل (التمارين مرتبة بالأهمية)، وبدائل أسهل للمبتدئ */
+  var LEVEL_N = { beginner: 5, intermediate: 7 };
+  var BEG_SWAP = { 'hanging-leg-raise': 'captain-s-chair-knee-raise', 'romanian-deadlift': 'dumbbell-romanian-deadlift' };
+  function levelize(items, level, lib) {
+    var out = (items || []).slice();
+    if (level === 'beginner') out = out.map(function (it) { var to = BEG_SWAP[it.ex]; if (!to || (lib && !lib[to])) return it; var c = {}; for (var k in it) c[k] = it[k]; c.ex = to; return c; });
+    var n = LEVEL_N[level];
+    return n ? out.slice(0, n) : out;
+  }
+  /** v4: وزن البداية للمبتدئ = نسبة من وزن جسمه حسب نوع التمرين والجنس. العزل: أخف وزن */
+  var PUSH_M = { chest: 1, shoulders: 1, triceps: 1 }, PULL_M = { back: 1, biceps: 1, forearms: 1 }, LEG_M = { quads: 1, hamstrings: 1, glutes: 1 };
+  var START_PCT = { push: [0.30, 0.20], pull: [0.35, 0.25], legs: [0.60, 0.45] };
+  var W_STEP = { machine: 5, barbell: 2.5, dumbbell: 2, cable: 2.5, smith: 2.5, kettlebell: 4 };
+  var W_MIN = { machine: 5, barbell: 20, dumbbell: 2, cable: 2.5, smith: 10, kettlebell: 4 };
+  function startKind(e) {
+    e = e || {};
+    if (e.type !== 'compound') return 'iso';
+    return PUSH_M[e.muscle] ? 'push' : PULL_M[e.muscle] ? 'pull' : LEG_M[e.muscle] ? 'legs' : 'iso';
+  }
+  function startWeight(e, sex, bw) {
+    e = e || {};
+    if (e.equip === 'bodyweight' || e.type === 'time' || !e.equip) return 0;
+    var k = startKind(e), st = W_STEP[e.equip] || 2.5, mn = W_MIN[e.equip] || st;
+    if (k === 'iso' && e.equip === 'barbell') mn = 10; // بار العزل (مثل الـ EZ) أخف
+    if (k === 'iso' || !(+bw > 0)) return mn;
+    var w = +bw * START_PCT[k][sex === 'female' ? 1 : 0];
+    if (e.equip === 'dumbbell') w = w / 2; // الدمبل: الوزن لكل يد
+    return Math.max(mn, Math.round(w / st) * st);
+  }
+  /**
+   * v4: أسبوع تخفيف تلقائي كل 7 أسابيع (بين 6 و 8) من أول أسبوع تمرين، بشرط إنه تمرن 4 أسابيع على الأقل من آخر 6.
+   * sessions: [{date}] · يرجع true لو هذا الأسبوع تخفيف
+   */
+  function deload(sessions, today) {
+    var ds = (sessions || []).map(function (s) { return String(s.date || '').slice(0, 10); }).filter(Boolean).sort();
+    if (!ds.length) return false;
+    var w0 = weekStart(ds[0]), wn = weekStart(today), k = Math.round(diff(w0, wn) / 7);
+    if (k < 6 || k % 7 !== 6) return false;
+    var wk = {};
+    ds.forEach(function (d) { var x = Math.round(diff(weekStart(d), wn) / 7); if (x >= 1 && x <= 6) wk[x] = 1; });
+    return Object.keys(wk).length >= 4;
   }
   /** المبتدئ أول أسبوعين: مجموعة أقل في تمارين العزل، وأقل شي مجموعتين */
   function beginnerSets(e, sets) {
@@ -1871,7 +1925,7 @@ var Calc = (function () {
   return {
     prStep: prStep, prText: prText, repsAr: repsAr, macroSplit: macroSplit, muscleGroups: muscleGroups, GROUPS: GROUPS, relDate: relDate, MONTHS: MONTHS,
     toolize: toolize, sameMove: sameMove, subReason: subReason, coverage: coverage, headsOf: headsOf, slotOf: function (id) { return SLOT_OF[id]; }, TOOL_AR: TOOL_AR, slug: slug,
-    inc: inc, suggest: suggest, recommend: recommend, cardioGoal: cardioGoal, ACTS: ACTS, ACT_AR: ACT_AR, SPORTS: SPORTS, actMet: actMet, dayKind: dayKind, beginnerSets: beginnerSets, factor: factor, bmr: bmr, targets: targets, foodPlan: foodPlan, schedDays: schedDays, isFullRest: isFullRest, needsRefresh: needsRefresh,
+    inc: inc, suggest: suggest, recommend: recommend, levelize: levelize, startWeight: startWeight, startKind: startKind, deload: deload, cardioGoal: cardioGoal, ACTS: ACTS, ACT_AR: ACT_AR, SPORTS: SPORTS, actMet: actMet, dayKind: dayKind, beginnerSets: beginnerSets, factor: factor, bmr: bmr, targets: targets, foodPlan: foodPlan, schedDays: schedDays, isFullRest: isFullRest, needsRefresh: needsRefresh,
     cardioMet: cardioMet, liftMet: liftMet, kcal: kcal, load: load, strainOf: strainOf, dayStrain: dayStrain, strainLabel: strainLabel,
     RPE_WORDS: RPE_WORDS, CARDIO: CARDIO, applySession: applySession, progress: progress, kcalCheck: kcalCheck, muscleVol: muscleVol, warmup: warmup, cardioEntries: cardioEntries, home: home, cardioPlan: cardioPlan, weekStart: weekStart, addDays: addDays
   };
@@ -2437,6 +2491,7 @@ function refreshView() {
 function applyOnboard(v, p, at) {
   var day = dayOf(at || Date.now()), st = v.settings = v.settings || {};
   ['goal', 'level', 'days', 'active', 'mode'].forEach(function (k) { if (p[k] !== undefined) st[k] = p[k]; });
+  if (!st.onboarded && !Array.isArray(st.restFull)) st.restFull = [5]; // v4: الجمعة راحة كاملة للجديد
   st.active = p.active ? 1 : 0; st.calcW = +p.weight; st.onboarded = day;
   if (p.tools && p.tools.length) st.tools = clone(p.tools);
   if (!st.foodStyle) st.foodStyle = 'balanced';
@@ -2998,6 +3053,8 @@ function buildTips(items) {
       var cur = { sets: work.map(function (r) { return { w: +r.w || 0, r: +r.r || 0 }; }) };
       var sg = Calc.suggest(e, { sets: t.sets, min: t.min, max: t.max, inc: t.inc }, cur, (S.boot.last || {})[it.exId], { beginner: beg });
       if (sg.mode === 'up') tip = ['up', 'جرّب ' + fw(sg.w) + ' كجم المرة الجاية (زيادة ' + fw(sg.step) + ' كجم)'];
+      else if (sg.mode === 'reps') tip = ['up', 'كانت سهلة: ثبّت ' + fw(sg.w) + ' كجم وزد عدّاتك لين ' + sg.reps + '، بعدها نزيد الوزن'];
+      else if (sg.mode === 'down' && sg.feel === 'hard') tip = ['down', 'كانت ثقيلة: خفّف المرة الجاية لـ ' + fw(sg.w) + ' كجم'];
       else if (sg.mode === 'down') tip = ['down', 'خفّف المرة الجاية لـ ' + fw(sg.w) + ' كجم، لأن عدّاتك نزلت تحت ' + t.min + ' جلستين ورا بعض'];
       else if (sg.mode === 'repeat') tip = ['keep', 'كرّر ' + fw(sg.w) + ' كجم المرة الجاية. أول أسبوعين نثبّت الأساس'];
       else if (anyLow) tip = ['keep', 'ثبّت ' + fw(mxW) + ' كجم، وحاول توصل ' + t.min + ' عدّات على الأقل في كل مجموعة'];
@@ -3509,7 +3566,8 @@ function todayCard(h) {
   if (c.type === 'train') {
     var cp = c.cardio || {}, cl = cp.before ? 'قبلها ' + cp.before.txt : cp.after ? 'بعدها ' + cp.after.txt : '';
     var hint = '';
-    if (h.isNew) hint = 'ابدأ بوزن خفيف، وبنضبطه معك من الجلسة الجاية';
+    if (h.isNew) hint = 'أوزان البداية جاهزة لك، ونضبطها معك بعد أول مجموعة';
+    else if (Calc.deload(S.boot.sessions, ymd())) hint = 'أسبوع تخفيف: أوزانك أخف 10% هالأسبوع عشان ترجع أقوى';
     else if (c.hint) {
       var x = c.hint, nm = '<span class="en">' + esc(x.name) + '</span>';
       hint = x.mode === 'up' ? nm + ': آخر مرة ' + fw(x.last) + ' كجم · جرّب اليوم ' + fw(x.w) :
@@ -4080,13 +4138,13 @@ SC.onboard = function () {
       // v4 (الملف 08): «خطتك جاهزة» للمستخدم الجديد
       if (!o.edit && !o.mig) {
         var gl = GOAL_ME[o.goal] || '', lv = (OB_LEVELS.filter(function (x) { return x[0] === o.level; })[0] || [])[1] || '';
-        var schd = (t && t.sched) || {}, it0 = t && t.items ? t.items[0] || [] : [];
+        var schd = (t && t.sched) || {}, it0 = Calc.levelize(t && t.items ? (t.items[0] || []).filter(function (x) { return S.ex[x.ex]; }) : [], o.level, S.ex);
         var cp = Calc.cardioPlan('upper', o.goal), cmin = cp.after ? cp.after.min : 15;
         var fd = Calc.foodPlan({ sex: o.gender, age: +o.age, height: +o.height, weight: +o.weight, days: nd, active: o.active, goal: o.goal, level: o.level, style: (S.boot.settings || {}).foodStyle || 'balanced' });
         var cells = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
           var di = schd[i], nm = di !== undefined && t ? t.days[di] : '';
           if (nm) return '<span class="pw on"><b class="en">' + esc(nm.replace(/\s+[A-D]$/, '')) + '</b><small>' + esc(dayNameAr(nm)) + '</small><em>' + WD[i].replace('ال', '') + '</em></span>';
-          var full = Calc.isFullRest(S.boot.settings, i);
+          var full = Calc.isFullRest(Array.isArray((S.boot.settings || {}).restFull) ? S.boot.settings : { restFull: [5] }, i);
           return '<span class="pw ' + (full ? 'rest' : 'cd') + '"><b>' + (full ? 'راحة' : 'كارديو') + '</b><small>' + (full ? '—' : '30 د') + '</small><em>' + WD[i].replace('ال', '') + '</em></span>';
         }).join('');
         var nm1 = (S.boot.user && S.boot.user.name || '').split(' ')[0];
@@ -4357,18 +4415,24 @@ function sugFor(it) {
   var b = S.boot, e = exOf(it.exId);
   var sg = Calc.suggest(e, { sets: it.target.sets, min: it.target.min, max: it.target.max, inc: it.target.inc }, (b.last || {})[it.exId], (b.prev || {})[it.exId], { beginner: isBeginner() });
   var last = lastSets(it.exId), lw = last.filter(function (x) { return !x.wu; }), lwu = last.filter(function (x) { return x.wu; });
-  var k = 0, kw = 0, prevDone = null;
+  var k = 0, kw = 0, prevDone = null, nDone = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
   return it.rows.map(function (r) {
     if (r.wu && r.aw) return { w: r.aw, r: r.ar, auto: 1 }; // v3.2 (A8)
     if (r.wu) { var q = lwu[kw++]; return q ? { w: q.w, r: q.r } : null; }
     var p = lw[k] || lw[lw.length - 1]; k++;
     var move = sg.mode === 'up' || sg.mode === 'down';
-    var out = p ? { w: move ? sg.w : p.w, r: p.r, up: sg.mode === 'up' ? sg.step : 0, down: sg.mode === 'down' } : null;
+    var out = p ? { w: move ? sg.w : p.w, r: sg.mode === 'reps' ? Math.min(sg.reps, +p.r + 1) : p.r, up: sg.mode === 'up' ? sg.step : 0, down: sg.mode === 'down' } : null;
+    // v4: وزن البداية للمبتدئ (أول مرة للتمرين)
+    if (!p && (b.settings || {}).level === 'beginner') { var sw0 = Calc.startWeight(e, (b.user || {}).gender, latestWeight() || +(b.user || {}).startWeight); if (sw0) out = { w: sw0, r: Math.round((+it.target.min + +it.target.max) / 2) || 10, up: 0, down: false, start: 1 }; }
     // v3.1 (U4): المجموعة اللي بعد مجموعة مسجّلة تتعبى من السابقة (بالأزرق)، و✓ يعتمدها
     // v3.2 (A5): يوم ضعيف = الأوزان المقترحة تقل 5–10% لهذي الجلسة فقط (مقرّبة لخطوة الزيادة)
     var rf = S.draft && S.draft.ready && S.draft.ready.f;
+    if (!(rf < 1) && S.draft && S.draft.deload) rf = 0.9; // v4: أسبوع التخفيف = أوزان أخف 10%
     if (out && rf && rf < 1 && +out.w > 0) { var stp = Calc.inc(e, it.target, +out.w); out = { w: Math.max(stp, Math.round(+out.w * rf / stp) * stp), r: out.r, up: 0, down: true, ready: 1 }; }
-    if (!r.done && prevDone) out = { w: prevDone.w, r: prevDone.r, up: 0, down: false, fromPrev: 1 };
+    if (!r.done && prevDone) {
+      out = { w: prevDone.w, r: prevDone.r, up: 0, down: false, fromPrev: 1 };
+      if (it.adj && nDone === it.adjAt && +prevDone.w > 0) out = { w: Math.max(0, Math.round((+prevDone.w + it.adj) * 100) / 100), r: prevDone.r, up: it.adj > 0 ? it.adj : 0, down: it.adj < 0, fromPrev: 1 };
+    }
     if (r.done && r.w !== '' && r.r !== '') prevDone = { w: r.w, r: r.r };
     return out;
   });
@@ -4387,11 +4451,15 @@ function rirIdx(d) {
   for (var i = 0; i < d.items.length; i++) { var e = exOf(d.items[i].exId); if (e.type === 'compound' && e.equip !== 'bodyweight' && !isTime(e)) return i; }
   return -1;
 }
-var RIR_O = [[0, 'صعبة', 'ما أقدر أزيد', 'battery-1', 'bad'], [1, 'متوسطة', 'باقي 1–2', 'battery-2', 'warn'], [3, 'سهلة', 'باقي 3 وأكثر', 'battery-4', 'ok']];
+var RIR_O = [[3, 'سهلة', 'أقدر أزيد', 'battery-4', 'ok'], [1, 'مناسبة', 'تمام', 'battery-2', 'warn'], [0, 'ثقيلة', 'صعبت علي', 'battery-1', 'bad']]; // v4 «كيف كانت؟»
+/** v4: «كيف كانت؟» بعد كل تمرين في كل جلسة. وفي أول جلسة يطلع بعد أول مجموعة عشان نضبط الوزن على طول */
 function rirAsk(d) {
-  var it = d.items[d.cur];
-  if (!it || d.cur !== rirIdx(d) || !doneAll(it)) return '';
-  return '<div class="rir"><div class="rir-q"><b>آخر مجموعة كانت كيف؟</b><span class="xs mut">اختياري</span></div><div class="rir-o">' + RIR_O.map(function (x) {
+  var it = d.items[d.cur], e = it && exOf(it.exId);
+  if (!it || !e || e.equip === 'bodyweight' || isTime(e)) return '';
+  var nd = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
+  var first = !sessCount() && nd >= 1 && !doneAll(it) && it.rir == null;
+  if (!doneAll(it) && !first && !(it.adjAt && nd === it.adjAt)) return '';
+  return '<div class="rir"><div class="rir-q"><b>كيف كانت؟</b><span class="xs mut">اختياري</span></div><div class="rir-o">' + RIR_O.map(function (x) {
     return '<button class="rb-' + x[4] + (it.rir === x[0] ? ' on' : '') + '" data-act="setRir" data-v="' + x[0] + '" aria-pressed="' + (it.rir === x[0]) + '">' + ic(x[3]) + '<b>' + x[1] + '</b><span>' + x[2] + '</span></button>';
   }).join('') + '</div></div>';
 }
@@ -4464,9 +4532,10 @@ SC.session = function () {
     '<div class="ss-btns"><a class="v-chip" href="' + esc(videoUrl(e)) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' +
     '<button class="v-chip" data-act="swapAsk" data-ctx="sess" data-i="' + d.cur + '">' + ic('replace') + 'بدّل</button>' +
     '<button class="v-chip sq" data-act="exMore" data-i="' + d.cur + '" aria-label="خيارات أكثر">' + ic('dots') + '</button></div></div>' +
-    '<div class="ss-last"><span class="vt-l">آخر مرة:</span><b>' + (lt ? '<span>' + lt + '</span>' : 'أول مرة لهذا التمرين، ابدأ بوزن خفيف') + '</b></div>' +
+    '<div class="ss-last"><span class="vt-l">آخر مرة:</span><b>' + (lt ? '<span>' + lt + '</span>' : sug.some(function (x) { return x && x.start; }) ? 'أول مرة · وزن البداية جاهز لك، عدّله لو ثقيل أو خفيف' : 'أول مرة لهذا التمرين، ابدأ بوزن خفيف') + '</b></div>' +
     '<div class="ss-tbl"><div class="sr hd"><span>المجموعة</span><span>الوزن (كجم)</span><span>' + (tm ? 'الثواني' : 'العدّات') + '</span><span></span></div>' + rows +
     (it.autoWu && !wuFold && it.rows.some(function (r) { return r.aw && !r.done; }) ? '<div class="rd-note wu-note">' + ic('flame') + '<span>أضفنا لك إحماء: 50% × 8 ثم 70% × 4 ثم 85% × 2. ما يدخل في الحجم ولا الأرقام القياسية</span></div>' : '') +
+    (d.deload && !(d.ready && d.ready.f < 1) && open >= 0 ? '<div class="rd-note">' + ic('battery-charging') + '<span>أسبوع تخفيف: خففنا الأوزان المقترحة 10% هالأسبوع، عشان جسمك يرتاح ويرجع أقوى</span></div>' : '') +
     (d.ready && d.ready.f < 1 && open >= 0 ? '<div class="rd-note">' + ic('heart-handshake') + '<span>يومك اليوم أخف، فخففنا الأوزان المقترحة ' + Math.round((1 - d.ready.f) * 100) + '% لهذي الجلسة فقط</span></div>' : '') +
     // v3.3 (U9): علامة السحب أول 3 جلسات بس
     (sessCount() < 3 && open >= 0 && sug[open] ? '<div class="swp-tip">' + ic('arrows-horizontal') + '<span>اسحب على الرقم يمين أو يسار تعدّله، و✓ يسجّله</span></div>' : '') +
@@ -4815,12 +4884,12 @@ SC.more = function () {
     '<div class="menu">' + items.map(function (x) {
       if (x[0] === 'gym') return '<button data-act="gymAsk">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + ((S.boot.settings || {}).gym ? '<span class="xs d mut">' + esc(S.boot.settings.gym) + '</span>' : '') + '</span>' + ic('chevron-left', 'mut') + '</button>';
       if (x[0] === 'coach' && aiOk()) return '<button data-act="go" data-to="coach">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d ok-tx">موافق · <span class="lnk" data-act="coachNo">اسحب الموافقة</span></span></span>' + ic('chevron-left', 'mut') + '</button>';
-      if (x[0] === 'plans') { var mp = myPlan(); return '<button data-act="go" data-to="plans">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d mut">باقتك: ' + (mp.founder ? 'برو · مؤسس' : esc(mp.name)) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + '</span></span>' + ic('chevron-left', 'mut') + '</button>'; }
+      if (x[0] === 'plans') { var mp = myPlan(); return '<button data-act="go" data-to="plans">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d mut">باقتك: ' + (mp.founder ? 'برو · مؤسس' : esc(mp.name)) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + (mp.next ? '، بعدها ' + esc(mp.next.name) + ' لين ' + fmtDateAr(mp.next.until) : '') + '</span></span>' + ic('chevron-left', 'mut') + '</button>'; }
       var sub = x[0] === 'devices' && hLinked() ? '<span class="xs d ok-tx">مربوطة' + (+u.hlast ? ' · آخر تحديث ' + hAgo(+u.hlast) : '') + '</span>' : '';
       return '<button data-act="' + (TABS.indexOf(x[0]) >= 0 ? 'tabgo' : 'go') + '" data-to="' + x[0] + '">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + sub + '</span>' + ic('chevron-left', 'mut') + '</button>';
     }).join('') + '<button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
     '' + // v4: سطر «اشتراكك» القديم انشال، والباقة تطلع في «الباقات» وجنب الاسم
-    '<div class="center xs mut"><span class="en">Nidd v3.5 · All You Nidd</span></div>' + nav('more');
+    '<div class="center xs mut"><span class="en">Nidd v4.0 · All You Nidd</span></div>' + nav('more');
 };
 
 SC.feedback = function () {
@@ -5161,7 +5230,7 @@ var ACT = {
         var t = obTpl(p.tpl);
         if (t && t.items) {
           var days = t.days.map(function (nm, i) {
-            return { id: 'd' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6), name: nm, items: t.items[i].filter(function (it) { return S.ex[it.ex]; }).map(clone) };
+            return { id: 'd' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6), name: nm, items: Calc.levelize(t.items[i].filter(function (it) { return S.ex[it.ex]; }).map(clone), o.level, S.ex) };
           });
           var sch = {};
           Object.keys(t.sched || {}).forEach(function (wd) { sch[wd] = days[t.sched[wd]].id; });
@@ -5980,7 +6049,17 @@ var ACT = {
   },
   adminReload: function () { S.admin = null; render(); },
   adminF: function (el) { S.adminF = el.dataset.v; render(); },
-  setRir: function (el) { var it = S.draft.items[S.draft.cur], v = +el.dataset.v; it.rir = it.rir === v ? null : v; saveDraft(); render(); setTimeout(fitRest, 0); },
+  setRir: function (el) {
+    var it = S.draft.items[S.draft.cur], v = +el.dataset.v; it.rir = it.rir === v ? null : v;
+    // v4: أول جلسة، بعد أول مجموعة: نضبط وزن المجموعات الباقية على طول (سهلة +5، ثقيلة −5، العزل ±2.5)
+    var nd = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
+    if (!doneAll(it) && nd >= 1) {
+      var e = exOf(it.exId), iso = e.type !== 'compound', fs = e.equip === 'dumbbell' ? (iso ? 1 : 2) : iso ? 2.5 : 5;
+      it.adj = it.rir === 3 ? fs : it.rir === 0 ? -fs : 0; it.adjAt = nd;
+      if (it.adj) toast(it.adj > 0 ? 'زدنا ' + fw(fs) + ' كجم للمجموعة الجاية' : 'خففنا ' + fw(fs) + ' كجم للمجموعة الجاية');
+    }
+    saveDraft(); render(); setTimeout(fitRest, 0);
+  },
   // v3.2 (A9): «الجهاز مشغول»: نفس الحركة بأدوات يملكها، والتبديل لهذي الجلسة فقط
   busyAsk: function (el) {
     var i = +el.dataset.i, it = S.draft.items[i], tools = (S.boot.settings || {}).tools || ['machine', 'cable', 'dumbbell', 'barbell'];
@@ -6081,11 +6160,13 @@ function beginDay(day) {
     id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dayId: day.id, dayName: day.name,
     date: ymd(), startedAt: Date.now(), cur: 0, restEnd: null, restTotal: +S.boot.settings.restSec || 90,
     orig: its.map(function (it) { return { ex: it.ex, sets: +it.sets, min: +it.min, max: +it.max }; }),
-    items: its.map(function (it) { return sessItem(it.ex, it); })
+    items: its.map(function (it) { return sessItem(it.ex, it); }),
+    deload: Calc.deload(S.boot.sessions, ymd()) ? 1 : 0 // v4: أسبوع تخفيف تلقائي
   };
   addAutoWarmup(S.draft);
   saveDraft();
   schedForgot();
+  if (S.draft.deload) setTimeout(function () { toast('أسبوع تخفيف: أوزانك أخف 10% هالأسبوع عشان جسمك يرتاح ويرجع أقوى'); }, 400);
   // v3.1 (U3): «ابدأ التمرين» يدخل على أول تمرين مباشرة. القائمة من زر «التمارين» فوق
   go('session', {});
 }

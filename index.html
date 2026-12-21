@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'd0e792a1';</script>
-  <script src="/config.js?v=d0e792a1"></script>
+  <script>window.NIDD_V = 'c4dae75e';</script>
+  <script src="/config.js?v=c4dae75e"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3546,6 +3546,143 @@ SC.food = function () {
     '<p class="xs mut">الكميات بالجرام وبمقاييس البيت، وزيت الطبخ محسوب. اضغط أي وجبة تشوف تفاصيلها، أو <button class="lnk" data-act="macros">غيّر نمط الأكل</button>.</p>' +
     '<p class="xs mut">الأرقام تقريبية من قيم غذائية عامة، وتختلف حسب الطبخ والمكونات. إذا عندك مرض مزمن، أو حامل، أو تاخذ علاج، استشر طبيبك أو أخصائي تغذية قبل تبدأ.</p>';
 };
+/* ===================== v4 (الخطوة ١٤، ملف 21): تقرير PDF يتولّد في الجوال ===================== */
+var MON_F = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+function dFull(d) { return +d.slice(8) + ' ' + MON_F[+d.slice(5, 7) - 1]; }
+function wdOf(d) { return WD[new Date(d + 'T12:00:00').getDay()]; }
+/** نافذة اختيار الفترة */
+function pdfSheet() {
+  var pl = myPlan().id;
+  if (pl === 'free') return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">تقريرك PDF</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm">تقرير جلساتك بالأوزان والعدّات، تطلعه وترسله لمدربك أو تحفظه. موجود في باقة نِدّ وبرو.</p><button class="v-btn" data-act="go" data-to="plans">' + ic('crown') + ' الباقات</button></div>');
+  var ops = [['last', 'آخر جلسة', ''], ['7', 'آخر 7 أيام', ''], ['30', 'آخر 30 يوم', ''], ['all', 'كل السجل', pl === 'pro' ? 'أقصاه آخر 30 جلسة' : 'في باقة برو']];
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">تقريرك PDF</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="xs mut" style="margin:0 0 8px">يتجهّز في جوالك، وبعدها تشاركه أو تحفظه. أقصاه 30 جلسة.</p>' +
+    ops.map(function (o) { var lk = o[0] === 'all' && pl !== 'pro'; return '<button class="list-item" data-act="' + (lk ? 'go' : 'pdfMake') + '" data-' + (lk ? 'to="plans"' : 'p="' + o[0] + '"') + '><div class="thumb">' + ic(lk ? 'lock' : 'file-type-pdf') + '</div><div class="grow"><div class="b">' + o[1] + '</div>' + (o[2] ? '<div class="xs mut">' + o[2] + '</div>' : '') + '</div>' + ic('chevron-left', 'mut') + '</button>'; }).join('') + '</div>');
+}
+/** يبني صفحات A4 (1190×1684 = ضعف مقاس PDF) على canvas، ويرجع قائمة صفحات JPEG */
+function pdfPages(d) {
+  var W = 1190, H = 1684, M = 52, F = 'Tajawal, Cairo, sans-serif', pages = [], cv, x, y;
+  var u = S.boot.user || {}, name = String(u.name || '').split(' ')[0];
+  var lift = d.sessions, sets = 0, vol = 0, mins = 0;
+  lift.forEach(function (se) { mins += se.duration || 0; se.sets.forEach(function (r) { if (!r.wu) { sets++; vol += r.w * r.r; } }); });
+  var bw = (d.body || []).filter(function (b) { return b.date >= d.from && b.date <= d.to; }), dw = bw.length > 1 ? Math.round((bw[bw.length - 1].weight - bw[0].weight) * 10) / 10 : null;
+  var prs = Object.keys(S.boot.prs || {}).map(function (k) { var p = S.boot.prs[k]; return { id: k, w: +p.w, r: +p.r, d: p.wDate }; }).filter(function (p) { return p.d && p.d >= d.from && p.d <= d.to; });
+  var prKey = {}; prs.forEach(function (p) { prKey[p.id + '|' + p.d] = 1; });
+  function newPage() {
+    cv = document.createElement('canvas'); cv.width = W; cv.height = H; x = cv.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'middle'; y = M; pages.push(cv);
+  }
+  function T(t, X, Y, f, col, al, dir) { x.font = f; x.fillStyle = col; x.textAlign = al || 'right'; x.direction = dir || 'rtl'; x.fillText(t, X, Y); }
+  function rr(X, Y, w, h, r, fill, top) { x.beginPath(); if (top) { x.moveTo(X, Y + h); x.lineTo(X, Y + r); x.arcTo(X, Y, X + r, Y, r); x.lineTo(X + w - r, Y); x.arcTo(X + w, Y, X + w, Y + r, r); x.lineTo(X + w, Y + h); } else { x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); } x.closePath(); x.fillStyle = fill; x.fill(); }
+  /** «80 × 12»: الوزن عريض والعدّات خفيفة، من اليسار لليمين */
+  function cell(r, cx, cy) {
+    var a = r.w > 0 ? fw(r.w) : 'وزن الجسم', b = ' × ' + r.r;
+    x.font = '700 27px ' + F; var wa = x.measureText(a).width; x.font = '400 27px ' + F; var wb = x.measureText(b).width, sx = cx - (wa + wb) / 2;
+    T(a, sx, cy, '700 27px ' + F, '#1E1B2E', 'left', r.w > 0 ? 'ltr' : 'rtl'); T(b, sx + wa, cy, '400 27px ' + F, '#8A8799', 'left', 'ltr');
+  }
+  newPage();
+  // الرأس
+  var hg = x.createLinearGradient(M, 0, W - M, 0); hg.addColorStop(0, '#FF7A1A'); hg.addColorStop(0.5, '#E8338A'); hg.addColorStop(1, '#7B3CFF');
+  rr(M, y, W - 2 * M, 224, 32, hg);
+  T('تقرير تمرين ' + name, W - M - 44, y + 76, '800 58px ' + F, '#fff');
+  var sub = 'من ' + dFull(d.from) + ' إلى ' + dFull(d.to) + (d.program ? ' · ' + d.program : '') + (d.goal && GOAL_AR[d.goal] ? ' · الهدف: ' + GOAL_AR[d.goal] : '');
+  if (d.period === 'last' && lift[0]) sub = wdOf(lift[0].date) + ' · ' + dFull(lift[0].date) + (d.program ? ' · ' + d.program : '');
+  T(sub, W - M - 44, y + 150, '500 29px ' + F, 'rgba(255,255,255,.92)');
+  T('نِدّ', M + 120, y + 88, '800 60px ' + F, '#fff', 'center'); T('All You Nidd', M + 120, y + 148, '500 22px ' + F, 'rgba(255,255,255,.85)', 'center', 'ltr');
+  y += 224 + 26;
+  // الأرقام الخمسة
+  var st5 = [[String(lift.length), 'جلسات'], [fmtN(mins), 'دقيقة تمرين'], [fmtN(sets), 'مجموعة'], [fmtN(vol), 'كجم مرفوعة'], [dw == null ? '—' : (dw > 0 ? '+' : dw < 0 ? '−' : '') + Math.abs(dw), 'كجم تغيّر وزنك']];
+  var bwid = (W - 2 * M - 4 * 18) / 5;
+  st5.forEach(function (s5, i) { var bx = W - M - (i + 1) * bwid - i * 18; rr(bx, y, bwid, 150, 22, '#F4F3FA'); T(s5[0], bx + bwid - 30, y + 52, '800 44px ' + F, '#6B3FE0', 'right', 'ltr'); T(s5[1], bx + bwid - 30, y + 110, '500 25px ' + F, '#6E6A80'); });
+  y += 150 + 22;
+  // الأرقام القياسية
+  if (prs.length) {
+    var pt = prs.slice(0, 4).map(function (p) { return exOf(p.id).name + ' ' + (p.w > 0 ? fw(p.w) + ' × ' + p.r : p.r + ' عدّة'); }).join(' · ');
+    rr(M, y, W - 2 * M, 78, 20, '#FFF6EA'); x.fillStyle = '#FF7A1A'; x.fillRect(W - M - 8, y + 8, 8, 62);
+    T('أرقام قياسية جديدة:', W - M - 30, y + 40, '800 27px ' + F, '#1E1B2E');
+    x.font = '800 27px ' + F; var lw = x.measureText('أرقام قياسية جديدة:').width;
+    var avail = W - 2 * M - 80 - lw, items = prs.map(function (p) { return exOf(p.id).name + ' ' + (p.w > 0 ? fw(p.w) + ' × ' + p.r : p.r + ' عدّة'); }), kN = items.length;
+    x.font = '500 25px ' + F; pt = items.join(' · ');
+    while (kN > 1 && x.measureText(pt).width > avail) { kN--; pt = items.slice(0, kN).join(' · ') + ' · +' + (items.length - kN); }
+    T(pt, W - M - 44 - lw, y + 40, '500 25px ' + F, '#3A3650', 'right', 'ltr');
+    y += 78 + 26;
+  }
+  // جلسة جلسة
+  var foot = 70;
+  lift.forEach(function (se) {
+    var ord = [], g = {};
+    se.sets.filter(function (r) { return !r.wu; }).forEach(function (r) { if (!g[r.exId]) { g[r.exId] = []; ord.push(r.exId); } g[r.exId].push(r); });
+    var nc = Math.min(5, Math.max(1, ord.reduce(function (m, k) { return Math.max(m, g[k].length); }, 0)));
+    var cardio = (se.cardio || []).filter(function (c) { return +c.min > 0; });
+    var bh = 84 + 78 + ord.length * 70 + (cardio.length ? 60 : 0) + 8;
+    if (y + bh > H - foot) { newPage(); }
+    var tw = W - 2 * M;
+    rr(M, y, tw, 84, 22, '#1E1B2E', true);
+    T(se.dayName || 'تمرين', W - M - 28, y + 42, '800 31px ' + F, '#fff', 'right', /[A-Za-z]/.test(se.dayName) ? 'ltr' : 'rtl');
+    x.font = '800 31px ' + F; var dn = x.measureText(se.dayName || 'تمرين').width;
+    T(wdOf(se.date) + ' · ' + dFull(se.date), W - M - 44 - dn, y + 43, '500 25px ' + F, '#B9B5CC');
+    var nset = ord.reduce(function (a, k) { return a + g[k].length; }, 0);
+    T((se.duration ? se.duration + ' دقيقة · ' : '') + nset + ' مجموعة', M + 28, y + 43, '500 25px ' + F, '#B9B5CC', 'left');
+    var ty = y + 84;
+    x.fillStyle = '#F7F6FB'; x.fillRect(M, ty, tw, 78);
+    var nameW = 430, colW = (tw - nameW) / nc;
+    T('التمرين', W - M - 28, ty + 39, '500 25px ' + F, '#6E6A80');
+    for (var c = 0; c < nc; c++) { var cx = W - M - nameW - colW * c - colW / 2; T('المجموعة ' + (c + 1), cx, ty + (c === 0 ? 28 : 39), '500 25px ' + F, '#6E6A80', 'center'); if (c === 0) T('كجم × عدّات', cx, ty + 58, '400 20px ' + F, '#8A8799', 'center'); }
+    var ry = ty + 78;
+    ord.forEach(function (k, i) {
+      x.fillStyle = '#ECEAF3'; x.fillRect(M, ry, tw, 2);
+      var nmx = exOf(k).name || g[k][0].exName || k, isPr = prKey[k + '|' + se.date], fsz = 27;
+      x.font = '700 27px ' + F; while (fsz > 19 && x.measureText(nmx).width > nameW - 40 - (isPr ? 170 : 0)) { fsz--; x.font = '700 ' + fsz + 'px ' + F; }
+      T(nmx, W - M - 28, ry + 36, '700 ' + fsz + 'px ' + F, '#1E1B2E', 'right', 'ltr');
+      if (isPr) { var nw = x.measureText(nmx).width, bx = W - M - 28 - nw - 20 - 150; rr(bx, ry + 18, 150, 38, 19, '#E8338A'); T('رقم قياسي', bx + 75, ry + 38, '700 22px ' + F, '#fff', 'center'); }
+      g[k].slice(0, nc).forEach(function (r, ci) { cell(r, W - M - nameW - colW * ci - colW / 2, ry + 37); });
+      ry += 70;
+    });
+    if (cardio.length) { x.fillStyle = '#ECEAF3'; x.fillRect(M, ry, tw, 2); T('كارديو: ' + cardio.map(function (c2) { return (c2.name || Calc.ACT_AR && Calc.ACT_AR[c2.dev] || 'كارديو') + ' ' + c2.min + ' د'; }).join(' · '), W - M - 28, ry + 32, '500 25px ' + F, '#3A3650'); ry += 60; }
+    x.strokeStyle = '#E4E2EC'; x.lineWidth = 2; x.beginPath(); x.moveTo(M, y + 84); x.lineTo(M, ry); x.lineTo(W - M, ry); x.lineTo(W - M, y + 84); x.stroke();
+    y = ry + 26;
+  });
+  if (!lift.length) T('ما فيه جلسات في هذي الفترة.', W / 2, y + 60, '500 30px ' + F, '#6E6A80', 'center');
+  if (d.more) { if (y + 60 > H - foot) newPage(); T('التقرير فيه آخر 30 جلسة بس.', W / 2, y + 20, '500 24px ' + F, '#8A8799', 'center'); y += 50; }
+  if (y + 50 > H - foot) newPage();
+  T('صدر من تطبيق نِدّ · ' + dFull(ymd()), W / 2, y + 20, '500 24px ' + F, '#8A8799', 'center');
+  pages.forEach(function (p2, i) { var c2 = p2.getContext('2d'); c2.font = '500 22px ' + F; c2.fillStyle = '#8A8799'; c2.textAlign = 'center'; c2.direction = 'ltr'; c2.fillText((i + 1) + ' / ' + pages.length, W / 2, H - 34); });
+  return pages;
+}
+/** يكتب ملف PDF بسيط: كل صفحة صورة JPEG بمقاس A4 (بدون أي مكتبة) */
+function pdfBlob(pages) {
+  var enc = new TextEncoder(), parts = [], off = [0], len = 0;
+  function add(b) { if (typeof b === 'string') b = enc.encode(b); parts.push(b); len += b.length; }
+  function obj(n, body, stream) { off[n] = len; add(n + ' 0 obj\n' + body + (stream ? '\nstream\n' : '\nendobj\n')); if (stream) { add(stream); add('\nendstream\nendobj\n'); } }
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  var n = pages.length, kids = [];
+  for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
+  pages.forEach(function (cv, i) {
+    var p = 3 + i * 3, b64 = cv.toDataURL('image/jpeg', 0.88).split(',')[1], bin = atob(b64), img = new Uint8Array(bin.length);
+    for (var k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+    var cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(p, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + (p + 2) + ' 0 R >> >> /Contents ' + (p + 1) + ' 0 R >>');
+    obj(p + 1, '<< /Length ' + cs.length + ' >>', enc.encode(cs));
+    obj(p + 2, '<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>', img);
+  });
+  var total = 3 + n * 3, xref = len, xs = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+  for (var j = 1; j < total; j++) xs += ('000000000' + off[j]).slice(-10) + ' 00000 n \n';
+  add(xs + 'trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+function pdfMake(period) {
+  closeSheet(); toast('نجهّز تقريرك…');
+  var fontsOk = document.fonts && document.fonts.load ? Promise.all(['800 58px Tajawal', '500 27px Tajawal', '700 27px Tajawal'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
+  return Promise.all([call('pdfData', { period: period }, { quiet: true, timeout: 60000 }), fontsOk]).then(function (r) {
+    var d = r[0], blob = pdfBlob(pdfPages(d)), nm = 'nidd-report-' + (d.period === 'last' ? (d.sessions[0] || {}).date || ymd() : d.from + '_' + d.to) + '.pdf';
+    var f = new File([blob], nm, { type: 'application/pdf' });
+    S._lastPdf = blob;
+    if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'تقرير نِدّ' }).catch(function () {});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); toast('نزّلنا تقريرك PDF');
+  }).catch(function (e) { toast(e && e.message ? e.message : 'ما قدرنا نجهّز التقرير، جرّب بعد شوي'); });
+}
+
 /* ===================== v4 (ملف 17): مكملاتي ===================== */
 var SUPP_P = [['كرياتين', '5 جم', 'pill', '09:00', 'all'], ['واي بروتين', 'سكوب', 'bottle', 'post', 'train'], ['فيتامين د', 'حبة', 'sun', '14:00', 'all'], ['أوميغا 3', 'حبة', 'droplet', '14:00', 'all'], ['مغنيسيوم', 'حبة', 'moon', '21:00', 'all'], ['كافيين / بري وورك آوت', 'سكوب', 'bolt', '16:00', 'train']];
 var WD_S = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
@@ -5335,7 +5472,7 @@ SC.done = function () {
     (x.cardioLeft > 0 ? '<section class="v-card dn-c"><div class="row">' + ic('run', 'c-acc') + '<div class="grow"><b>باقي <bdi>' + x.cardioLeft + '</bdi> د كارديو</b><div class="vt-l">هدفك ' + goalAr + ' · مشي سريع أو دراجة</div></div></div>' +
       '<div class="tc-2"><button class="v-btn2" data-act="cardioStart">ابدأ الكارديو</button><button class="v-btn2 mut" data-act="doneOk">بعدين</button></div></section>' : '') +
     (x.cardDl.length ? '<button class="v-card dn-card" data-act="go" data-to="card">' + ic('id-badge-2', 'c-pink') + '<span class="grow">بطاقتك: ' + x.cardDl.join(' · ') + '</span>' + ic('chevron-left', 'mut') + '</button>' : '') +
-    '<button class="v-btn" data-act="doneOk">تم ' + ic('check') + '</button><button class="v-btn2" data-act="doneShare">' + ic('share') + ' شارك جلستك</button></div>';
+    '<button class="v-btn" data-act="doneOk">تم ' + ic('check') + '</button><button class="v-btn2" data-act="doneShare">' + ic('share') + ' شارك جلستك</button>' + (myPlan().id !== 'free' ? '<button class="v-btn2" data-act="pdfShareLast">' + ic('file-type-pdf') + ' شارك جلستك PDF</button>' : '') + '</div>';
 };
 /* ---------- ملخص الجلسة ---------- */
 SC.summary = function () {
@@ -5375,7 +5512,8 @@ SC.progress = function () {
   var perSel = '<label class="per-sel"><select data-tabsel="period" aria-label="الفترة">' + [['week', 'الأسبوع'], ['month', 'الشهر'], ['year', 'السنة']].map(function (x) { return '<option value="' + x[0] + '"' + (per === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' + ic('chevron-down') + '</label>';
   var head = topbar('تقدّمي', { noBack: true, right: perSel }) +
     (cOnly ? '' : '<div class="seg pk">' + [['iron', 'حديد'], ['cardio', 'كارديو']].map(function (x) { return '<button class="' + (kind === x[0] ? 'on' : '') + '" data-act="tab" data-k="ptype" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>');
-  var histBtn = '<button class="list-item pg-hist" data-act="go" data-to="history"><div class="thumb">' + ic('history') + '</div><div class="grow"><div class="b">سجل التمارين</div><div class="xs mut">كل جلساتك، وتقدر تعدّلها أو تحذفها</div></div>' + ic('chevron-left', 'mut') + '</button>';
+  var histBtn = '<button class="list-item pg-hist" data-act="pdfGo"><div class="thumb">' + ic('file-type-pdf') + '</div><div class="grow"><div class="b">تقريرك PDF</div><div class="xs mut">جلساتك بالأوزان والعدّات، تشاركه أو تحفظه</div></div>' + ic('chevron-left', 'mut') + '</button>' +
+    '<button class="list-item pg-hist" data-act="go" data-to="history"><div class="thumb">' + ic('history') + '</div><div class="grow"><div class="b">سجل التمارين</div><div class="xs mut">كل جلساتك، وتقدر تعدّلها أو تحذفها</div></div>' + ic('chevron-left', 'mut') + '</button>';
   var body;
   if (kind === 'cardio') {
     var c = m.cardio;
@@ -5415,7 +5553,7 @@ function timesAr(n) { return n >= 3 && n <= 10 ? 'مرات نشاط' : 'مرة �
 
 SC.history = function () {
   var ss = (S.boot.sessions || []).slice(0, 150);
-  return topbar('سجل التمارين') +
+  return topbar('سجل التمارين', { right: '<button class="btn sm dark" data-act="pdfGo">' + ic('file-type-pdf') + ' صدّر PDF</button>' }) +
     '<p class="sm mut">اضغط على أي جلسة عشان تعدّل الأوزان والعدّات أو تحذفها.</p><div class="col">' +
     (ss.length ? ss.map(function (x) {
       if (x.dayId === 'act') return '<button class="list-item" data-act="actDelAsk" data-id="' + esc(x.id) + '"' + (x.pending ? ' data-pending="1"' : '') + '><div class="thumb" style="background:color-mix(in srgb,var(--pink) 13%,transparent);color:var(--pink)">' + ic(x.pending ? 'cloud-upload' : 'heartbeat') + '</div>' +
@@ -6875,7 +7013,9 @@ var ACT = {
     if (s) return ACT.openSess({ dataset: { id: s.id } });
     go('history');
   },
-  pdfGo: function () { go('progress', {}, { root: true }); toast('تقريرك PDF من صفحة التقدم'); },
+  pdfGo: function () { pdfSheet(); }, // v4 (الخطوة ١٤)
+  pdfMake: function (el) { pdfMake(el.dataset.p); },
+  pdfShareLast: function () { pdfMake('last'); },
   deloadSkip: function () {
     // v4: يطلع مرة وحدة بس. بعدها التخفيف إلزامي الأسبوع الجاي
     saveSettingsLocal({ deloadSkip: Calc.weekStart(ymd()) });

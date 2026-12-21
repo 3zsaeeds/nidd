@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '13dd523e';</script>
-  <script src="/config.js?v=13dd523e"></script>
+  <script>window.NIDD_V = 'b7c6c9ea';</script>
+  <script src="/config.js?v=b7c6c9ea"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3012,6 +3012,8 @@ function sessItem(exId, t) {
 }
 function doneWork(it) { return it.rows.filter(function (r) { return r.done && !r.wu; }).length; }
 function doneAll(it) { return it.rows.length > 0 && it.rows.every(function (r) { return r.done; }); }
+/** v4: خلّص مجموعاته الأساسية (الإحماء ما يُحسب) */
+function workDone(it) { var w = it.rows.filter(function (r) { return !r.wu; }); return w.length > 0 && w.every(function (r) { return r.done; }); }
 function sessTotals() {
   var d = S.draft, done = 0, tot = 0;
   d.items.forEach(function (it) { done += it.rows.filter(function (r) { return r.done; }).length; tot += it.rows.length; });
@@ -4457,8 +4459,8 @@ function rirAsk(d) {
   var it = d.items[d.cur], e = it && exOf(it.exId);
   if (!it || !e || e.equip === 'bodyweight' || isTime(e)) return '';
   var nd = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
-  var first = !sessCount() && nd >= 1 && !doneAll(it) && it.rir == null;
-  if (!doneAll(it) && !first && !(it.adjAt && nd === it.adjAt)) return '';
+  var first = !sessCount() && nd >= 1 && !workDone(it) && it.rir == null;
+  if (!workDone(it) && !first && !(it.adjAt && nd === it.adjAt)) return '';
   return '<div class="rir"><div class="rir-q"><b>كيف كانت؟</b><span class="xs mut">اختياري</span></div><div class="rir-o">' + RIR_O.map(function (x) {
     return '<button class="rb-' + x[4] + (it.rir === x[0] ? ' on' : '') + '" data-act="setRir" data-v="' + x[0] + '" aria-pressed="' + (it.rir === x[0]) + '">' + ic(x[3]) + '<b>' + x[1] + '</b><span>' + x[2] + '</span></button>';
   }).join('') + '</div></div>';
@@ -6053,7 +6055,7 @@ var ACT = {
     var it = S.draft.items[S.draft.cur], v = +el.dataset.v; it.rir = it.rir === v ? null : v;
     // v4: أول جلسة، بعد أول مجموعة: نضبط وزن المجموعات الباقية على طول (سهلة +5، ثقيلة −5، العزل ±2.5)
     var nd = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
-    if (!doneAll(it) && nd >= 1) {
+    if (!workDone(it) && nd >= 1) {
       var e = exOf(it.exId), iso = e.type !== 'compound', fs = e.equip === 'dumbbell' ? (iso ? 1 : 2) : iso ? 2.5 : 5;
       it.adj = it.rir === 3 ? fs : it.rir === 0 ? -fs : 0; it.adjAt = nd;
       if (it.adj) toast(it.adj > 0 ? 'زدنا ' + fw(fs) + ' كجم للمجموعة الجاية' : 'خففنا ' + fw(fs) + ' كجم للمجموعة الجاية');

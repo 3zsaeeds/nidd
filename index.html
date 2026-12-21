@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'dfdd4678';</script>
-  <script src="/config.js?v=dfdd4678"></script>
+  <script>window.NIDD_V = 'f32246d4';</script>
+  <script src="/config.js?v=f32246d4"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1046,6 +1046,52 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .lg-sw i{width:30px;height:18px;border-radius:9px;background:var(--bd2);position:relative;display:block}
 .lg-sw i::after{content:'';position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
 .lg-sw.on{color:#E7B53C;border-color:#E7B53C}.lg-sw.on i{background:#E7B53C}.lg-sw.on i::after{inset-inline-start:14px}
+
+/* v4 الخطوة 6: الرئيسية و«جهدك اليوم» */
+.tc-ar{font-size:18px;font-weight:600;opacity:.92;margin-top:-2px}
+.tc-first{background:rgba(0,0,0,.16);border-radius:16px;padding:10px 12px;margin:8px 0 10px;font-size:14px;line-height:1.5}
+.tc-first b{display:block;font-size:16px}.tc-first .ti{font-size:15px;vertical-align:-2px}
+.wk-ar{display:block;font-size:11px;color:var(--h-mut,var(--mut));line-height:1.2}
+.wk-s.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wk-last{text-align:center;font-size:12px;color:var(--h-mut,var(--mut));margin-top:4px}
+.sx{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px}
+.sx-g{position:relative;width:84px;height:84px;flex:none}
+.sx-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.sx-n b{font-size:22px}.sx-n small{font-size:11px;color:var(--h-mut,var(--mut));margin-top:3px}
+.sx-t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.sx-t>b{font-size:17px}
+.sx-w{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.sx-p{font-size:12.5px;color:var(--h-mut,var(--mut))}
+.gauge.anim path:last-child{animation:gg 1.1s ease-out both}
+@keyframes gg{from{stroke-dashoffset:var(--L)}}
+.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qk-b{appearance:none;border:var(--h-bd,1px solid var(--bd));background:var(--h-card,var(--card));border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:12.5px;color:var(--h-tx,var(--fg))}
+.qk-b .ti{font-size:24px}.cq-c .ti{color:var(--ok)}.cq-h .ti{color:var(--acc)}.cq-k .ti{color:var(--warn)}.cq-p .ti{color:var(--pink,#F0508C)}
+.v-tile.mt,.v-tile.wt{position:relative}.mt-i{position:absolute;top:10px;inset-inline-end:10px;color:var(--warn);font-size:22px}.mt-i.co{color:#8E7CFF}
+.v-tile.wt .vt-spark{position:absolute;top:12px;inset-inline-end:10px}
+.v-tile.wt b small{font-size:13px}.v-tile.wt b small.g{color:var(--ok)}.v-tile.wt b small.o{color:var(--warn)}
+.nc-t{position:relative;padding-inline-end:56px}.nc-sq{position:absolute;top:12px;inset-inline-end:10px;width:34px;height:40px;border-radius:8px;background:linear-gradient(160deg,#C9874A,#7A4A22)}
+.nc-t.silver .nc-sq{background:linear-gradient(160deg,#D9DEE6,#7F8896)}.nc-t.gold .nc-sq{background:linear-gradient(160deg,#F6D774,#A97A16)}
+.nc-t b small{font-size:13px;font-weight:600}
+.sxp-h{font-size:20px}
+.sxp-g{position:relative;width:220px;height:220px;margin:8px auto 0}
+.sxp-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sxp-n b{font-size:56px;line-height:1}.sxp-n small{color:var(--mut)}
+.sxp-l{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px;font-size:12px;color:var(--mut);text-align:center}
+.sxp-l i{display:block;height:5px;border-radius:5px;margin-bottom:6px}
+.sxp-r{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd)}
+.sxp-ic{font-size:24px}.sxp-r .grow{display:flex;flex-direction:column}
+.sxp-b{width:38%;height:8px;border-radius:8px;background:var(--card2);overflow:hidden;display:flex;justify-content:flex-end}
+.sxp-b i{display:block;height:100%;border-radius:8px}
+.sxp-a{min-width:42px;text-align:end}
+.sxp-tip{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14px}
+.sxp-tip .ti{font-size:22px;color:#8EC5FF}
+.sxp-wk{display:flex;gap:6px;align-items:flex-end;height:130px;margin-top:10px}
+.sb-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mut)}
+.sb-c i{display:block;width:100%;border-radius:10px;min-height:4px}
+.wk-n .en{font-size:10.5px;white-space:nowrap;display:block}
+.wk-d{min-width:0}
+.v-tile.wt .vt-spark{width:72px;height:14px;top:14px;left:12px;right:auto;inset-inline-end:auto}
+.qk-b span{font-size:11.5px;white-space:nowrap}
 </style>
 
 </head>
@@ -3589,7 +3635,8 @@ function todayCard(h) {
   }
   var dayLbl = 'اليوم · ' + WD[lnow().getDay()];
   if (c.type === 'train') {
-    var cp = c.cardio || {}, cl = cp.before ? 'قبلها ' + cp.before.txt : cp.after ? 'بعدها ' + cp.after.txt : '';
+    // v4 (الملف 01): الكارديو بعد الحديد حسب الهدف
+    var gk = goalOf(), cl = gk === 'bulk' ? 'بعدها 10 د كارديو خفيف' : gk === 'fit' ? 'بعدها 15 د كارديو' : 'بعدها 20–30 د كارديو';
     var hint = '';
     if (h.isNew) hint = 'أوزان البداية جاهزة لك، ونضبطها معك بعد أول مجموعة';
     else if (Calc.deload(S.boot.sessions, ymd(), S.boot.settings)) hint = 'أسبوع تخفيف: أوزانك أخف 10% هذا الأسبوع عشان ترجع أقوى';
@@ -3603,19 +3650,20 @@ function todayCard(h) {
     var dy = (S.boot.program || []).filter(function (x) { return x.id === c.dayId; })[0], tags = dayMuscles(dy);
     var big = String(c.name || '').trim().split(/\s+/).pop(); big = big.length <= 2 ? big : big.slice(0, 1);
     var hb = '';
-    if (!h.isNew && c.hint) {
-      var hx = c.hint;
-      hb = '<div class="tc-hint"><div class="th-t"><span><span class="en">' + esc(hx.name) + '</span> · آخر مرة ' + fw(hx.last) + '</span><b>' + (hx.mode === 'up' ? 'جرّب اليوم ' + fw(hx.w) + ' كجم' : hx.mode === 'down' ? 'خفّف اليوم لـ ' + fw(hx.w) + ' كجم' : 'كرّر نفس الوزن') + '</b></div>' +
-        (hx.mode === 'up' ? '<span class="tc-up">' + ic('arrow-up') + '<span class="en">' + fw(hx.w - hx.last) + '+</span></span>' : '') + '</div>';
-    } else if (hint) hb = '<div class="tc-hint">' + hint + '</div>';
+    if (!h.isNew && c.hint && !c.done) {
+      // v4: «أول تمرين: …» و«آخر مرة 40 × 10 · جرّب 42.5 ↑»
+      var hx = c.hint, lr = (lastSets(hx.exId).filter(function (q) { return !q.wu; })[0] || {}).r, ph = (exOf(hx.exId).equip === 'dumbbell') ? ' لكل يد' : '';
+      hb = '<div class="tc-first"><div>أول تمرين: <span class="en">' + esc(hx.name) + '</span></div><b>آخر مرة <bdi>' + fw(hx.last) + (lr ? ' × ' + lr : '') + '</bdi>' + ph + ' · ' +
+        (hx.mode === 'up' ? 'جرّب <bdi>' + fw(hx.w) + '</bdi> ' + ic('arrow-up') : hx.mode === 'down' ? 'خفّف لـ <bdi>' + fw(hx.w) + '</bdi> ' + ic('arrow-down') : hx.mode === 'reps' ? 'زد عدّاتك' : 'كرّر نفس الوزن') + '</b></div>';
+    } else if (hint && !c.done) hb = '<div class="tc-hint">' + hint + '</div>';
     return '<section class="tcard train"><span class="tc-big en" aria-hidden="true">' + esc(big) + '</span><div class="tc-head"><div><div class="tc-sub">' + (h.isNew ? 'أول تمرين لك · ' + WD[lnow().getDay()] : dayLbl) + '</div>' +
-      '<div class="tc-title en">' + esc(c.name) + '</div></div>' +
+      '<div class="tc-title en">' + esc(c.name) + '</div>' + (dayNameAr(c.name) ? '<div class="tc-ar">' + dayNameAr(c.name) + '</div>' : '') + '</div>' +
       (h.isNew ? '' : '<button class="tc-edit" data-act="go" data-to="day" data-p=\'' + pj({ id: c.dayId }) + '\' aria-label="تعديل تمارين اليوم في برنامجك">' + ic('pencil') + 'تعديل اليوم</button>') + '</div>' +
       (tags.length ? '<div class="tc-tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="tc-ic tc-meta"><span>' + ic('list') + exCount(c.count) + '</span><span>' + ic('clock') + c.estMin + ' د</span>' + (cl ? '<span>' + ic('bike') + cl + '</span>' : '') + (c.done ? '<span>أنجزته اليوم ✅</span>' : '') + '</div>' +
-      hb + watchLine() + (h.isNew || c.done ? '' : readyLine()) +
-      '<button class="tc-go" data-act="startDay" data-day="' + esc(c.dayId) + '"><span class="tc-play">' + ic('player-play-filled') + '</span>' + (h.isNew ? 'ابدأ أول تمرين' : 'ابدأ التمرين') + '</button><span class="tc-band" aria-hidden="true"></span></section>' +
-      '<button class="tc-link" data-act="otherAct">' + ic('walk') + 'سوّيت نشاط ثاني؟ سجّل نشاط</button>';
+      '<div class="tc-ic tc-meta"><span>' + ic('list') + exCount(c.count) + '</span><span>' + ic('clock') + c.estMin + ' د</span>' + (cl ? '<span>' + ic('bike') + cl + '</span>' : '') + '</div>' +
+      hb + watchLine() +
+      (c.done ? '<button class="tc-go" data-act="todaySess"><span class="tc-play">' + ic('check') + '</span>خلّصت التمرين · شوف ملخصك</button>' :
+        '<button class="tc-go" data-act="startDay" data-day="' + esc(c.dayId) + '"><span class="tc-play">' + ic('player-play-filled') + '</span>' + (h.isNew ? 'ابدأ أول تمرين' : 'ابدأ التمرين') + '</button>') + '<span class="tc-band" aria-hidden="true"></span></section>';
   }
   // v3.1 (U1): المستخدم الجديد وأول يوم له راحة: نعطيه زر يبدأ أول تمرين على طول
   if (h.isNew && !(c.acts || []).length) {
@@ -3661,8 +3709,8 @@ function weekCard(h) {
     var full = !d && Calc.isFullRest(S.boot.settings || {}, w.wd);
     var nm;
     if (h.cardioMode) { var mn = (S.boot.sessions || []).filter(function (x) { return x.date === w.date; }).reduce(function (a, x) { return a + (+x.duration || 0); }, 0); nm = '<span class="wk-n">' + (mn ? mn + ' د' : w.date === h.today ? 'اليوم' : '—') + '</span>'; d = null; }
-    else if (d) { var pp = String(d.name || '').trim().split(/\s+/), l2 = pp.length > 1 ? pp.pop() : ''; nm = '<span class="wk-n en"><span>' + esc(pp.join(' ')) + '</span>' + (l2 ? '<span>' + esc(l2) + '</span>' : '') + '</span>'; }
-    else nm = '<span class="wk-n">' + (full ? 'راحة' : 'نشطة') + '</span>';
+    else if (d) { nm = '<span class="wk-n"><span class="en">' + esc(String(d.name || '').trim()) + '</span>' + (dayNameAr(d.name) ? '<span class="wk-ar">' + dayNameAr(d.name) + '</span>' : '') + '</span>'; } // v4: إنجليزي وتحته عربي
+    else nm = '<span class="wk-n">' + (full ? 'راحة' : 'كارديو') + '</span>';
     var cls = w.done ? 'w-done' : w.act ? 'w-act' : w.state === 'today' ? 'w-today' : w.state === 'rest-today' ? 'w-rt' : w.plan ? (w.state === 'missed' ? 'w-missed' : 'w-plan') : full ? 'w-rest' : 'w-rest w-ar';
     var mark = w.done || w.act ? ic('check') : !d && !h.cardioMode && !full ? ic('walk') : '';
     return '<div class="wk-d ' + cls + '"><span class="wk-l">' + WD1[w.wd] + '</span><span class="wk-c">' + mark + '</span>' + nm + '</div>';
@@ -3672,9 +3720,25 @@ function weekCard(h) {
     '<div class="wk-s"><div><b>' + h.card.weekMin + ' د</b><span>نشاطك</span></div><div><b>' + h.card.days + '/' + h.card.target + '</b><span>أيام</span></div><div><b>' + h.card.goalMin + ' د</b><span>هدفك</span></div></div>' : '') + '</section>';
   var nDone = h.week.filter(function (w) { return w.done; }).length, tgt = Calc.schedDays(S.boot.settings || {});
   return '<section class="v-card wk"><div class="wk-row">' + ring(nDone / Math.max(1, tgt), 'var(--h-ok)', 46, 5, '<span class="en">' + nDone + '/' + tgt + '</span>', nDone + ' من ' + tgt + ' تمارين هذا الأسبوع') + '<div class="wk-g">' + days + '</div></div>' + (h.show.weekSum ?
-    '<div class="wk-s"><div><b>' + s.min + ' د</b><span>تمرين</span></div><div><b>' + fmtN(s.volume) + '</b><span>كجم مرفوعة</span></div><div><b>' + s.cardioMin + ' د</b><span>كارديو</span></div></div>' : '') + '</section>';
+    weekStats(nDone, tgt) : '') + '</section>';
 }
 
+/** v4 (الملف 01): 4 أرقام للأسبوع. إذا الأسبوع لسا ما بدأ، أرقام الأسبوع الماضي */
+function weekNums(ws) {
+  var we = Calc.addDays(ws, 6), all = (S.boot.sessions || []).filter(function (x) { return x.date >= ws && x.date <= we; });
+  var lift = all.filter(function (x) { return x.dayId !== 'act'; });
+  var cmin = all.reduce(function (a, x) { return a + (x.dayId === 'act' ? (+x.duration || 0) : (x.cardio || []).reduce(function (b, c) { return b + (+c.min || 0); }, 0)); }, 0);
+  var adh = (S.boot.settings || {}).adh || {}, fd = 0;
+  for (var i = 0; i < 7; i++) { var v = adh[Calc.addDays(ws, i)]; if (v === 'yes' || v === 'almost') fd++; }
+  return { n: lift.length, vol: lift.reduce(function (a, x) { return a + (+x.volume || 0); }, 0), cmin: cmin, fd: fd, any: all.length > 0 || fd > 0 };
+}
+function weekStats(nDone, tgt) {
+  var ws = Calc.weekStart(ymd()), w = weekNums(ws), last = false;
+  if (!w.any) { var p = weekNums(Calc.addDays(ws, -7)); if (p.any) { w = p; last = true; } }
+  var n = last ? w.n : nDone;
+  return '<div class="wk-s w4"><div><b class="en">' + n + '/' + tgt + '</b><span>جلسات</span></div><div><b class="en">' + fmtN(w.vol) + '</b><span>كجم رفعت</span></div>' +
+    '<div><b>' + w.cmin + ' د</b><span>كارديو</span></div><div><b class="en">' + w.fd + '/7</b><span>أيام أكل</span></div></div>' + (last ? '<div class="wk-last">الأسبوع الماضي</div>' : '');
+}
 /** v3.3 (G6/G7): «عضلاتك هذا الأسبوع» للعضلات الكبيرة. بنفسجي وهو يتعبّى، وأخضر عند 10، وبدون «قليل» */
 function musclesCard() {
   var ws = Calc.weekStart(ymd()), g = Calc.muscleGroups(S.boot, ws, Calc.addDays(ws, 6));
@@ -3689,6 +3753,70 @@ function coachRow() {
   return '<button class="v-card nc-row ' + c.tier + '" data-act="go" data-to="card"><span class="nc-mini">' + c.overall + '</span><span class="grow"><b>بطاقتك لشهر ' + c.monthAr + '</b><span class="vt-l">' + c.title + ' · شوفها وشاركها</span></span>' + ic('chevron-left', 'mut') + '</button>' +
     '<div class="co-row"><button class="v-card co-b" data-act="go" data-to="coach">' + ic('message-chatbot') + '<span class="grow"><b>اسأل الكوتش</b><span class="vt-l">يرد من أرقامك</span></span></button>' +
     '<button class="v-card co-b" data-act="coachWeek">' + ic('calendar-stats') + '<span class="grow"><b>ملخص الأسبوع</b><span class="vt-l">وش تسوي الأسبوع الجاي</span></span></button></div>';
+}
+/* ===================== v4 الخطوة 6: الرئيسية ===================== */
+var STRAIN_COL = ['var(--ok)', 'var(--acc)', 'var(--warn)', 'var(--bad)'];
+function strainLvl(v) { return v < 7 ? 0 : v < 11 ? 1 : v < 15 ? 2 : 3; }
+/** جهد اليوم: كل نشاط بترتيب تسجيله، ووش أضاف للرقم */
+function strainParts(date) {
+  var items = (S.boot.sessions || []).filter(function (s) { return s.date === date; }).slice().reverse(), cum = 0, prev = 0, out = [];
+  items.forEach(function (s) {
+    var parts = s.dayId === 'act' ? (s.cardio && s.cardio.length ? s.cardio.map(function (c) { return { name: c.name || s.dayName || 'نشاط', rpe: c.rpe, min: c.min, cardio: 1 }; }) : [{ name: s.dayName || 'نشاط', rpe: s.rpe, min: s.duration, cardio: 1 }]) :
+      [{ name: s.dayName || 'تمرين', rpe: s.rpe, min: s.duration, lift: 1 }];
+    parts.forEach(function (x) { cum += Calc.load(x.rpe, x.min); var v = Calc.strainOf(cum); x.add = Math.round((v - prev) * 10) / 10; prev = v; x.rpe = +x.rpe || 5; out.push(x); });
+  });
+  return { v: Calc.strainOf(cum), parts: out };
+}
+/** عدّاد نص دائري (من 21) */
+function gauge(v, size, sw, anim) {
+  var p = Math.max(0, Math.min(1, v / 21)), r = (size - sw) / 2, cx = size / 2, a0 = 135, span = 270, L = 2 * Math.PI * r * span / 360;
+  var pt = function (a) { var t = a * Math.PI / 180; return (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cx + r * Math.sin(t)).toFixed(1); };
+  var d = 'M ' + pt(a0) + ' A ' + r + ' ' + r + ' 0 1 1 ' + pt(a0 + span);
+  var id = 'gg' + size;
+  return '<svg class="gauge' + (anim ? ' anim' : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9AA9A0"/><stop offset=".45" stop-color="#22B5F5"/><stop offset="1" stop-color="#2FD3A0"/></linearGradient></defs>' +
+    '<path d="' + d + '" stroke="var(--card2)" stroke-width="' + sw + '" fill="none" stroke-linecap="round"/>' +
+    (p > 0 ? '<path d="' + d + '" stroke="url(#' + id + ')" stroke-width="' + sw + '" fill="none" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - p)).toFixed(1) + '" style="--L:' + L.toFixed(1) + '"/>' : '') + '</svg>';
+}
+function strainCard() {
+  var st = strainParts(ymd()), v = st.v, has = st.parts.length > 0, k = strainLvl(v);
+  var line = has ? '<span class="sx-w" style="color:' + STRAIN_COL[k] + ';background:color-mix(in srgb,' + STRAIN_COL[k] + ' 16%,transparent)">' + Calc.strainLabel(v) + '</span>' +
+    '<span class="sx-p">' + st.parts.map(function (x) { return (x.lift ? '<span class="en">' + esc(x.name) + '</span>' : esc(x.name)) + ' <bdi>+' + x.add.toFixed(1) + '</bdi>'; }).join(' · ') + '</span>' : '';
+  var anim = has && S.sxSeen !== v; S.sxSeen = v;
+  return '<button class="v-card sx" data-act="go" data-to="strain"><span class="sx-g">' + gauge(v, 84, 9, anim) + '<span class="sx-n"><b class="en">' + (has ? v.toFixed(1) : '0') + '</b><small>من 21</small></span></span>' +
+    '<span class="grow sx-t"><b>مقياس جهدك اليوم</b>' + line + '</span>' + ic('chevron-left', 'mut') + '</button>';
+}
+/** 4 أيقونات سريعة */
+function quickRow() {
+  var q = [['cq-c', 'ball-tennis', 'سجّل كارديو', 'otherAct', ''], ['cq-h', 'history', 'سجل تمارينك', 'go', 'history'], ['cq-k', 'flame', 'سعراتك الحرارية', 'macros', ''], ['cq-p', 'file-type-pdf', 'تقريرك PDF', 'pdfGo', '']];
+  return '<div class="qk">' + q.map(function (x) { return '<button class="qk-b ' + x[0] + '" data-act="' + x[3] + '"' + (x[4] ? ' data-to="' + x[4] + '"' : '') + '>' + ic(x[1]) + '<span>' + x[2] + '</span></button>'; }).join('') + '</div>';
+}
+/** جدول أكلك: الوجبة الجاية */
+var MEAL_HR = { b: 8, s1: 11, l: 14, s2: 17, d: 21 };
+function nextMealTile() {
+  var t = ymd(), fd = myPlan().lim.foodDays, cAt = (S.boot.user || {}).createdAt || t;
+  if (fd && daysBetween(cAt, t) >= fd) return '<button class="v-tile mt" data-act="go" data-to="plans"><span class="vt-l">جدول أكلك</span><b>' + ic('lock') + '</b><span class="vt-s">في باقة نِدّ وبرو</span></button>';
+  S.fdMemo = S.fdMemo && S.fdMemo.t === t && S.fdMemo.k === JSON.stringify(LS.get('foodSel', {})[t] || {}) ? S.fdMemo : { t: t, k: JSON.stringify(LS.get('foodSel', {})[t] || {}), d: foodDay(t) };
+  var d = S.fdMemo.d; if (!d) return '<button class="v-tile mt" data-act="macros"><span class="vt-l">جدول أكلك</span><b>—</b><span class="vt-s">كمّل بياناتك</span></button>';
+  var hr = new Date().getHours(), keys = ['b', 's1', 'l', 's2', 'd'], m = null;
+  for (var i = 0; i < d.meals.length; i++) { if (MEAL_HR[keys[i]] > hr && d.meals[i].pick) { m = d.meals[i]; m.hr = MEAL_HR[keys[i]]; break; } }
+  if (!m) m = Object.assign({}, d.meals[0], { hr: MEAL_HR.b, tmr: 1 });
+  var h12 = m.hr > 12 ? m.hr - 12 : m.hr;
+  return '<button class="v-tile mt" data-act="foodGo"><span class="vt-l">جدول أكلك</span><span class="mt-i">' + ic('tools-kitchen-2') + '</span><b>' + m.name + ' <span class="en">' + (m.pick ? fmtN(m.pick.tot.k) : '') + '</span></b><span class="vt-s ell">' + (m.pick ? esc(m.pick.name) : '') + ' · ' + (m.tmr ? 'بكرة ' : '') + 'الساعة ' + h12 + '</span></button>';
+}
+/** وزنك: خط الشهر والفرق */
+function weightTile() {
+  var t = ymd(), from = Calc.addDays(t, -30), bs = (S.boot.body || []).filter(function (r) { return r.weight > 0; });
+  if (!bs.length) return '<button class="v-tile" data-act="quickWeight"><span class="vt-l">وزنك</span><b>—</b><span class="vt-s b-l">سجّل وزنك</span></button>';
+  var m = bs.filter(function (r) { return r.date >= from; }), now = bs[bs.length - 1].weight, d = m.length > 1 ? Math.round((now - m[0].weight) * 10) / 10 : 0;
+  return '<button class="v-tile wt" data-act="quickWeight"><span class="vt-l">وزنك</span>' + spark(m.map(function (r) { return r.weight; })) + '<b class="en">' + fw(now) + (d ? ' <small class="' + (d < 0 ? 'g' : 'o') + '">' + (d < 0 ? '↓' : '↑') + Math.abs(d) + '</small>' : '') + '</b><span class="vt-s">كجم · هذا الشهر</span></button>';
+}
+/** بطاقة الشهر وكوتش نِدّ */
+function cardCoachRow() {
+  var c = cardNow(), pm = Card.MONTHS[(+ymd().slice(5, 7) + 10) % 12];
+  var wk = (S.boot.settings || {}).aiWeek, ws = Calc.weekStart(ymd()), ready = wk && wk.wk === ws && wk.a;
+  var tip = ready ? String(wk.a).split('\n').filter(function (x) { return /^\s*-/.test(x); }).pop() : '';
+  return '<div class="v-tiles t2"><button class="v-tile nc-t ' + c.tier + '" data-act="go" data-to="card"><span class="nc-sq"></span><span class="vt-l">بطاقة ' + c.monthAr + '</span><b><span class="en">' + c.overall + '</span> <small>' + esc(c.tierAr || c.title) + '</small></b><span class="vt-s">' + (c.delta != null && c.delta ? (c.delta > 0 ? '+' : '−') + Math.abs(c.delta) + ' عن ' + pm : 'شوفها وشاركها') + '</span></button>' +
+    '<button class="v-tile" data-act="go" data-to="coach"><span class="vt-l">كوتش نِدّ</span><span class="mt-i co">' + ic('message-chatbot') + '</span><b>' + (ready ? 'ملخصك جاهز' : 'اسأل الكوتش') + '</b><span class="vt-s ell">' + (tip ? esc(tip.replace(/^\s*-\s*/, '')) : 'يرد من أرقامك') + '</span></button></div>';
 }
 function tiles3(h) {
   var st = S.boot.settings || {}, g = goalOf(), lvl = st.level;
@@ -3937,6 +4065,27 @@ SC.pay = function (p) {
     '<button class="v-btn" data-act="paySent">' + ic('brand-whatsapp') + ' حوّلت، أرسل الإيصال</button></div>';
 };
 
+/* v4 (الملف 03): صفحة «جهدك اليوم» */
+SC.strain = function () {
+  var t = ymd(), st = strainParts(t), v = st.v, k = strainLvl(v), has = st.parts.length > 0;
+  var mx = Math.max.apply(null, st.parts.map(function (x) { return x.add; }).concat([1]));
+  var tmr = nextTrainName(), tn = tmr ? '<b class="en">' + esc(tmr) + '</b>' : '';
+  var tip = !has ? 'ما سجّلت شي اليوم للحين. أي تمرين أو كارديو ينحسب هنا على طول.' :
+    k === 0 ? 'يومك خفيف' + (tmr ? '، وبكرة يوم ' + tn + ' وأنت مرتاح.' : '.') :
+    k === 1 ? 'يومك متوسط. اشرب موي ونام زين' + (tmr ? '، وبكرة يوم ' + tn + '.' : '.') :
+    k === 2 ? 'يومك عالي. نوم كويس الليلة' + (tmr ? '، وبكرة يوم ' + tn + ' عادي.' : '.') :
+    'يومك قاسي. ارتاح زين الليلة' + (tmr ? '، ولو حسيت بتعب بكرة اختر «يومك ضعيف؟» قبل ' + tn + '.' : '.');
+  var ws = Calc.weekStart(t), vals = [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = Calc.addDays(ws, i); return d > t ? -1 : strainParts(d).v; });
+  var bars = vals.map(function (x, i) { return '<div class="sb-c"><i style="height:' + (x > 0 ? Math.max(8, Math.round(x / 21 * 100)) : 4) + '%;background:' + (x > 0 ? STRAIN_COL[strainLvl(x)] : 'var(--card2)') + '"></i><span>' + WD[i].replace('ال', '') + '</span></div>'; }).join('');
+  var dl = new Date(); var dt = WD[dl.getDay()] + ' ' + dl.getDate() + ' ' + Card.MONTHS[dl.getMonth()];
+  return topbar('جهدك اليوم') +
+    '<section class="v-card sxp"><div class="row between"><div><b class="sxp-h">جهدك اليوم</b><div class="vt-l">' + dt + '</div></div><button class="v-chip" data-act="strainHow">' + ic('info-circle') + 'كيف ينحسب؟</button></div>' +
+    '<div class="sxp-g">' + gauge(v, 220, 18, true) + '<div class="sxp-n"><b class="en">' + v.toFixed(1) + '</b><small>من 21</small>' + (has ? '<span class="sx-w" style="color:' + STRAIN_COL[k] + ';background:color-mix(in srgb,' + STRAIN_COL[k] + ' 16%,transparent)">' + Calc.strainLabel(v) + '</span>' : '') + '</div></div>' +
+    '<div class="sxp-l">' + [['خفيف', '0–7'], ['متوسط', '7–11'], ['عالي', '11–15'], ['قاسي', '+15']].map(function (x, i) { return '<div><i style="background:' + STRAIN_COL[i] + '"></i><span>' + x[0] + ' <bdi>' + x[1] + '</bdi></span></div>'; }).join('') + '</div>' +
+    st.parts.map(function (x) { return '<div class="sxp-r"><span class="sxp-ic" style="color:' + (x.lift ? 'var(--acc)' : 'var(--ok)') + '">' + ic(x.lift ? 'barbell' : 'run') + '</span><span class="grow"><b' + (x.lift ? ' class="en"' : '') + '>' + esc(x.name) + '</b><span class="vt-l"><bdi>' + (+x.min || 0) + '</bdi> د · جهد <bdi>' + x.rpe + '</bdi></span></span><span class="sxp-b"><i style="width:' + Math.round(x.add / mx * 100) + '%;background:' + (x.lift ? 'var(--acc)' : 'var(--ok)') + '"></i></span><b class="en sxp-a">+' + x.add.toFixed(1) + '</b></div>'; }).join('') +
+    '<div class="sxp-tip">' + ic('moon-stars') + '<span>' + tip + '</span></div></section>' +
+    '<section class="v-card"><b class="sxp-h">أسبوعك</b><div class="sxp-wk">' + bars + '</div></section>';
+};
 SC.home = function () {
   var b = S.boot, u = b.user, h = homeModel();
   var first = String(u.name || '').split(' ')[0];
@@ -3950,13 +4099,13 @@ SC.home = function () {
   if (h.isNew) {
     var plan = (b.settings.programName || '') ;
     var nd = Object.keys(b.settings.schedule || {}).filter(function (k) { return b.settings.schedule[k]; }).length;
-    body = todayCard(h) + tiles3(h) + setupCard(h) +
+    body = todayCard(h) + strainCard() + quickRow() + tiles3(h) + setupCard(h) +
       ((b.program || []).length ? '<button class="v-card plan1" data-act="tabgo" data-to="program"><span class="vt-i n">' + ic('calendar') + '</span><span class="grow ell"><span class="vt-l">خطتك: </span><b>' + (plan ? '<span class="en">' + esc(plan) + '</span> · ' : '') + (nd ? daysAr(nd) + ' تمرين' : 'رتّب أيامك') + '</b></span>' + ic('chevron-left', 'mut') + '</button>' : '');
   } else {
     // أول أسبوعين: «بدايتك في نِدّ» تاخذ مكان مربع «آخر جلسة» عشان الرئيسية تبقى بدون تمرير
     var t2 = h.setup.visible && !h.show.pr && !h.show.friends ? '' : tiles2(h);
     body = (homeMode() ? todayCard(h) + adhCard() + watchCard() + kcalCard(h) + tiles3(h) + coachRow() + t2 :
-      todayCard(h) + adhCard() + watchCard() + kcalCard(h) + weekCard(h) + tiles3(h) + coachRow() + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : ''));
+      todayCard(h) + strainCard() + watchCard() + kcalCard(h) + weekCard(h) + quickRow() + '<div class="v-tiles t2">' + nextMealTile() + weightTile() + '</div>' + adhCard() + cardCoachRow() + (h.cardioMode ? '' : musclesCard()) + t2 + (h.setup.visible ? setupCard(h, true) : ''));
   }
   body = payPendingCard() + body; // v4: «اشتراكك قيد التفعيل» فوق في كل الحالات
   if (h.food && h.food.reset && !S.styleReset) {
@@ -6109,6 +6258,16 @@ var ACT = {
   },
   adminReload: function () { S.admin = null; render(); },
   adminF: function (el) { S.adminF = el.dataset.v; render(); },
+  strainHow: function () {
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">كيف ينحسب؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<p>كل نشاط = جهده (من 1 إلى 10) × دقايقه. ونجمع كل أنشطة اليوم.</p><p>المجموع يتحول لرقم من 0 إلى 21، وكل ما ارتفع يصعب يزيد، عشان 21 ما يوصلها إلا يوم قاسي جداً.</p></div>');
+  },
+  todaySess: function () {
+    var s = (S.boot.sessions || []).filter(function (x) { return x.date === ymd() && x.dayId !== 'act'; })[0];
+    if (s) return ACT.openSess({ dataset: { id: s.id } });
+    go('history');
+  },
+  pdfGo: function () { go('progress', {}, { root: true }); toast('تقريرك PDF من صفحة التقدم'); },
   deloadSkip: function () {
     // v4: يطلع مرة وحدة بس. بعدها التخفيف إلزامي الأسبوع الجاي
     saveSettingsLocal({ deloadSkip: Calc.weekStart(ymd()) });

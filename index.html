@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '122af9de';</script>
-  <script src="/config.js?v=122af9de"></script>
+  <script>window.NIDD_V = 'f8e3d0da';</script>
+  <script src="/config.js?v=f8e3d0da"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1017,6 +1017,28 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .pay-req{padding:10px 0;border-bottom:1px solid var(--bd);display:flex;flex-direction:column;gap:6px}
 .plan-cut{display:flex;align-items:center;gap:10px;margin:0 16px 12px}.plan-cut b{display:block}
 .big-i{font-size:44px;color:var(--acc)}
+
+/* v4 الخطوة 4: البداية وشاشة «خطتك» (الملف 08) */
+.ob-opt .ob-ar{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ob-done{display:flex;flex-direction:column;gap:8px;padding:4px 0 6px}
+.ob-done i{display:block;height:5px;border-radius:5px;background:var(--acc)}
+.op-card{padding:16px;border-radius:22px;border:1px solid var(--bd2);background:var(--card);display:flex;flex-direction:column;gap:4px;margin:14px 0 12px}
+.op-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.op-goal,.op-lv{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;border:1px solid var(--bd2);color:var(--mut)}
+.op-goal{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:var(--acc-bg)}
+.op-name{font-size:30px;line-height:1.15}
+.op-wk{display:flex;gap:5px;margin-top:10px}
+.op-wk .pw{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:14px;background:var(--card2);font-size:11px}
+.op-wk .pw b{font-size:11.5px}.op-wk .pw small{color:var(--mut);font-size:11px}.op-wk .pw em{font-style:normal;font-size:11px;margin-top:2px}
+.op-wk .pw.on{background:color-mix(in srgb,var(--acc) 16%,var(--card2))}
+.op-wk .pw.cd b{color:var(--ok);font-weight:500}.op-wk .pw.rest b{color:var(--mut);font-weight:400}
+.op-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op-t{padding:14px;border-radius:20px;border:1px solid var(--bd2);background:var(--card);display:flex;flex-direction:column;gap:4px}
+.op-t .ti{font-size:22px}.op-t b{font-size:17px}
+.op-info{display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;border:1px solid var(--bd2);background:var(--card);margin-top:10px;font-size:14px}
+.op-info .ti{font-size:22px}
+.c-acc{color:var(--acc)}.c-warn{color:#f6a14a}.c-ok{color:var(--ok)}
+.ob-foot .v-btn2{margin-top:10px;width:100%}
 </style>
 
 </head>
@@ -3922,7 +3944,12 @@ function macrosHtml() {
 }
 
 /* ===================== أسئلة البداية (الخطوة ٥) ===================== */
-var OB_GOALS = [['cut', 'تنشيف', 'تنزل دهون وتحافظ على عضلك'], ['lose', 'إنقاص وزن', 'تنزل وزنك بشكل أوضح'], ['bulk', 'تضخيم', 'تبني عضل وتزيد قوتك'], ['fit', 'لياقة وصحة', 'تحافظ على وزنك وتتحسن صحتك']];
+var OB_GOALS = [['lose', 'أنزل وزني', 'أنزل كيلوات بشكل واضح'], ['cut', 'أنشّف وأحافظ على عضلي', 'تنزل دهون وتحافظ على قوتك'], ['bulk', 'أضخّم', 'تبني عضل وتزيد قوتك'], ['fit', 'لياقة وصحة', 'تحافظ على وزنك وتتحسن صحتك']]; // v4 (O6)
+var GOAL_ME = { lose: 'أنزل وزني', cut: 'أنشّف وأحافظ على عضلي', recomp: 'أنشّف وأحافظ على عضلي', bulk: 'أضخّم', fit: 'لياقة وصحة' };
+/** v4 (O4): اسم البرنامج بالعربي تحت الإنجليزي */
+var TPL_AR = { fb: 'جسم كامل · كل جلسة', ul: 'علوي وسفلي', pplul: 'علوي وسفلي + دفع وسحب', ppl: 'دفع وسحب وأرجل', ppl2: 'دفع وسحب وأرجل × 2', bro: 'عضلة كل يوم' };
+var DAYN_AR = { upper: 'علوي', lower: 'سفلي', push: 'دفع', pull: 'سحب', legs: 'أرجل', 'full body': 'كامل الجسم', full: 'كامل الجسم', chest: 'صدر', back: 'ظهر', shoulders: 'أكتاف', arms: 'ذراع' };
+function dayNameAr(n) { var k = String(n || '').toLowerCase().replace(/\(.*\)/, '').replace(/\s+[a-d]$/, '').trim(); return DAYN_AR[k] || ''; }
 var OB_LEVELS = [['beginner', 'مبتدئ', 'أقل من 6 شهور تمرين منتظم'], ['intermediate', 'متوسط', 'من 6 شهور إلى سنتين'], ['advanced', 'متقدم', 'أكثر من سنتين']];
 var OB_TOOLS = [['machine', 'أجهزة', 'adjustments'], ['cable', 'كيبل', 'link'], ['dumbbell', 'دمبل', 'barbell'], ['barbell', 'بار', 'weight']];
 /** يحتاج أسئلة البداية: ما جاوبها، وما عنده برنامج */
@@ -3972,12 +3999,13 @@ function obTplDays(t) { return t && t.sched ? Object.keys(t.sched).map(Number).s
 function obOpt(act, v, on, title, sub) {
   return '<button class="ob-opt' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + !!on + '"><b>' + title + '</b>' + (sub ? '<span class="vt-l">' + sub + '</span>' : '') + '</button>';
 }
-var OB_NEWS = '<div class="ob-news"><b>نِدّ تحدّث 🎉</b><ul><li>جلسة أوضح، والوزن المقترح يزيد لحاله لما تكمّل عدّاتك</li><li>برامج جاهزة تتكيّف على أدوات ناديك، وسعرات أكلك المقترحة</li><li>سجّل الكارديو والأنشطة، وشجّع أصحابك 💪</li></ul><span class="vt-l">سجلك وأرقامك القياسية محفوظة كاملة.</span></div>';
+var OB_NEWS = '<div class="ob-news"><b>نِدّ تحدّث 🎉</b><ul><li>جلسة أوضح، والوزن المقترح يزيد لحاله لما تكمّل عدّاتك</li><li>برامج جاهزة تتكيّف على أدوات ناديك، وسعرات أكلك المقترحة</li><li>سجّل الكارديو والأنشطة 💪</li></ul><span class="vt-l">سجلك وأرقامك القياسية محفوظة كاملة.</span></div>';
 SC.onboard = function () {
   if (!S.ob) obInit((S.boot.program || []).length > 0 && !obNeed());
   var o = S.ob, steps = obSteps(), n = o.step, key = steps[n - 1], total = steps.length - 1, body = '', foot = '';
   var head = '<div class="ob-top">' + (n > 1 || o.edit ? '<button class="icon-btn" data-act="obBack" aria-label="رجوع">' + ic('arrow-right') + '</button>' : '<span></span>') +
     (n <= total ? '<div class="ob-dots">' + steps.slice(0, total).map(function (x, i) { return '<i class="' + (i + 1 < n ? 'd' : i + 1 === n ? 'c' : '') + '"></i>'; }).join('') + '</div><span class="vt-l">' + n + ' من ' + total + '</span>' : '<span></span>') + '</div>';
+  if (key === 'plan' && !o.edit && !o.mig) head = '<div class="ob-done"><span class="vt-l">الخطوة ' + total + ' من ' + total + '</span><i></i></div>'; // v4 (08)
   var cardio = o.mode === 'cardio';
   var hh = o.home || {};
   if (key === 'where') {
@@ -4015,15 +4043,14 @@ SC.onboard = function () {
       if (cardio) return obOpt('obDays', d, o.days === d, daysAr(d), 'هدفك ' + Calc.cardioGoal(o.goal) + ' دقيقة بالأسبوع');
       var t = obTpl(Calc.recommend(d, o.level));
       var nd = obTplDays(t).length;
-      return obOpt('obDays', d, o.days === d, daysAr(d), t ? '<span class="en">' + esc(t.name) + '</span>' + (nd < d ? ' · ' + daysAr(nd) + ' تكفيك كبداية' : '') : '');
+      return obOpt('obDays', d, o.days === d, daysAr(d), t ? '<span class="en">' + esc(t.name) + '</span><span class="ob-ar">' + (TPL_AR[t.id] || '') + (nd < d ? ' · ' + daysAr(nd) + ' تكفيك كبداية' : '') + '</span>' : '');
     }).join('') + '</div>'; // v4 §١: مربع «أتمرن كارديو بس» انشال
   } else if (key === 'tools') {
-    body = '<h1 class="ob-h">وش الأدوات المتوفرة عندك؟</h1><p class="vt-l">اختر كل اللي في ناديك. والرقم جنب الأداة يعني الأولوية: نبني تمارينك على الأداة رقم 1 أول.</p>' +
+    body = '<h1 class="ob-h">وش الأدوات المتوفرة عندك؟</h1><p class="vt-l">كلها مختارة. شيل اللي ما هو موجود في ناديك.</p>' + // v4 (O5): بدون أرقام أولوية
       '<div class="ob-tools">' + OB_TOOLS.map(function (t) {
         var i = o.tools.indexOf(t[0]);
-        return '<button class="ob-tool' + (i >= 0 ? ' on' : '') + '" data-act="obTool" data-v="' + t[0] + '" aria-pressed="' + (i >= 0) + '">' + (i >= 0 ? '<span class="ob-n">' + (i + 1) + '</span>' : '') + ic(t[2]) + '<b>' + t[1] + '</b></button>';
-      }).join('') + '</div>' +
-      '<p class="vt-l">تمارين وزن الجسم متاحة دائمًا. والتمرين اللي ما تتوفر أداته نحط بداله الأقرب له.</p>';
+        return '<button class="ob-tool' + (i >= 0 ? ' on' : '') + '" data-act="obTool" data-v="' + t[0] + '" aria-pressed="' + (i >= 0) + '">' + ic(t[2]) + '<b>' + t[1] + '</b></button>';
+      }).join('') + '</div>';
     foot = '<button class="v-btn" data-act="obNext"' + (o.tools.length ? '' : ' disabled') + '>التالي</button>';
   } else if (key === 'data') {
     function inp(id, label, v, mode, unit) { return '<label class="ob-in"><span class="vt-l">' + label + '</span><span class="ob-f"><input id="' + id + '" type="number" inputmode="' + mode + '" value="' + esc(v) + '" dir="ltr">' + (unit ? '<small>' + unit + '</small>' : '') + '</span></label>'; }
@@ -4050,6 +4077,33 @@ SC.onboard = function () {
       var progCard = '<button class="ob-prog' + (!keep ? ' on' : '') + '" data-act="obKeep" data-v="0"><span class="vt-l">' + (o.mig && cur ? 'أو اختر برنامج جديد · ' : '') + (tid === rec ? 'المقترح لك' : 'اللي اخترته') + '</span><b class="en">' + esc(t ? t.name : '') + '</b><span class="vt-l">' + esc(t ? t.desc : '') + '</span>' + wk(obTplDays(t)) + '</button>';
       var keepCard = cur ? '<button class="ob-prog' + (keep ? ' on' : '') + '" data-act="obKeep" data-v="1"><span class="vt-l">' + (o.mig ? 'برنامجك الحالي' : 'أو') + '</span><b>أبقي برنامجي</b><span class="vt-l">' + daysAr(trainDays()) + ' تمرين، ويتكيّف على أدواتك' + (o.mig ? '. اسمه بيصير «برنامج مخصص»' : '') + '</span></button>' : '';
       var others = (S.boot.templates || []).filter(function (x) { return x.id !== tid; });
+      // v4 (الملف 08): «خطتك جاهزة» للمستخدم الجديد
+      if (!o.edit && !o.mig) {
+        var gl = GOAL_ME[o.goal] || '', lv = (OB_LEVELS.filter(function (x) { return x[0] === o.level; })[0] || [])[1] || '';
+        var schd = (t && t.sched) || {}, it0 = t && t.items ? t.items[0] || [] : [];
+        var cp = Calc.cardioPlan('upper', o.goal), cmin = cp.after ? cp.after.min : 15;
+        var fd = Calc.foodPlan({ sex: o.gender, age: +o.age, height: +o.height, weight: +o.weight, days: nd, active: o.active, goal: o.goal, level: o.level, style: (S.boot.settings || {}).foodStyle || 'balanced' });
+        var cells = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+          var di = schd[i], nm = di !== undefined && t ? t.days[di] : '';
+          if (nm) return '<span class="pw on"><b class="en">' + esc(nm.replace(/\s+[A-D]$/, '')) + '</b><small>' + esc(dayNameAr(nm)) + '</small><em>' + WD[i].replace('ال', '') + '</em></span>';
+          var full = Calc.isFullRest(S.boot.settings, i);
+          return '<span class="pw ' + (full ? 'rest' : 'cd') + '"><b>' + (full ? 'راحة' : 'كارديو') + '</b><small>' + (full ? '—' : '30 د') + '</small><em>' + WD[i].replace('ال', '') + '</em></span>';
+        }).join('');
+        var nm1 = (S.boot.user && S.boot.user.name || '').split(' ')[0];
+        body = '<h1 class="ob-h">خطتك جاهزة' + (nm1 ? ' يا ' + esc(nm1) : '') + ' 💪</h1><p class="vt-l">سويناها على هدفك وأيامك، وتقدر تغيّر أي شي بعدين.</p>' +
+          '<div class="op-card"><div class="op-chips">' + (gl ? '<span class="op-goal">' + ic('target') + esc(gl) + '</span>' : '') + (lv ? '<span class="op-lv">' + lv + '</span>' : '') + '</div>' +
+          '<b class="en op-name">' + esc(t ? t.name : '') + '</b><span class="vt-l">' + esc((TPL_AR[tid] || '').replace(' · كل جلسة', '')) + ' · ' + daysAr(nd) + ' بالأسبوع</span>' +
+          '<div class="op-wk">' + cells + '</div></div>' +
+          '<div class="op-tiles"><div class="op-t">' + ic('barbell', 'c-acc') + '<b>' + it0.length + ' تمارين · ' + estMin({ items: it0 }) + ' د</b><span class="vt-l">وبعدها ' + cmin + ' د كارديو</span></div>' +
+          '<div class="op-t">' + ic('flame', 'c-warn') + '<b>' + fmtN(fd.kcal) + ' سعرة</b><span class="vt-l">بروتين ' + fd.protein + ' جم باليوم</span></div></div>' +
+          '<div class="op-info">' + ic('adjustments', 'c-ok') + '<span>أوزان البداية جاهزة لك، ونضبطها معك بعد أول مجموعة.</span></div>' +
+          (o.all ? '<div class="ob-others">' + others.map(function (x) { return '<button class="v-chip" data-act="obTplPick" data-v="' + x.id + '"><span class="en">' + esc(x.name) + '</span> · ' + x.days.length + '</button>'; }).join('') + '</div>' :
+            '<button class="link" data-act="obAll">اختر برنامج ثاني</button>') +
+          '<p class="vs-note">الأرقام تقريبية وليست نصيحة طبية</p>';
+        foot = '<button class="v-btn" data-act="obFinish" data-go="start"' + (o.saving ? ' disabled' : '') + '>ابدأ أول تمرين ' + ic('arrow-left') + '</button>' +
+          '<button class="v-btn2" data-act="obFinish"' + (o.saving ? ' disabled' : '') + '>أشوف الرئيسية أول</button>';
+        return '<div class="v-ob">' + head + '<div class="ob-body">' + body + '</div><div class="ob-foot">' + foot + '</div></div>';
+      }
       body = '<h1 class="ob-h">خطتك</h1>' + (o.mig ? keepCard + progCard : progCard + keepCard) +
         (o.all ? '<div class="ob-others">' + others.map(function (x) { return '<button class="v-chip" data-act="obTplPick" data-v="' + x.id + '"><span class="en">' + esc(x.name) + '</span> · ' + x.days.length + '</button>'; }).join('') + '</div>' :
           '<button class="link" data-act="obAll">اختر برنامج ثاني</button>') +
@@ -5088,8 +5142,8 @@ var ACT = {
   obKeep: function (el) { S.ob.keep = el.dataset.v === '1'; render(); },
   obAll: function () { S.ob.all = true; render(); },
   obTplPick: function (el) { S.ob.tpl = el.dataset.v; S.ob.keep = false; S.ob.all = false; render(); },
-  obFinish: function () {
-    var o = S.ob, cardio = o.mode === 'cardio';
+  obFinish: function (el) {
+    var o = S.ob, cardio = o.mode === 'cardio', goStart = el && el.dataset && el.dataset.go === 'start';
     if (o.saving) return;
     if (o.where === 'home') {
       var hh = o.home; if (Home.senior(o.age)) hh.safe = { heart: 1, bp: 1, joints: 1, dizzy: 1 };
@@ -5128,6 +5182,12 @@ var ACT = {
     enqueue('onboard', p, 'onboard');
     S.ob = null; S.tab.day = null; S.covLast = null;
     go('home', {}, { root: true });
+    // v4 (08): «ابدأ أول تمرين» يفتح تمرين اليوم، وإذا اليوم راحة أول يوم في البرنامج
+    if (goStart) {
+      var sc = (S.boot.settings || {}).schedule || {}, pr = S.boot.program || [];
+      var did = sc[lnow().getDay()] || (pr[0] && pr[0].id);
+      if (did) return ACT.startDay({ dataset: { day: did } });
+    }
     toast(o.edit || o.mig ? 'تم تحديث خطتك ✅' : 'خطتك جاهزة 💪');
   },
   noop: function () {},

@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '368e1997';</script>
-  <script src="/config.js?v=368e1997"></script>
+  <script>window.NIDD_V = '753ee1e3';</script>
+  <script src="/config.js?v=753ee1e3"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1122,6 +1122,16 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .dn-c .row{align-items:center;gap:10px}.dn-c .ti{font-size:26px}.dn-c .tc-2{margin-top:10px}
 .dn-card{display:flex;align-items:center;gap:10px;width:100%;text-align:start}.dn-card .ti{font-size:22px}
 .c-pink{color:var(--pink,#F0508C)}.ok-tx{color:var(--ok)}
+/* v4 الخطوة ٩ (الملفات 14 و15 و16) */
+.tb-ar{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:1px}
+.lk-more{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0;padding:14px;border:1.5px dashed var(--c2);border-radius:var(--r);color:var(--mut);font-size:14px}
+.per-sel{position:relative;display:inline-flex;align-items:center;background:var(--c1);border:1px solid var(--c2);border-radius:12px;padding:0 10px;height:38px;flex:none}
+.per-sel select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--tx);font:inherit;font-weight:700;font-size:14px;padding:0 0 0 18px;height:100%;cursor:pointer}
+.per-sel .ti{position:absolute;left:9px;pointer-events:none;font-size:15px;color:var(--mut)}
+.pg-hist{margin-top:14px}.pg-hist .thumb{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc)}
+.menu-h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 6px 8px}
+.menu+.menu{margin-top:14px}
+.more-plan{margin-top:16px;margin-bottom:4px}
 </style>
 
 </head>
@@ -1851,10 +1861,10 @@ var Calc = (function () {
   /** v4 (P1 وP4): المبتدئ 5 تمارين والمتوسط 7 والمتقدم البرنامج كامل (التمارين مرتبة بالأهمية)، وبدائل أسهل للمبتدئ */
   var LEVEL_N = { beginner: 5, intermediate: 7 };
   var BEG_SWAP = { 'hanging-leg-raise': 'captain-s-chair-knee-raise', 'romanian-deadlift': 'dumbbell-romanian-deadlift' };
-  function levelize(items, level, lib) {
+  function levelize(items, level, lib, noTrim) {
     var out = (items || []).slice();
     if (level === 'beginner') out = out.map(function (it) { var to = BEG_SWAP[it.ex]; if (!to || (lib && !lib[to])) return it; var c = {}; for (var k in it) c[k] = it[k]; c.ex = to; return c; });
-    var n = LEVEL_N[level];
+    var n = noTrim ? 0 : LEVEL_N[level];
     return n ? out.slice(0, n) : out;
   }
   /** v4: وزن البداية للمبتدئ = نسبة من وزن جسمه حسب نوع التمرين والجنس. العزل: أخف وزن */
@@ -4162,6 +4172,7 @@ SC.strain = function () {
     '<section class="v-card"><b class="sxp-h">أسبوعك</b><div class="sxp-wk">' + bars + '</div></section>';
 };
 SC.home = function () {
+  setTimeout(unlockCheck, 0); // v4 (ملف 14)
   var b = S.boot, u = b.user, h = homeModel();
   var first = String(u.name || '').split(' ')[0];
   var greet = h.isNew ? 'أهلًا فيك' : new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
@@ -4519,7 +4530,8 @@ SC.day = function (pa) {
   var b = S.boot, p = b.program || [], d = p.filter(function (x) { return x.id === pa.id; })[0];
   if (!d) return SC.program();
   S.tab.day = d.id;
-  return '<div class="v-day">' + topbar('<span class="en">' + esc(d.name) + '</span>', { right: '<button class="icon-btn" data-act="dayMenu" data-day="' + d.id + '" aria-label="خيارات اليوم">' + ic('dots') + '</button>' }) +
+  var lk = lockedOf(d), ar = dayNameAr(d.name);
+  return '<div class="v-day">' + topbar('<span class="en">' + esc(d.name) + '</span>' + (ar ? '<small class="tb-ar">' + ar + '</small>' : ''), { right: '<button class="icon-btn" data-act="dayMenu" data-day="' + d.id + '" aria-label="خيارات اليوم">' + ic('dots') + '</button>' }) +
     '<div class="vt-l">' + exCount(d.items.length) + ' · ' + estMin(d) + ' دقيقة</div>' +
     // v3.1.2 (D5): وش يسوي «تعديل اليوم»
     '<div class="day-hint">' + ic('info-circle') + '<span>هنا تعدّل تمارين <b class="en">' + esc(d.name) + '</b>، والتعديل ينحفظ في برنامجك ويتكرر كل أسبوع: اسحب ' + ic('grip-vertical') + ' ترتّب، واضغط التمرين تغيّر مجموعاته وعدّاته أو تبدّله أو تحذفه.</span></div>' +
@@ -4530,9 +4542,38 @@ SC.day = function (pa) {
         (it.from || it.fb ? '<span class="ss-sub">↩️ ' + (it.from ? 'بديل: ' : '') + Calc.subReason(it, null, S.ex) + '</span>' : '') + '</button>' +
         ic('pencil', 'mut') + '</div>';
     }).join('') + '</div>' +
+    (lk.length ? '<div class="lk-more">' + ic('lock') + '<span>+' + exCount(lk.length) + ' تنفتح لك بعد أسبوعين</span></div>' : '') + // v4 (ملف 14): المبتدئ يبدأ بـ 5
     '<button class="v-btn2 dashed" data-act="addEx" data-ctx="prog">' + ic('plus') + ' أضف تمرين</button>' +
     (d.items.length ? '<div class="day-foot"><button class="v-btn" data-act="startDay" data-day="' + d.id + '">' + ic('player-play-filled') + ' ابدأ التمرين</button></div>' : '') + '</div>';
 };
+
+/** v4 (ملف 14): تمارين المبتدئ اللي باقي ما انفتحت (من قالبه، بعد أول 5) */
+function lockedOf(d) {
+  var st = (S.boot && S.boot.settings) || {};
+  if (!d || st.level !== 'beginner' || st.unlk === '1' || !st.tpl) return [];
+  var t = (S.boot.templates || []).filter(function (x) { return x.id === st.tpl; })[0];
+  var i = t && t.days ? t.days.indexOf(d.name) : -1;
+  if (i < 0 || !t.items[i]) return [];
+  var full = Calc.levelize(t.items[i].filter(function (it) { return S.ex[it.ex]; }).map(clone), 'beginner', S.ex, true);
+  var have = {}; d.items.forEach(function (it) { have[it.ex] = 1; if (it.from) have[it.from] = 1; });
+  var extra = full.slice(5).filter(function (it) { return !have[it.ex]; });
+  return extra.length ? Calc.toolize([{ id: 'x', name: d.name, items: extra }], st.tools, S.ex)[0].items : [];
+}
+/** بعد أسبوعين من أول جلسة: تنضاف التمارين الباقية لبرنامجه مرة وحدة */
+function unlockCheck() {
+  var b = S.boot, st = (b && b.settings) || {};
+  if (!b || S._unlk || st.level !== 'beginner' || st.unlk === '1' || !(b.program || []).length) return;
+  var ss = (b.sessions || []).filter(function (x) { return x.dayId !== 'act' && x.date; });
+  if (!ss.length) return;
+  var first = ss.reduce(function (m, x) { return x.date < m ? x.date : m; }, ss[0].date);
+  if (Calc.addDays(first, 14) > ymd()) return;
+  S._unlk = 1;
+  var add = b.program.map(lockedOf), n = 0;
+  b.program.forEach(function (d, i) { if (add[i].length) { d.items = d.items.concat(add[i]); n += add[i].length; } });
+  st.unlk = '1';
+  saveSettingsLocal({ unlk: '1' });
+  if (n) { enqueue('program', { days: clone(b.program) }, 'program'); toast('صار لك أسبوعين. انفتحت ' + exCount(n) + ' جديدة في برنامجك 💪'); }
+}
 
 /* ---------- اختيار البرنامج ---------- */
 SC.choose = function () {
@@ -5096,9 +5137,11 @@ SC.progress = function () {
     return k.cur ? 'هذا الأسبوع' : +k.from.slice(8) + ' ' + MON[+k.from.slice(5, 7) - 1];
   });
   var dim = m.buckets.length - 1; // آخر عمود ناقص: لون أخف
-  var head = topbar('تقدّمي', { noBack: true, right: '<button class="btn sm dark" data-act="go" data-to="history">' + ic('history') + ' سجل التمارين</button>' }) +
-    (cOnly ? '' : '<div class="seg pk">' + [['iron', 'حديد'], ['cardio', 'كارديو']].map(function (x) { return '<button class="' + (kind === x[0] ? 'on' : '') + '" data-act="tab" data-k="ptype" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>') +
-    '<div class="seg">' + [['week', 'الأسبوع'], ['month', 'الشهر'], ['year', 'السنة']].map(function (x) { return '<button class="' + (per === x[0] ? 'on' : '') + '" data-act="tab" data-k="period" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  // v4 (ملف 15): صف تبويبات واحد، والفترة قائمة صغيرة فوق
+  var perSel = '<label class="per-sel"><select data-tabsel="period" aria-label="الفترة">' + [['week', 'الأسبوع'], ['month', 'الشهر'], ['year', 'السنة']].map(function (x) { return '<option value="' + x[0] + '"' + (per === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' + ic('chevron-down') + '</label>';
+  var head = topbar('تقدّمي', { noBack: true, right: perSel }) +
+    (cOnly ? '' : '<div class="seg pk">' + [['iron', 'حديد'], ['cardio', 'كارديو']].map(function (x) { return '<button class="' + (kind === x[0] ? 'on' : '') + '" data-act="tab" data-k="ptype" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>');
+  var histBtn = '<button class="list-item pg-hist" data-act="go" data-to="history"><div class="thumb">' + ic('history') + '</div><div class="grow"><div class="b">سجل التمارين</div><div class="xs mut">كل جلساتك، وتقدر تعدّلها أو تحذفها</div></div>' + ic('chevron-left', 'mut') + '</button>';
   var body;
   if (kind === 'cardio') {
     var c = m.cardio;
@@ -5110,24 +5153,24 @@ SC.progress = function () {
       '<div class="sec-h"><h3>آخر الأنشطة</h3><button class="btn sm" data-act="otherAct">' + ic('plus') + ' سجّل نشاط</button></div><div class="col">' +
       (c.list.length ? c.list.map(function (x) {
         return '<div class="list-item"><div class="thumb" style="background:color-mix(in srgb,var(--pink) 13%,transparent);color:var(--pink)">' + ic('heartbeat') + '</div><div class="grow"><div class="b ell">' + esc(x.name) + '</div><div class="xs mut">' + relD(x.date) + '</div></div><div class="xs b">' + lri(x.min) + ' دقيقة</div></div>';
-      }).join('') : '<div class="card center mut">سجّل أول نشاط من الرئيسية، وبيطلع هنا.</div>') + '</div>';
+      }).join('') : '<div class="card center mut">سجّل أول نشاط من الرئيسية، وبيطلع هنا.</div>') + '</div>' + histBtn;
   } else {
     var r = m.iron, vol = r.vol;
     var ttl2 = per === 'week' ? 'حجم التمرين باليوم' : per === 'year' ? 'عدد الجلسات بالشهر' : 'عدد الجلسات بالأسبوع';
     var prList = Object.keys(b.prs || {}).map(function (k) { var o = clone(b.prs[k]); o.id = k; return o; })
-      .filter(function (x) { return x.wDate && (+x.w > 0 || +x.r > 0); }).sort(function (a, c) { return a.wDate < c.wDate ? 1 : -1; }).slice(0, 10);
-    body = '<div class="stats3"><div class="stat"><i class="ti ti-calendar-check" style="color:var(--ok)"></i><div class="sv en">' + r.n + '</div><div class="sl">جلسة</div></div>' +
-      '<div class="stat"><i class="ti ti-list-numbers" style="color:var(--acc)"></i><div class="sv en">' + fmtN(r.sets) + '</div><div class="sl">مجموعة</div></div>' +
-      '<div class="stat"><i class="ti ti-stack-2" style="color:var(--pur)"></i><div class="sv en">' + (vol >= 1e6 ? (Math.round(vol / 1e4) / 100) + '<small>M</small>' : fmtN(vol)) + '</div><div class="sl">حجم التمرين (كجم)</div></div></div>' +
-      '<div class="xs mut center">حجم التمرين = مجموع (الوزن × العدّات) لكل المجموعات، بدون الإحماء</div>' +
-      '<div class="card"><div class="row between"><h3 style="margin:0">' + ttl2 + '</h3>' +
-      (r.goal ? '<span class="xs b" style="color:var(--ok)">- - هدفك: ' + (per === 'year' ? lri(r.goal) + ' بالشهر' : daysAr(r.goal)) + '</span>' : '') + '</div><div dir="ltr">' + bars(r.series, labels, r.goal, { values: true, dim: dim, fmt: per === 'week' ? kfmt : null }) + '</div></div>' +
-      muscleVolHtml(b) +
-      '<div class="sec-h"><h3>أرقامك القياسية</h3></div><div class="col">' +
+      .filter(function (x) { return x.wDate && (+x.w > 0 || +x.r > 0); }).sort(function (a, c) { return a.wDate < c.wDate ? 1 : -1; });
+    var prN = prList.length; prList = prList.slice(0, S.tab.prAll ? 30 : 4);
+    body = '<div class="sec-h"><h3>أرقامك القياسية</h3>' + (prN > 4 ? '<button class="btn sm" data-act="tab" data-k="prAll" data-v="' + (S.tab.prAll ? '' : '1') + '">' + (S.tab.prAll ? 'أقل' : 'الكل (' + prN + ')') + '</button>' : '') + '</div><div class="col">' +
       (prList.length ? prList.map(function (x) {
         var e = exOf(x.id);
         return '<button class="list-item" data-act="openEx" data-id="' + esc(x.id) + '" data-tabv="hist">' + thumb(e) + '<div class="grow"><div class="en b ell">' + esc(e.name) + '</div><div class="xs mut">' + (x.kind === 'r' || !(+x.w > 0) ? 'رقم قياسي بالعدّات' : 'رقم قياسي بالوزن') + ' · ' + relD(x.wDate) + '</div></div><div class="pr">' + esc(Calc.prText(x, e)) + '</div></button>';
-      }).join('') : '<div class="card center mut">أول مرة تسوي التمرين نقطة بدايتك، وإذا زدت عليها بعدين يطلع رقمك القياسي هنا.</div>') + '</div>';
+      }).join('') : '<div class="card center mut">أول مرة تسوي التمرين نقطة بدايتك، وإذا زدت عليها بعدين يطلع رقمك القياسي هنا.</div>') + '</div>' +
+      '<div class="stats3"><div class="stat"><i class="ti ti-calendar-check" style="color:var(--ok)"></i><div class="sv en">' + r.n + '</div><div class="sl">جلسة</div></div>' +
+      '<div class="stat"><i class="ti ti-list-numbers" style="color:var(--acc)"></i><div class="sv en">' + fmtN(r.sets) + '</div><div class="sl">مجموعة</div></div>' +
+      '<div class="stat"><i class="ti ti-stack-2" style="color:var(--pur)"></i><div class="sv en">' + (vol >= 1e6 ? (Math.round(vol / 1e4) / 100) + '<small>M</small>' : fmtN(vol)) + '</div><div class="sl">حجم التمرين (كجم)</div></div></div>' +
+      '<div class="card"><div class="row between"><h3 style="margin:0">' + ttl2 + '</h3>' +
+      (r.goal ? '<span class="xs b" style="color:var(--ok)">- - هدفك: ' + (per === 'year' ? lri(r.goal) + ' بالشهر' : daysAr(r.goal)) + '</span>' : '') + '</div><div dir="ltr">' + bars(r.series, labels, r.goal, { values: true, dim: dim, fmt: per === 'week' ? kfmt : null }) + '</div></div>' +
+      muscleVolHtml(b) + histBtn;
   }
   // v4 §٢: المجاني يشوف آخر 30 يوم، ومعه سطر واضح وزر الباقات
   if (S.boot.cut) body = '<div class="v-card plan-cut">' + ic('lock') + '<span class="grow"><b>تقدمك آخر 30 يوم</b><span class="vt-l">سجلك كامل محفوظ. افتحه بباقة نِدّ أو برو.</span></span><button class="v-chip" data-act="go" data-to="plans">الباقات</button></div>' + body;
@@ -5233,22 +5276,25 @@ SC.friends = function () {
 
 /* ---------- المزيد ---------- */
 SC.more = function () {
-  var u = S.boot.user;
-  var items = [['plans', 'crown', 'الباقات'], ['coach', 'message-chatbot', 'كوتش نِدّ'], ['gym', 'building-community', 'ناديك'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
-    ['me', 'heart-rate-monitor', 'جسمي: الوزن والتغذية'], ['friends', 'users', 'الأصدقاء'], ['notify', 'bell', 'التنبيهات'], ['feedback', 'message-2', 'أرسل ملاحظاتك'], ['account', 'user-cog', 'الحساب والأمان'], ['privacy', 'shield-check', 'الخصوصية والشروط والاسترجاع']];
-  if (!RAMADAN_UI) items = items.filter(function (x) { return x[0] !== 'ramadan'; });
-  items = items.filter(function (x) { return !(HIDE[x[0]] && !(x[0] === 'devices' && u.role === 'admin')); }); // v4 §١
-  if (u.role === 'admin') items.push(['admin', 'shield-lock', 'لوحة الأدمن']);
+  var u = S.boot.user, mp = myPlan(), pn = mp.founder ? 'برو · مؤسس' : mp.name;
+  // v4 (ملف 16): 3 مجموعات، وينخفى «ناديك» و«الأجهزة الصحية» و«الأصدقاء»
+  var groups = [
+    ['أنا', [['account', 'user', 'الحساب والأمان'], ['plans', 'crown', 'باقتي: ' + esc(pn)], ['me', 'scale', 'جسمي: الوزن والقياسات']]],
+    ['تمريني', [['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'], ['coach', 'message-chatbot', 'كوتش نِدّ'], ['friends', 'users', 'الأصدقاء']]],
+    ['التطبيق', [['notify', 'bell', 'التنبيهات'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['privacy', 'shield-check', 'الخصوصية والشروط'], ['feedback', 'message-2', 'أرسل ملاحظاتك']]]
+  ];
+  if (u.role === 'admin') groups[2][1].push(['admin', 'shield-lock', 'لوحة الأدمن']);
+  function row(x) {
+    if (x[0] === 'coach' && aiOk()) return '<button data-act="go" data-to="coach">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d ok-tx">موافق · <span class="lnk" data-act="coachNo">اسحب الموافقة</span></span></span>' + ic('chevron-left', 'mut') + '</button>';
+    var sub = x[0] === 'devices' && hLinked() ? '<span class="xs d ok-tx">مربوطة' + (+u.hlast ? ' · آخر تحديث ' + hAgo(+u.hlast) : '') + '</span>' : '';
+    return '<button data-act="' + (TABS.indexOf(x[0]) >= 0 ? 'tabgo' : 'go') + '" data-to="' + x[0] + '">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + sub + '</span>' + ic('chevron-left', 'mut') + '</button>';
+  }
+  var ok = function (x) { return !(x[0] === 'ramadan' && !RAMADAN_UI) && !(HIDE[x[0]] && !(x[0] === 'devices' && u.role === 'admin')); };
   return '<h1 class="pg-h">حسابي</h1>' + payPendingCard() +
     '<button class="profile" data-act="go" data-to="account"><div class="avatar">' + esc(initials(u.name)) + '</div><div class="grow"><div class="b">' + esc(u.name) + '</div><div class="xs mut en" style="text-align:right">' + (u.username ? '@' + esc(u.username) + ' · ' : '') + esc(u.phone) + '</div></div>' + ic('chevron-left', 'mut') + '</button>' +
-    '<div class="menu">' + items.map(function (x) {
-      if (x[0] === 'gym') return '<button data-act="gymAsk">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + ((S.boot.settings || {}).gym ? '<span class="xs d mut">' + esc(S.boot.settings.gym) + '</span>' : '') + '</span>' + ic('chevron-left', 'mut') + '</button>';
-      if (x[0] === 'coach' && aiOk()) return '<button data-act="go" data-to="coach">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d ok-tx">موافق · <span class="lnk" data-act="coachNo">اسحب الموافقة</span></span></span>' + ic('chevron-left', 'mut') + '</button>';
-      if (x[0] === 'plans') { var mp = myPlan(); return '<button data-act="go" data-to="plans">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + '<span class="xs d mut">باقتك: ' + (mp.founder ? 'برو · مؤسس' : esc(mp.name)) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + (mp.next ? '، بعدها ' + esc(mp.next.name) + ' لين ' + fmtDateAr(mp.next.until) : '') + '</span></span>' + ic('chevron-left', 'mut') + '</button>'; }
-      var sub = x[0] === 'devices' && hLinked() ? '<span class="xs d ok-tx">مربوطة' + (+u.hlast ? ' · آخر تحديث ' + hAgo(+u.hlast) : '') + '</span>' : '';
-      return '<button data-act="' + (TABS.indexOf(x[0]) >= 0 ? 'tabgo' : 'go') + '" data-to="' + x[0] + '">' + ic(x[1], 'mi') + '<span class="grow">' + x[2] + sub + '</span>' + ic('chevron-left', 'mut') + '</button>';
-    }).join('') + '<button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
-    '' + // v4: سطر «اشتراكك» القديم انشال، والباقة تطلع في «الباقات» وجنب الاسم
+    groups.map(function (g) { var xs = g[1].filter(ok); return xs.length ? '<div class="menu-h">' + g[0] + '</div><div class="menu">' + xs.map(row).join('') + '</div>' : ''; }).join('') +
+    '<div class="menu"><button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
+    '<div class="center xs mut more-plan">باقتك: ' + esc(pn) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + (mp.next ? ' · بعدها ' + esc(mp.next.name) : '') + '</div>' +
     '<div class="center xs mut"><span class="en">Nidd v4.0 · All You Nidd</span></div>' + nav('more');
 };
 
@@ -6709,6 +6755,7 @@ document.addEventListener('pointercancel', swpEnd);
 document.addEventListener('change', function (e) {
   var el = e.target;
   if (el && el.dataset && el.dataset.pref) { var o = {}; o[el.dataset.pref] = +el.value; savePrefs(o, 'تم الحفظ'); }
+  if (el && el.dataset && el.dataset.tabsel) { S.tab[el.dataset.tabsel] = el.value; render(); } // v4 (ملف 15): قائمة الفترة
 });
 document.addEventListener('input', function (e) {
   var el = e.target, k = el.dataset ? el.dataset.bind : null;

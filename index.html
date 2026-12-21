@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '37a4466e';</script>
-  <script src="/config.js?v=37a4466e"></script>
+  <script>window.NIDD_V = '0f83be33';</script>
+  <script src="/config.js?v=0f83be33"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3640,28 +3640,78 @@ function cardAnim(reveal) {
   // الخاصة: اللون يتغير مع ميلان الجوال
   if (el.classList.contains('special') && window.DeviceOrientationEvent) window.addEventListener('deviceorientation', function (e) { el.style.setProperty('--tilt', Math.round((e.gamma || 0) * 3) + 'deg'); });
 }
-/** يرسم البطاقة على canvas بمقاس 720×1000 عند (ox, oy) */
-function drawCard(x, c, ox, oy) {
-  var W = 720, H = 1000, cs = getComputedStyle($('ncard'));
-  var c1 = cs.getPropertyValue('--nc1').trim(), c2 = cs.getPropertyValue('--nc2').trim(), c3 = cs.getPropertyValue('--nc3').trim(), ink = cs.getPropertyValue('--ncink').trim();
-  x.save(); x.translate(ox, oy);
-  var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c3);
-  rrect(x, 0, 0, W, H, 56); x.fillStyle = g; x.fill();
-  x.fillStyle = cs.getPropertyValue('--ncav').trim(); x.beginPath(); x.arc(200, 200, 120, 0, 7); x.fill();
-  x.fillStyle = cs.getPropertyValue('--ncavt').trim(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
-  var nm = String((S.boot.user || {}).name || '').split(' ')[0];
-  x.font = '800 120px Tajawal, Tajawal, Cairo, sans-serif'; x.fillText(nm.slice(0, 1), 200, 210);
-  x.fillStyle = ink; x.textAlign = 'right'; x.font = '800 190px Tajawal, Cairo, sans-serif'; x.fillText(String(c.overall), W - 64, 170);
-  x.font = '700 40px Tajawal, Cairo, sans-serif'; x.fillText(c.title, W - 64, 300);
-  x.font = '800 72px Tajawal, Cairo, sans-serif'; x.fillText(nm, W - 64, 420);
-  x.font = '600 32px Tajawal, Cairo, sans-serif'; x.globalAlpha = 0.75; x.fillText((c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year) + ' · ' + c.tierAr, W - 64, 500); x.globalAlpha = 1;
-  x.textAlign = 'center';
-  CARD_STATS.forEach(function (s2, i) {
-    var col = i % 3, row = Math.floor(i / 3), X = W - 150 - col * 210, Y = 640 + row * 170;
-    x.font = '800 64px Tajawal, Cairo, sans-serif'; x.fillText(String(c.s[s2[0]]), X, Y);
-    x.font = '600 34px Tajawal, Cairo, sans-serif'; x.globalAlpha = 0.8; x.fillText(s2[1], X, Y + 62); x.globalAlpha = 1;
+/** v4: يرسم البطاقة نفسها اللي على الشاشة (نفس الألوان والخطوط والأيقونات والشعار) على canvas.
+ *  يقيس مكان كل جزء في البطاقة الحقيقية ويرسمه بنفس مكانه، مضروب في sc */
+function drawCardDom(x, card, ox, oy, sc) {
+  var front = card.querySelector('.nc-front'), R = front.getBoundingClientRect(), cs = getComputedStyle(card);
+  var v = function (k) { return cs.getPropertyValue(k).trim(); };
+  var X = function (n) { return ox + (n - R.left) * sc; }, Y = function (n) { return oy + (n - R.top) * sc; };
+  var W = R.width * sc, H = R.height * sc, rad = 28 * sc, tier = card.className;
+  var fam = function (f) { return f.split(',').map(function (a) { return a.trim(); }).filter(function (a) { return a && a !== 'inherit'; }).join(', ') || 'Tajawal, sans-serif'; };
+  var opac = function (el) { var o = 1; for (var e = el; e && e !== card; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+  x.save();
+  rrect(x, ox, oy, W, H, rad); x.save(); x.shadowColor = v('--ncglow'); x.shadowBlur = 60 * sc; x.fillStyle = v('--nc2'); x.fill(); x.restore(); x.clip();
+  // الخلفية (135 درجة)
+  var g = x.createLinearGradient(ox, oy, ox + W, oy + H);
+  if (/special/.test(tier)) { g.addColorStop(0, '#F6C8FF'); g.addColorStop(0.35, '#BDE7FF'); g.addColorStop(0.65, '#FFF3C4'); g.addColorStop(1, '#F6C8FF'); }
+  else { g.addColorStop(0, v('--nc1')); g.addColorStop(0.5, v('--nc2')); g.addColorStop(1, v('--nc3')); }
+  x.fillStyle = g; x.fillRect(ox, oy, W, H);
+  // النقش تحت (45% من البطاقة)
+  var py = oy + H * 0.55; x.save(); x.beginPath(); x.rect(ox, py, W, H - (py - oy)); x.clip();
+  if (/ramadan/.test(tier)) { x.fillStyle = 'rgba(242,216,138,.18)'; var st = 34 * sc; for (var a = ox; a < ox + W + st; a += st) for (var b = py; b < oy + H + st; b += st) { x.beginPath(); x.arc(a, b, 9.5 * sc, 0, 7); x.fill(); } }
+  else {
+    var step = 20 * sc * Math.SQRT2, L = W + H;
+    x.lineWidth = 10 * sc; x.strokeStyle = 'rgba(255,255,255,.12)';
+    for (var d = -L; d < L; d += step) { x.beginPath(); x.moveTo(ox + d, py + H); x.lineTo(ox + d + H, py); x.stroke(); }
+    x.strokeStyle = 'rgba(0,0,0,.05)';
+    for (d = -L; d < L; d += step) { x.beginPath(); x.moveTo(ox + d, py); x.lineTo(ox + d + H, py + H); x.stroke(); }
+  }
+  x.restore();
+  // الدائرة
+  var av = card.querySelector('.nc-av');
+  if (av) {
+    var A = av.getBoundingClientRect(), cx = X(A.left + A.width / 2), cy = Y(A.top + A.height / 2), r0 = A.width / 2 * sc;
+    x.beginPath(); x.arc(cx, cy, r0 + 3 * sc, 0, 7); x.fillStyle = v('--nc3'); x.fill();
+    x.beginPath(); x.arc(cx, cy, r0, 0, 7); x.fillStyle = v('--nc1'); x.fill();
+    var rg = x.createRadialGradient(cx - r0 * 0.2, cy - r0 * 0.3, 0, cx, cy, r0 * 1.4); rg.addColorStop(0, v('--ncav')); rg.addColorStop(1, '#000');
+    x.beginPath(); x.arc(cx, cy, r0 - 5 * sc, 0, 7); x.fillStyle = rg; x.fill();
+  }
+  // الخطوط الفاصلة، وشارة الفرق
+  [].forEach.call(card.querySelectorAll('.nc-front .nc-line, .nc-front .nc-d'), function (el) {
+    var c2 = getComputedStyle(el), B = el.getBoundingClientRect(), o = opac(el); if (!B.width || o < 0.05) return;
+    x.globalAlpha = o; x.fillStyle = el.classList.contains('nc-d') ? c2.backgroundColor : c2.color;
+    rrect(x, X(B.left), Y(B.top), B.width * sc, B.height * sc, Math.min(B.height * sc / 2, parseFloat(c2.borderTopLeftRadius) * sc || 0)); x.fill(); x.globalAlpha = 1;
+  });
+  // كل النصوص بمكانها وخطها ولونها
+  var tw = document.createTreeWalker(front, NodeFilter.SHOW_TEXT), tn, rng = document.createRange();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  while ((tn = tw.nextNode())) {
+    var txt = tn.nodeValue.trim(); if (!txt) continue;
+    var pe = tn.parentElement; if (pe.closest('.nc-shine,.nc-logo')) continue;
+    rng.selectNodeContents(tn); var T = rng.getBoundingClientRect(); if (!T.width) continue;
+    var c3 = getComputedStyle(pe), o2 = opac(pe); if (o2 < 0.05) continue;
+    x.font = c3.fontWeight + ' ' + parseFloat(c3.fontSize) * sc + 'px ' + fam(c3.fontFamily);
+    x.direction = /[A-Za-z0-9+−-]/.test(txt[0]) && !/[\u0600-\u06FF]/.test(txt) ? 'ltr' : 'rtl';
+    var tx = X(T.left + T.width / 2), ty = Y(T.top + T.height / 2);
+    if (c3.textShadow && c3.textShadow !== 'none') { x.globalAlpha = 0.35 * o2; x.fillStyle = '#fff'; x.fillText(txt, tx, ty + 2 * sc); }
+    x.globalAlpha = o2; x.fillStyle = c3.color; x.fillText(txt, tx, ty); x.globalAlpha = 1;
+  }
+  // الأيقونات (خط tabler)
+  [].forEach.call(front.querySelectorAll('i.ti'), function (el) {
+    var B = el.getBoundingClientRect(), b4 = getComputedStyle(el, '::before'), ch = (b4.content || '').replace(/^["']|["']$/g, ''); if (!ch || ch === 'none' || !B.width) return;
+    x.font = parseFloat(getComputedStyle(el).fontSize) * sc + 'px ' + fam(b4.fontFamily || 'tabler-icons'); x.fillStyle = getComputedStyle(el).color; x.globalAlpha = opac(el);
+    x.fillText(ch, X(B.left + B.width / 2), Y(B.top + B.height / 2)); x.globalAlpha = 1;
   });
   x.restore();
+  // الشعار
+  var lg = front.querySelector('.nc-logo svg');
+  if (!lg) return Promise.resolve();
+  var LB = lg.getBoundingClientRect();
+  return new Promise(function (res) {
+    var im = new Image(); im.onload = function () { x.drawImage(im, X(LB.left), Y(LB.top), LB.width * sc, LB.height * sc); res(); }; im.onerror = function () { res(); };
+    var sv = lg.outerHTML; if (sv.indexOf('xmlns=') < 0) sv = sv.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv);
+  });
 }
 function rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 /** v4 (ملف 20): ستوري البطاقة 1080×1920: العنوان، والبطاقة، و«تقدر تتحداني؟» مع كود QR لرابط التطبيق */
@@ -3676,7 +3726,11 @@ function cardStory_(c) {
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
   x.font = '800 54px Tajawal, Cairo, sans-serif'; x.fillStyle = '#fff';
   x.fillText('بطاقتي في نِدّ لشهر ' + (c.ram ? 'رمضان' : c.monthAr), W / 2, 150);
-  var sc = 0.96; x.save(); x.translate((W - 720 * sc) / 2, 330); x.scale(sc, sc); drawCard(x, c, 0, 0); x.restore();
+  var card = $('ncard'), wasBack = card.classList.contains('back'), inn = card.querySelector('.nc-in');
+  if (wasBack) { inn.style.transition = 'none'; card.classList.remove('back'); void card.offsetWidth; }
+  var cw = 700, cr = card.querySelector('.nc-front').getBoundingClientRect(), sc = cw / cr.width, chH = cr.height * sc;
+  var drawn = drawCardDom(x, card, (W - cw) / 2, 290 + (1050 - chH) / 2, sc);
+  if (wasBack) { card.classList.add('back'); void card.offsetWidth; inn.style.transition = ''; }
   // لوحة التحدي
   var py = 1400, ph = 300; rrect(x, 70, py, W - 140, ph, 48); x.fillStyle = '#141824'; x.fill(); x.strokeStyle = '#2a3142'; x.lineWidth = 3; x.stroke();
   var q = APP_QR.split(':'), n = +q[0], bits = q[1].split('').map(function (h) { return ('000' + parseInt(h, 16).toString(2)).slice(-4); }).join('');
@@ -3686,7 +3740,7 @@ function cardStory_(c) {
   x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = '800 54px Tajawal, Cairo, sans-serif'; x.fillText('تقدر تتحداني؟', W - 130, py + 90);
   x.fillStyle = '#9aa3b5'; x.font = '500 36px Tajawal, Cairo, sans-serif'; x.fillText('امسح الكود أو افتح الرابط وجرّب نِدّ', W - 130, py + 160);
   x.fillStyle = '#6fb6ff'; x.font = '700 36px sans-serif'; x.direction = 'ltr'; x.fillText(APP_URL.replace('https://', ''), W - 130, py + 225);
-  return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+  return drawn.then(function () { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); });
 }
 
 SC.devices = function () {

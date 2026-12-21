@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'f32246d4';</script>
-  <script src="/config.js?v=f32246d4"></script>
+  <script>window.NIDD_V = '6898258f';</script>
+  <script src="/config.js?v=6898258f"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3650,6 +3650,15 @@ function todayCard(h) {
     var dy = (S.boot.program || []).filter(function (x) { return x.id === c.dayId; })[0], tags = dayMuscles(dy);
     var big = String(c.name || '').trim().split(/\s+/).pop(); big = big.length <= 2 ? big : big.slice(0, 1);
     var hb = '';
+    // v4: «أول تمرين» يطلع حتى لو اليوم جديد عليه: من آخر مرة للتمرين نفسه، أو وزن البداية للمبتدئ
+    if (!c.hint && !c.done && !h.isNew) {
+      var dy0 = (S.boot.program || []).filter(function (x) { return x.id === c.dayId; })[0], it0 = dy0 && (dy0.items.filter(function (it) { return exOf(it.ex).type === 'compound'; })[0] || dy0.items[0]);
+      if (it0) {
+        var e0 = exOf(it0.ex), sg0 = Calc.suggest(e0, it0, (S.boot.last || {})[it0.ex], (S.boot.prev || {})[it0.ex], { beginner: isBeginner() });
+        if (sg0.mode !== 'none') c.hint = { exId: it0.ex, name: e0.name, last: sg0.last, w: sg0.w, mode: sg0.mode, step: sg0.step };
+        else if ((S.boot.settings || {}).level === 'beginner') { var sw1 = Calc.startWeight(e0, (S.boot.user || {}).gender, latestWeight()); if (sw1) hint = 'أول تمرين: <span class="en">' + esc(e0.name) + '</span> · وزن البداية <bdi>' + fw(sw1) + '</bdi> كجم' + (e0.equip === 'dumbbell' ? ' لكل يد' : ''); }
+      }
+    }
     if (!h.isNew && c.hint && !c.done) {
       // v4: «أول تمرين: …» و«آخر مرة 40 × 10 · جرّب 42.5 ↑»
       var hx = c.hint, lr = (lastSets(hx.exId).filter(function (q) { return !q.wu; })[0] || {}).r, ph = (exOf(hx.exId).equip === 'dumbbell') ? ' لكل يد' : '';

@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '271c7e0d';</script>
-  <script src="/config.js?v=271c7e0d"></script>
+  <script>window.NIDD_V = 'f07ef968';</script>
+  <script src="/config.js?v=f07ef968"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2443,7 +2443,7 @@ function call(action, payload, o) {
       if (!o.quiet) busy(-1);
       if (r && r.tok && S.token) { S.token = r.tok; LS.set('token', r.tok); } // v3.1.1 (S1): ترقية الرمز
       if (r && r.ok) return res(r.data);
-      var e = new Error((r && r.error) || 'حدث خطأ غير متوقع');
+      var e = new Error((r && r.error) || 'صار خطأ، جرّب بعد شوي');
       e.code = r && r.code;
       if (S.token && ['AUTH', 'EXPIRED', 'SUSPENDED', 'PENDING'].indexOf(e.code) >= 0) handleBlocked(e);
       rej(e);
@@ -2658,6 +2658,7 @@ function applyTools() {
 var TABS = ['home', 'program', 'progress', 'more'];
 function go(route, params, opts) {
   opts = opts || {};
+  if (HIDE[route] && !(route === 'devices' && isAdmin())) { route = 'home'; opts.root = true; } // v4 §١: الصفحات المخفية ترجع للرئيسية
   closeSheet();
   if (opts.root) S.stack = [];
   else if (!opts.replace && S.route && S.route !== 'splash') S.stack.push([S.route, S.params]);
@@ -2673,7 +2674,7 @@ function back() {
 }
 function render() {
   var fn = SC[S.route] || SC.home;
-  var open = ['splash', 'welcome', 'login', 'register', 'forgot', 'blocked', 'privacy'].indexOf(S.route) >= 0;
+  var open = ['splash', 'welcome', 'login', 'register', 'forgot', 'blocked', 'privacy', 'verify'].indexOf(S.route) >= 0;
   if (!open && !S.boot) { S.route = 'splash'; fn = SC.splash; }
   $('app').className = isV3(S.route) ? 'v3' + (S.route === 'onboard' ? ' ob' : '') : '';
   document.body.classList.toggle('on-home', S.route === 'home' && !!S.boot);
@@ -2819,7 +2820,21 @@ function updBar() {
   document.body.appendChild(t);
   setTimeout(function () { if (t.parentNode) t.remove(); }, 5000);
 }
+/** v4 (A6): أي رسالة تقنية (بالإنجليزي أو فاضية) تطلع بالعربي، وتفاصيلها تنحفظ في سجل الأدمن */
+function friendlyMsg(msg) {
+  var m = String(msg == null ? '' : msg);
+  if (m && /[\u0600-\u06FF]/.test(m)) return m;
+  if (m) logClientErr('toast', m);
+  return 'صار خطأ، جرّب بعد شوي';
+}
+var clientErrN = 0;
+function logClientErr(where, msg) {
+  try { console.warn(where, msg); if (!S.token || ++clientErrN > 5) return; call('clientErr', { where: where, msg: String(msg).slice(0, 300) }, { quiet: true }).catch(function () {}); } catch (x) {}
+}
+window.addEventListener('error', function (ev) { logClientErr('js', (ev && ev.message) || 'error'); });
+window.addEventListener('unhandledrejection', function (ev) { var r = ev && ev.reason; logClientErr('promise', (r && (r.stack || r.message)) || String(r)); });
 function toast(msg) {
+  msg = friendlyMsg(msg);
   var t = document.querySelector('.toast');
   if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = msg;
@@ -2960,10 +2975,27 @@ SC.register = function () {
     fld('remail', 'الإيميل (لاستعادة كلمة المرور)', 'type="email" dir="ltr" autocomplete="email"') +
     fld('rpw', 'كلمة المرور (6 أحرف أو أكثر)', 'type="password" dir="ltr" autocomplete="new-password"') +
     fld('rpw2', 'تأكيد كلمة المرور', 'type="password" dir="ltr" autocomplete="new-password"') +
-    '<label class="check"><input type="checkbox" id="rconsent"><span>أوافق على حفظ بياناتي لغرض المتابعة داخل التطبيق فقط. <button class="link sm" style="padding:0;display:inline" data-act="privacySheet">اقرأ سياسة الخصوصية</button></span></label>' +
+    '<label class="check"><input type="checkbox" id="rconsent"><span>أوافق على حفظ بياناتي لغرض المتابعة داخل التطبيق فقط. <button class="link sm" style="padding:0;display:inline" data-act="privacySheet">اقرأ الخصوصية والشروط والاسترجاع</button></span></label>' +
     '<button class="btn" data-act="register">إنشاء الحساب</button>' +
     '<button class="link" data-act="go" data-to="login">عندي حساب، أبي أسجل دخول</button></div>';
 };
+
+/** v4 (A2): تأكيد الإيميل بعد التسجيل، وبعده يدخل على طول */
+SC.verify = function (p) {
+  return topbar('أكّد إيميلك') + '<div class="stack">' +
+    '<p>أرسلنا لك رمز من 6 أرقام' + (p.email ? ' على <bdi dir="ltr">' + esc(p.email) + '</bdi>' : ' على إيميلك') + '. اكتبه هنا وتدخل على طول.</p>' +
+    '<div><label class="f" for="vcode">الرمز</label><input id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" placeholder="123456"></div>' +
+    '<button class="btn" data-act="verifyGo">أكّد وادخل</button>' +
+    '<p class="xs mut">ما وصلك؟ شيّك على البريد غير الهام (Spam).</p>' +
+    '<button class="link" data-act="verifyResend">أرسل الرمز مرة ثانية</button>' +
+    '<button class="link" data-act="go" data-to="login">رجوع لتسجيل الدخول</button></div>';
+};
+/** يدخل المستخدم بعد التسجيل أو التأكيد */
+function enterWith(r) {
+  S.token = r.token; LS.set('token', r.token); S.raw = null; setBoot(r.boot);
+  if (pushState() === 'on') pushLogin();
+  go(needsOnboard() ? 'onboard' : 'home', {}, { root: true });
+}
 
 SC.blocked = function (p) {
   if (p.code === 'EXPIRED') loadWa();
@@ -3025,8 +3057,11 @@ function watchLine() {
   return '<div class="tc-w">' + ic('device-watch') + '<span class="grow">من ساعتك: ' + p.join(' · ') + '</span></div>';
 }
 /** بطاقة «عندك ساعة؟» تحت بطاقة اليوم (لمن ما ربط بس) */
+/** v4 §١: ميزات مخفية من الواجهة (الكود يبقى). الأدمن يشوف الساعات بس عشان التجربة */
+var HIDE = { friends: 1, devices: 1, gym: 1, homeMode: 1, walk: 1 };
+function isAdmin() { return ((S.boot && S.boot.user) || {}).role === 'admin'; }
 function watchCard() {
-  if (hLinked() || LS.get('hcHide', 0)) return '';
+  if (!isAdmin() || hLinked() || LS.get('hcHide', 0)) return ''; // v4 (A3): مخفية للمستخدمين
   return '<div class="v-card wcard">' + ic('device-watch') + '<span class="grow"><b>عندك ساعة؟ اربطها</b><span class="vt-l">نومك ونبضك وخطواتك تنضاف لحالها</span></span><button class="v-chip" data-act="go" data-to="devices">اربط</button><button class="vs-x" data-act="hcHide" aria-label="إخفاء">' + ic('x') + '</button></div>';
 }
 function hAppName() { return devOS() === 'android' ? 'هيلث كونكت' : 'صحتي'; }
@@ -3253,15 +3288,25 @@ var HBRANDS = [['ووب', 'افتح تطبيق WHOOP ← More ← App Settings �
   ['أورا', 'افتح تطبيق Oura ← الإعدادات ← التطبيقات المتصلة، وفعّل «صحتي» أو «هيلث كونكت».'],
   ['ويذنقز', 'افتح Withings ← الملف ← الأجهزة والتطبيقات، وفعّل «صحتي» أو «هيلث كونكت». (الحسابات الجديدة تحتاج اشتراكهم)'],
   ['غيرها', 'افتح تطبيق ساعتك وابحث في الإعدادات عن «Apple Health» أو «Health Connect»، وفعّل مشاركة النوم والنبض والخطوات والتمارين.']];
-SC.privacy = function () { return topbar('الخصوصية والشروط') + '<div class="stack">' + privacyHtml() + '</div>'; };
+SC.privacy = function () { return topbar('الخصوصية والشروط والاسترجاع') + '<div class="stack">' + privacyHtml() + '</div>'; };
 function privacyHtml() {
+  // v4 (A5): الخصوصية تذكر الكوتش والدفع، ومعها الشروط والاسترجاع (خطة الإطلاق §٦). بدون الساعات ولا الأصدقاء
   function sec(t, x) { return '<div class="card"><h3>' + t + '</h3><p class="sm">' + x + '</p></div>'; }
-  return sec('وش نجمع', 'اسمك، جوالك، إيميلك، جنسك، عمرك، طولك، وزنك، هدفك، وكل اللي تسجّله: التمارين والأوزان، وإذا استخدمت قسم «جسمي»: القياسات والتغذية.') +
+  function hd(t) { return '<h2 class="pg-h" style="margin:14px 0 2px;font-size:20px">' + t + '</h2>'; }
+  return hd('الخصوصية') +
+    sec('وش نجمع', 'اسمك، جوالك، إيميلك، جنسك، عمرك، طولك، وزنك، هدفك، وكل اللي تسجّله: التمارين والأوزان، وإذا استخدمت قسم «جسمي»: القياسات والتغذية.') +
     sec('ليش نجمعها', 'عشان نعرض لك تقدّمك ونعطيك نصايح للجلسة الجاية. ما نستخدمها لأي غرض ثاني، وما نبيعها ولا نشاركها مع أي جهة.') +
     sec('وين تنحفظ', 'في ملف Google Sheet خاص فيك داخل Google Drive حق مالك التطبيق. محمية بكلمة مرورك المشفّرة، وما يشوفها أي مستخدم ثاني.') +
-    sec('الساعات والأجهزة الصحية', 'إذا ربطت ساعتك، نقرأ بس: النوم، ونبض الراحة، وتقلب النبض، والخطوات، والتمارين، والوزن. ما نقرأ موقعك ولا أي شي ثاني، وما نبيعها ولا نشاركها. تقدر تفصل الساعة من «الأجهزة الصحية» وقت ما تبي، وحذف حسابك يحذفها كلها.') +
-    sec('حقوقك', 'تقدر تعدّل بياناتك من «الحساب والأمان»، وتعدّل أو تحذف أي تمرين من «سجل التمارين»، وتطلب حذف حسابك وكل بياناتك نهائيًا، وينفّذ الطلب خلال 7 أيام.') +
-    sec('شروط الاستخدام', 'نِدّ أداة لتسجيل ومتابعة التمارين، وما يغني عن استشارة طبيب أو مختص، خصوصًا إذا عندك حالة صحية أو إصابة. النصايح والأرقام المقترحة تقديرية.');
+    sec('كوتش نِدّ (الذكاء الاصطناعي)', 'إذا وافقت على الكوتش، نرسل أرقام تمرينك وأكلك لمزود الذكاء الاصطناعي عشان يرد عليك. ما نرسل اسمك الكامل ولا إيميلك ولا جوالك. تقدر تسحب موافقتك من «حسابي» وقت ما تبي.') +
+    sec('الاشتراك والدفع', 'الدفع بالتحويل البنكي. نحفظ اسم المحوّل والمبلغ والتاريخ ورمز التحويل بس، عشان نفعّل اشتراكك. ما نحفظ أي بيانات بطاقة أو حساب بنكي.') +
+    sec('حقوقك', 'تقدر تعدّل بياناتك من «الحساب والأمان»، وتعدّل أو تحذف أي تمرين من «سجل التمارين»، وتطلب حذف حسابك وكل بياناتك نهائياً، وينفّذ الطلب خلال 7 أيام.') +
+    hd('شروط الاستخدام') +
+    sec('التطبيق', 'نِدّ تطبيق لتنظيم التمرين والأكل، والأرقام فيه تقديرية وليست نصيحة طبية. استشر طبيبك قبل أي برنامج إذا عندك حالة صحية أو إصابة.') +
+    sec('الاشتراك', 'الاشتراك شخصي لحساب واحد، ومدته تبدأ من يوم التفعيل. ولما ينتهي ترجع للباقة المجانية، وبياناتك ما تنحذف.') +
+    sec('الاستخدام', 'يحق لنِدّ إيقاف أي حساب يسيء الاستخدام.') +
+    hd('الاسترجاع') +
+    sec('خلال 3 أيام', 'تقدر تطلب استرجاع كامل خلال 3 أيام من التفعيل، إذا ما استخدمت الكوتش أو جدول الأكل.') +
+    sec('بعدها', 'ما فيه استرجاع للمدة المتبقية، والاشتراك يكمل لين نهايته.');
 }
 
 /* ---------- الرئيسية ---------- */
@@ -3278,6 +3323,7 @@ function isV3(r) { return ['home', 'program', 'day', 'session', 'confirm', 'onbo
 /** سطر صغير واحد فوق الرئيسية: المحفوظ على الجوال، ثم التثبيت، ثم التنبيهات */
 /** «فهد شجّعك 👏»: يبان يوم واحد مكان التحية فوق (بدون ما يزيد طول الرئيسية) */
 function cheerLine() {
+  if (HIDE.friends) return '';
   var ch = ((S.boot.user || {}).cheers || []).filter(function (x) { return Date.now() - x.t < 864e5; });
   if (!ch.length) return '';
   var ns = ch.map(function (x) { return x.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
@@ -3645,7 +3691,7 @@ SC.appearance = function () {
 function tiles2(h) {
   var out = [], ls = h.lastSession;
   if (h.show.pr) out.push('<button class="v-tile vt-pr" data-act="tabgo" data-to="progress"><span class="vt-i">' + ic('trophy') + '</span><span class="vt-t"><span class="vt-l o">رقم قياسي</span><b class="ell"><span class="en">' + esc(h.pr.name) + '</span> · ' + esc(h.pr.txt || fw(h.pr.w) + ' كجم') + '</b></span></button>');
-  if (h.show.friends) {
+  if (h.show.friends && !HIDE.friends) {
     var f = h.friends[0];
     out.push('<div class="v-tile row2 fr-t"><button class="plain fr-l" data-act="go" data-to="friends"><span class="vt-av">' + esc(String(f.name || '؟').slice(0, 1)) + '</span><span class="vt-t"><span class="vt-l ell">' + esc(f.name) + ' · ' + agoDay(f.date) + '</span><b class="ell en">' + esc(f.day || '') + '</b></span></button>' + cheerBtn(f.id, f.ch, true) + '</div>');
   }
@@ -3660,15 +3706,16 @@ function cheerBtn(id, ch, small) {
 }
 function agoDay(d) { var n = daysBetween(d, ymd()); return n <= 0 ? 'اليوم' : n === 1 ? 'أمس' : 'قبل ' + daysAr(n); }
 
-var SETUP_STEPS = [['plan', 'حدد هدفك وخطتك', 'onboard'], ['tools', 'اختر أدواتك المتوفرة', 'onboard'], ['first', 'سجّل أول تمرين', ''], ['friend', 'أضف صديق يتمرن معك', 'friends']];
+var SETUP_STEPS = [['plan', 'حدد هدفك وخطتك', 'onboard'], ['tools', 'اختر أدواتك المتوفرة', 'onboard'], ['first', 'سجّل أول تمرين', '']]; // v4: «أضف صديق» انشال
 function setupCard(h, small) {
   if (homeMode()) return ''; // v3.5: خطوات البداية للنادي، ما تخص نِدّ البيت
   var st = h.setup.steps, done = SETUP_STEPS.filter(function (x) { return st[x[0]]; }).length;
+  if (done >= SETUP_STEPS.length) return ''; // v4: خلّص خطواته (بدون خطوة الصديق)
   if (small) {
     var nx = SETUP_STEPS.filter(function (x) { return !st[x[0]]; })[0];
-    return '<div class="v-card setup1"><span class="grow"><span class="vt-l">باقي لك في بدايتك (' + done + ' من 4)</span><b>' + nx[1] + '</b></span>' + (nx[2] ? '<button class="v-chip" data-act="go" data-to="' + nx[2] + '">ابدأ</button>' : '') + '</div>';
+    return '<div class="v-card setup1"><span class="grow"><span class="vt-l">باقي لك في بدايتك (' + done + ' من ' + SETUP_STEPS.length + ')</span><b>' + nx[1] + '</b></span>' + (nx[2] ? '<button class="v-chip" data-act="go" data-to="' + nx[2] + '">ابدأ</button>' : '') + '</div>';
   }
-  return '<section class="v-card setup"><div class="row between"><b>بدايتك في نِدّ</b><span class="vt-l">' + done + ' من 4</span></div>' +
+  return '<section class="v-card setup"><div class="row between"><b>بدايتك في نِدّ</b><span class="vt-l">' + done + ' من ' + SETUP_STEPS.length + '</span></div>' +
     SETUP_STEPS.map(function (x, i) {
       var ok = st[x[0]], cur = !ok && SETUP_STEPS.slice(0, i).every(function (y) { return st[y[0]]; });
       return '<div class="su ' + (ok ? 'su-ok' : cur ? 'su-cur' : '') + '"><span class="su-c">' + (ok ? ic('check') : '') + '</span><span class="grow">' + x[1] + '</span>' +
@@ -3782,8 +3829,9 @@ function obInit(edit) {
   var g = st.goal || { cut: 'cut', bulk: 'bulk', maintain: 'fit' }[u.goal] || '';
   var nd = +st.days || trainDays();
   S.ob = {
-    step: 1, edit: !!edit, mig: mig, mode: st.mode === 'cardio' ? 'cardio' : st.mode === 'home' ? 'home' : '',
-    where: st.mode === 'home' ? 'home' : st.mode === 'cardio' ? 'walk' : (edit || mig ? 'gym' : ''),
+    // v4 §١: «وين تتمرن؟» و«مشي بس» انشالوا: الكل نادي. مستخدم البيت القديم يكمل على برنامجه
+    step: 1, edit: !!edit, mig: mig, mode: st.mode === 'home' ? 'home' : '',
+    where: st.mode === 'home' ? 'home' : 'gym',
     home: clone(st.home || { level: '', tools: [], safe: {}, pp: 0 }),
     goal: edit || mig ? g : (st.goal || ''), level: st.level || '', days: mig ? Math.max(1, nd || 3) : nd >= 3 && nd <= 6 ? nd : 0,
     tools: (st.tools && st.tools.length ? st.tools : ['machine', 'cable', 'dumbbell', 'barbell']).slice(),
@@ -3798,8 +3846,8 @@ function obSteps() {
   var o = S.ob;
   if (o.mig) return ['goal', 'level', 'tools'].concat(o.needData ? ['data'] : [], ['plan']);
   // v3.5: أول سؤال «وين تتمرن؟». البيت: أدواتك ثم السلامة ثم «وش مستواك؟»
-  if (o.where === 'home') return ['where', 'goal', 'data', 'htools', 'hsafe', 'hlevel', 'hplan'];
-  return ['where'].concat(o.mode === 'cardio' ? ['goal', 'level', 'days', 'data', 'plan'] : ['goal', 'level', 'days', 'tools', 'data', 'plan']);
+  if (o.where === 'home') return ['goal', 'data', 'htools', 'hsafe', 'hlevel', 'hplan'];
+  return ['goal', 'level', 'days', 'tools', 'data', 'plan']; // v4: بدون «وين تتمرن؟» ولا «كارديو بس»
 }
 function obKey() { return obSteps()[S.ob.step - 1]; }
 /** يقرأ خانات شاشة البيانات قبل أي إعادة رسم */
@@ -3858,8 +3906,7 @@ SC.onboard = function () {
       var t = obTpl(Calc.recommend(d, o.level));
       var nd = obTplDays(t).length;
       return obOpt('obDays', d, o.days === d, daysAr(d), t ? '<span class="en">' + esc(t.name) + '</span>' + (nd < d ? ' · ' + daysAr(nd) + ' تكفيك كبداية' : '') : '');
-    }).join('') + '</div>' +
-      '<button class="ob-cm' + (cardio ? ' on' : '') + '" data-act="obCardio" aria-pressed="' + cardio + '">' + ic(cardio ? 'square-check-filled' : 'square') + '<span><b>أتمرن كارديو بس</b><span class="vt-l">مشي، جري، دراجة، سباحة… بدون حديد</span></span></button>';
+    }).join('') + '</div>'; // v4 §١: مربع «أتمرن كارديو بس» انشال
   } else if (key === 'tools') {
     body = '<h1 class="ob-h">وش الأدوات المتوفرة عندك؟</h1><p class="vt-l">اختر كل اللي في ناديك. والرقم جنب الأداة يعني الأولوية: نبني تمارينك على الأداة رقم 1 أول.</p>' +
       '<div class="ob-tools">' + OB_TOOLS.map(function (t) {
@@ -4557,7 +4604,7 @@ SC.notify = function () {
     '<div class="sec-h"><h3>جسمي</h3></div><div class="card sws">' + sw('weigh', 'تذكير الوزن الأسبوعي') +
     (n.weigh ? '<div class="swrow"><span class="grow">اليوم</span><select data-pref="weighDay">' + WD.map(function (d, i) { return '<option value="' + i + '"' + (i === +n.weighDay ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></div>' +
       '<div class="swrow"><span class="grow">الساعة</span>' + hourSel('weighHour') + '</div>' : '') + '</div>' +
-    '<div class="sec-h"><h3>الأصدقاء</h3></div><div class="card sws">' + sw('friends', 'نشاط أصدقائك', 'تمرّن أو كسر رقم قياسي، وطلبات الصداقة') + '</div>' +
+    (HIDE.friends ? '' : '<div class="sec-h"><h3>الأصدقاء</h3></div><div class="card sws">' + sw('friends', 'نشاط أصدقائك', 'تمرّن أو كسر رقم قياسي، وطلبات الصداقة') + '</div>')+
     (adm ? '<div class="sec-h"><h3>للأدمن</h3></div><div class="card sws">' + sw('aNew', 'تسجيل جديد ينتظر موافقتك') + sw('aFb', 'ملاحظة جديدة من مستخدم') + sw('aDel', 'طلب حذف حساب') + '</div>' : '');
 };
 
@@ -4593,8 +4640,9 @@ SC.friends = function () {
 SC.more = function () {
   var u = S.boot.user;
   var items = [['coach', 'message-chatbot', 'كوتش نِدّ'], ['gym', 'building-community', 'ناديك'], ['devices', 'device-watch', 'الأجهزة الصحية'], ['appearance', 'palette', 'المظهر'], ['ramadan', 'moon', 'وضع رمضان'], ['history', 'history', 'سجل التمارين'], ['library', 'books', 'مكتبة التمارين'],
-    ['me', 'heart-rate-monitor', 'جسمي: الوزن والتغذية'], ['friends', 'users', 'الأصدقاء'], ['notify', 'bell', 'التنبيهات'], ['feedback', 'message-2', 'أرسل ملاحظاتك'], ['account', 'user-cog', 'الحساب والأمان'], ['privacy', 'shield-check', 'الخصوصية والشروط']];
+    ['me', 'heart-rate-monitor', 'جسمي: الوزن والتغذية'], ['friends', 'users', 'الأصدقاء'], ['notify', 'bell', 'التنبيهات'], ['feedback', 'message-2', 'أرسل ملاحظاتك'], ['account', 'user-cog', 'الحساب والأمان'], ['privacy', 'shield-check', 'الخصوصية والشروط والاسترجاع']];
   if (!RAMADAN_UI) items = items.filter(function (x) { return x[0] !== 'ramadan'; });
+  items = items.filter(function (x) { return !(HIDE[x[0]] && !(x[0] === 'devices' && u.role === 'admin')); }); // v4 §١
   if (u.role === 'admin') items.push(['admin', 'shield-lock', 'لوحة الأدمن']);
   return '<h1 class="pg-h">حسابي</h1>' +
     '<button class="profile" data-act="go" data-to="account"><div class="avatar">' + esc(initials(u.name)) + '</div><div class="grow"><div class="b">' + esc(u.name) + '</div><div class="xs mut en" style="text-align:right">' + (u.username ? '@' + esc(u.username) + ' · ' : '') + esc(u.phone) + '</div></div>' + ic('chevron-left', 'mut') + '</button>' +
@@ -4758,7 +4806,8 @@ var ACT = {
       go(needsOnboard() ? 'onboard' : 'home', {}, { root: true });
       if (S.queue.length) flushQueue().catch(function () {});
     }).catch(function (e) {
-      if (['PENDING', 'EXPIRED', 'SUSPENDED'].indexOf(e.code) >= 0) go('blocked', { code: e.code }, { root: true });
+      if (e.code === 'UNVERIFIED') go('verify', { login: phone }, { root: true });
+      else if (['PENDING', 'EXPIRED', 'SUSPENDED'].indexOf(e.code) >= 0) go('blocked', { code: e.code }, { root: true });
       else toast(e.message);
     });
   },
@@ -4767,7 +4816,19 @@ var ACT = {
     if (!$('rconsent').checked) return toast('لازم توافق على حفظ البيانات');
     call('register', {
       name: val('rname'), username: val('ruser'), phone: val('rphone'), email: val('remail'), password: $('rpw').value, consent: true
-    }).then(function () { go('blocked', { code: 'PENDING' }, { root: true }); }).catch(function (e) { toast(e.message); });
+    }).then(function (r) {
+      // v4 (A2): ما فيه «قيد المراجعة». يأكد إيميله ويدخل على طول
+      if (r && r.token) return enterWith(r);
+      go('verify', { login: r.login || val('ruser'), email: r.email || '' }, { root: true });
+    }).catch(function (e) { toast(e.message); });
+  },
+  verifyGo: function () {
+    var c = val('vcode').replace(/[^0-9٠-٩]/g, '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    if (c.length < 4) return toast('اكتب الرمز اللي وصلك');
+    call('verifyEmail', { login: S.params.login, code: c }).then(enterWith).catch(function (e) { toast(e.message); });
+  },
+  verifyResend: function () {
+    call('resendVerify', { login: S.params.login }).then(function (r) { toast('أرسلنا رمز جديد' + (r && r.email ? ' على ' + r.email : '')); }).catch(function (e) { toast(e.message); });
   },
   forgot1: function () {
     var phone = $('fphone') ? val('fphone') : S.params.phone;
@@ -4781,7 +4842,7 @@ var ACT = {
       toast('تم تغيير كلمة المرور، سجّل دخولك'); go('login', {}, { root: true });
     }).catch(function (e) { toast(e.message); });
   },
-  privacySheet: function () { openSheet('<h2>سياسة الخصوصية والشروط</h2>' + privacyHtml() + '<button class="btn" data-act="closeSheet">تمام</button>'); },
+  privacySheet: function () { openSheet(privacyHtml() + '<button class="btn" data-act="closeSheet">تمام</button>'); },
   logoutAsk: function () {
     var n = S.queue.length;
     confirmSheet('تسجيل الخروج؟', n ? 'عندك ' + n + ' تعديل محفوظ على جوالك لسا ما انرسل، وبينحذف لو طلعت الحين. اتصل بالنت أول عشان ينرسل.' : 'بياناتك محفوظة، وتقدر ترجع تدخل بأي وقت.', 'تسجيل الخروج', 'logout', '', true);

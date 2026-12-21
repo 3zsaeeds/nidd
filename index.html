@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '33f6c2dd';</script>
-  <script src="/config.js?v=33f6c2dd"></script>
+  <script>window.NIDD_V = 'dfdd4678';</script>
+  <script src="/config.js?v=dfdd4678"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -5019,7 +5019,7 @@ SC.admin = function () {
     '<div class="card"><div class="row between"><div><div class="sm mut">المستخدمين</div><div class="big2 en">' + members.length + '</div></div>' +
     '<div style="text-align:left"><div class="sm mut">نشطين آخر 7 أيام</div><div class="big2 en" style="color:var(--ok)">' + act7 + '</div></div></div>' +
     '<div class="bar"><i style="width:' + (members.length ? act7 / members.length * 100 : 0) + '%"></i></div></div>' +
-    payAdminCard() + legacyAdminCard() + photoAdminCard() +
+    payAdminCard() + photoAdminCard() +
     (nDel ? '<div class="note" style="color:var(--bad-tx);border-color:var(--bad-bd);background:var(--bad-bg)">' + ic('trash') + '<span>' + nDel + ' طلب حذف حساب</span><button class="chip" data-act="adminF" data-v="del">عرض</button></div>' : '') +
     (HOSTED ? '<details class="card"><summary class="b">' + ic('speakerphone') + ' رسالة لكل المستخدمين</summary><div class="stack" style="margin-top:12px">' +
       '<input id="bcT" maxlength="60" placeholder="العنوان (مثال: تحديث جديد 🎉)">' +
@@ -5032,7 +5032,10 @@ SC.admin = function () {
     '<div class="col">' + (list.length ? list.map(function (u) {
       var s = ST[u.state] || ['', 'var(--fg)'], acts = '';
       if (u.role !== 'admin') {
-        acts += '<button class="btn sm" data-act="planSheetA" data-id="' + u.id + '" data-name="' + esc(u.name) + '">' + ic('crown') + ' الباقة</button>'; // v4
+        // v4 (8:40 م): الحساب القديم: مفتاح «مؤسس» وزر «الباقة» في بطاقته مثل باقي الخيارات
+        if (u.legacy) acts += '<button class="lg-sw' + (u.plan && u.plan.founder ? ' on' : '') + '" role="switch" aria-checked="' + !!(u.plan && u.plan.founder) + '" data-act="lgFounder" data-id="' + u.id + '" data-v="' + (u.plan && u.plan.founder ? 0 : 1) + '"><span>مؤسس</span><i></i></button>' +
+          '<button class="btn sm" data-act="lgPlan" data-id="' + u.id + '" data-name="' + esc(u.name) + '">' + ic('crown') + ' الباقة</button>';
+        else acts += '<button class="btn sm" data-act="planSheetA" data-id="' + u.id + '" data-name="' + esc(u.name) + '">' + ic('crown') + ' الباقة</button>'; // v4
         if (u.state === 'active' || u.state === 'expired') acts += '<button class="btn sm dark" data-act="adminSuspend" data-id="' + u.id + '">إيقاف</button>';
         if (u.state === 'suspended') acts += '<button class="btn sm" data-act="adminActivate" data-id="' + u.id + '">تفعيل</button>';
         acts += '<button class="btn sm dark" data-act="adminReset" data-id="' + u.id + '">' + ic('key') + ' كلمة مؤقتة</button>';

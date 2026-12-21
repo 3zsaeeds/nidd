@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '0dfb7af0';</script>
-  <script src="/config.js?v=0dfb7af0"></script>
+  <script>window.NIDD_V = 'a969d356';</script>
+  <script src="/config.js?v=a969d356"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -3662,7 +3662,7 @@ function todayCard(h) {
     if (!h.isNew && c.hint && !c.done) {
       // v4: «أول تمرين: …» و«آخر مرة 40 × 10 · جرّب 42.5 ↑»
       var hx = c.hint, lr = (lastSets(hx.exId).filter(function (q) { return !q.wu && +q.w === +hx.last; }).pop() || {}).r, ph = (exOf(hx.exId).equip === 'dumbbell') ? ' لكل يد' : '';
-      hb = '<div class="tc-first"><div>أول تمرين: <span class="en">' + esc(hx.name) + '</span></div><b>آخر مرة <bdi>' + fw(hx.last) + (lr ? ' × ' + lr : '') + '</bdi>' + ph + ' · ' +
+      hb = '<div class="tc-first"><div>أول تمرين: <span class="en">' + esc(hx.name) + '</span></div><b>آخر مرة <bdi dir="ltr">' + fw(hx.last) + (lr ? ' × ' + lr : '') + '</bdi>' + ph + ' · ' +
         (hx.mode === 'up' ? 'جرّب <bdi>' + fw(hx.w) + '</bdi> ' + ic('arrow-up') : hx.mode === 'down' ? 'خفّف لـ <bdi>' + fw(hx.w) + '</bdi> ' + ic('arrow-down') : hx.mode === 'reps' ? 'زد عدّاتك' : 'كرّر نفس الوزن') + '</b></div>';
     } else if (hint && !c.done) hb = '<div class="tc-hint">' + hint + '</div>';
     return '<section class="tcard train"><span class="tc-big en" aria-hidden="true">' + esc(big) + '</span><div class="tc-head"><div><div class="tc-sub">' + (h.isNew ? 'أول تمرين لك · ' + WD[lnow().getDay()] : dayLbl) + '</div>' +

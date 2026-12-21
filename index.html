@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '93c03507';</script>
-  <script src="/config.js?v=93c03507"></script>
+  <script>window.NIDD_V = '368e1997';</script>
+  <script src="/config.js?v=368e1997"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1107,7 +1107,7 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .sp-k{display:flex;gap:8px;align-items:center;border:1px solid var(--bd2);border-radius:16px;padding:12px;margin:12px 0}.sp-k .ti{color:var(--warn);font-size:20px}
 
 /* v4 الخطوة 8: الجلسة ونهايتها */
-.ss-auto{text-align:center;color:var(--mut);font-size:14px;padding:14px 0}
+.ss-auto{appearance:none;border:0;background:none;width:100%;text-align:center;color:var(--mut);font:inherit;font-size:14px;padding:14px 0;display:flex;align-items:center;justify-content:center;gap:4px}
 .ss-add .v-chip.sq{min-width:46px;justify-content:center}
 .v-done{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
 .dn-ok{width:96px;height:96px;border-radius:50%;margin:8px auto 0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#3FE0AE,#14946E);color:#fff;font-size:52px}
@@ -4846,7 +4846,7 @@ SC.session = function () {
     '<div class="ss-foot">' + restCard() +
     (nx && workDone(it) ? '<div class="ss-next"><div><span class="vt-l">التالي</span><b class="en ell">' + esc(nx.name) + '</b></div>' + (nxl && nxl.length ? '<span class="vt-l">آخر مرة ' + fw(nxl[0].w) + ' كجم</span>' : '') + '</div>' : '') +
     (isLast ? '<button class="v-btn" data-act="' + (doneAll(it) ? 'finish' : 'endPrompt') + '">' + ic('flag') + ' إنهاء التمرين</button>' :
-      (workDone(it) ? '<button class="v-btn" data-act="nextEx">التمرين التالي ' + ic('arrow-left') + '</button>' : '<div class="ss-auto">بعد آخر مجموعة ننقلك لـ <span class="en">' + esc(nx.name) + '</span></div>')) +
+      (workDone(it) ? '<button class="v-btn" data-act="nextEx">التمرين التالي ' + ic('arrow-left') + '</button>' : (d.fast ? '<button class="v-btn2" data-act="nextEx">التمرين التالي ' + ic('arrow-left') + '</button>' : '<button class="ss-auto" data-act="nextEx">بعد آخر مجموعة ننقلك لـ <span class="en">' + esc(nx.name) + '</span> ' + ic('chevron-left') + '</button>'))) +
     '</div></div>';
 };
 
@@ -4988,6 +4988,7 @@ SC.confirm = function () {
   var modified = d.dayId && JSON.stringify(now) !== JSON.stringify(d.orig || []);
   var tipTxt = function (t) { return '<div class="cf-tip"><span class="en b">' + esc(t.name) + ':</span> ' + esc(t.text) + '</div>'; };
   return '<div class="v-conf"><header><div class="vt-l">أكّد جلستك</div><h1>أحسنت، خلّصت <span class="en">' + esc(d.dayName) + '</span></h1></header>' +
+    (c.est ? '<div class="note">' + ic('clock') + '<span>سجّلتها بعد التمرين؟ حطينا مدة تقديرية (' + c.dur + ' د). عدّلها لو تعرف المدة.</span></div>' : '') +
     '<div class="v-tiles t3"><div class="v-tile"><span class="vt-l">المدة</span><b>' + c.dur + ' د</b><button class="lnk" data-act="confDur">عدّل</button></div>' +
     '<div class="v-tile"><span class="vt-l">رفعت</span><b>' + fmtN(x.vol) + '</b><span class="vt-l">كجم</span></div>' +
     '<div class="v-tile"><span class="vt-l">حرقت</span><b>' + (x.kcal ? '≈ ' + fmtN(x.kcal) : '—') + '</b><span class="vt-l">سعرة</span></div></div>' +
@@ -6103,6 +6104,7 @@ var ACT = {
     });
     saveDraft(); render(); setTimeout(fitRest, 0);
   },
+  fastToggle: function () { var d = S.draft; d.fast = d.fast ? 0 : 1; d.quick = 0; if (d.fast) d.restEnd = null; saveDraft(); closeSheet(); render(); },
   doneOk: function () { S.done = null; go('home', {}, { root: true }); },
   doneShare: function () {
     var x = S.done; if (!x) return;
@@ -6115,6 +6117,7 @@ var ACT = {
     openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:18px">المجموعات</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
       '<button class="list-item" data-act="addWu">' + ic('flame') + '<span class="grow">+ مجموعة إحماء</span></button>' +
       (it.rows.length > 1 ? '<button class="list-item" data-act="delRow">' + ic('minus') + '<span class="grow">احذف آخر مجموعة</span></button>' : '') +
+      '<button class="list-item" data-act="fastToggle">' + ic('clock-pause') + '<span class="grow">' + (S.draft.fast ? 'رجّع مؤقت الراحة' : 'أسجّل بعد ما خلّصت (بدون مؤقت راحة)') + '</span></button>' +
       '<button class="list-item" data-act="rdOpen">' + ic('zzz') + '<span class="grow">' + (r && f < 1 ? 'خففنا أوزان اليوم ' + Math.round((1 - f) * 100) + '%' : 'يومك ضعيف؟ خفّف أوزان اليوم') + '</span></button></div>');
   },
   exMore: function (el) {
@@ -6142,10 +6145,13 @@ var ACT = {
         '<button class="v-btn" data-act="logRowSure" data-row="' + i + '">إيه، سجّلها</button><button class="v-btn2" data-act="logRowFix" data-row="' + i + '">عدّل</button></div>');
     }
     r.w = r2(w); r.r = Math.round(rr); r.done = true;
-    var isLastEx = d.cur >= d.items.length - 1, allDone = doneAll(it);
-    // v3.3 (U5): آخر ✓ في آخر تمرين يفتح شاشة التأكيد مباشرة
-    if (!r.wu && allDone && isLastEx) { saveDraft(); return ACT.finish(); }
-    if (!r.wu) { d.restTotal = +it.target.rest || +S.boot.settings.restSec || 90; d.restEnd = Date.now() + d.restTotal * 1000; }
+    // v4: يسجّل بسرعة (بعد ما خلّص تمرينه، مثلاً في الليل): ✓ ورا ✓ قبل ما تخلص الراحة مرتين = نوقف مؤقت الراحة والنقل التلقائي
+    if (!r.wu && !d.fast) {
+      if (d.restEnd && d.restEnd - Date.now() > 20000) d.quick = (d.quick || 0) + 1; else d.quick = 0;
+      if (d.quick >= 2) { d.fast = 1; d.restEnd = null; setTimeout(function () { toast('تسجّل بعد التمرين؟ وقفنا مؤقت الراحة، سجّل براحتك'); }, 300); }
+    }
+    // v4: آخر ✓ في آخر تمرين ما يقفل الجلسة على طول، عشان لو بيزيد مجموعة. «إنهاء التمرين» تحت
+    if (!r.wu && !d.fast) { d.restTotal = +it.target.rest || +S.boot.settings.restSec || 90; d.restEnd = Date.now() + d.restTotal * 1000; }
     saveDraft(); render(); setTimeout(fitRest, 0);
     if (!r.wu) schedRest();
     if (!d.forgotAt || Date.now() - d.forgotAt > 20 * 60000) schedForgot();
@@ -6188,7 +6194,10 @@ var ACT = {
       var sg = sugFor(it);
       miss[i] = sg.some(function (x) { return !x; }) ? { none: true } : { ok: false, rows: it.rows.map(function (r, k) { return { w: String(sg[k].w), r: String(sg[k].r), wu: !!r.wu }; }) };
     });
-    d.confirm = { rating: 0, dur: Math.max(1, Math.round((Date.now() - d.startedAt) / 60000)), saveProg: false, allTips: false, miss: miss, showMiss: false };
+    var el = Math.max(1, Math.round((Date.now() - d.startedAt) / 60000)), nSets = d.items.reduce(function (a, it) { return a + it.rows.filter(function (r) { return r.done && !r.wu; }).length; }, 0);
+    // v4: لو سجّل بعد ما خلّص (المدة أقل بكثير من المجموعات) نحط مدة تقديرية ونقول له يعدّلها
+    var est = Math.max(10, Math.round(nSets * 2.7)), late = d.fast || (nSets >= 4 && el < nSets * 1.2);
+    d.confirm = { rating: 0, dur: late ? est : el, est: late ? 1 : 0, saveProg: false, allTips: false, miss: miss, showMiss: false };
     saveDraft(); closeSheet(); go('confirm', {}, { root: true });
   },
   confMissShow: function () { var c = S.draft.confirm; c.showMiss = !c.showMiss; saveDraft(); render(); },
@@ -6744,7 +6753,7 @@ setInterval(function () {
 /** v3.3 (U4): بعد آخر ✓ في التمرين وانتهاء الراحة، ننقله للتمرين الجاي لحاله */
 function autoNext() {
   var d = S.draft, it = d && d.items[d.cur];
-  if (!it || !doneAll(it) || d.cur >= d.items.length - 1 || S.route !== 'session' || S.params.view === 'list') return false;
+  if (!it || !workDone(it) || d.fast || d.cur >= d.items.length - 1 || S.route !== 'session' || S.params.view === 'list') return false;
   d.cur++; d.restEnd = null; saveDraft(); S.sw = null; render(); window.scrollTo(0, 0); return true;
 }
 /** v3.3 (U1): الجاهزية المختارة اليوم من بطاقة اليوم */

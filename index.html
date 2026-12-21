@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'ac932d83';</script>
-  <script src="/config.js?v=ac932d83"></script>
+  <script>window.NIDD_V = 'd0e792a1';</script>
+  <script src="/config.js?v=d0e792a1"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1170,6 +1170,7 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .sp-warn .ti{font-size:20px;flex:none}
 .fx-top .grow,.sp-rb .grow,.fx-rb{display:flex;flex-direction:column;gap:3px}
 .sp-r .sw{appearance:none;border:0;padding:0;cursor:pointer}
+.co-m.a{position:relative}.co-dn{appearance:none;display:flex;margin-top:6px;margin-inline-start:auto;background:none;border:0;color:var(--mut);font-size:17px;padding:2px;cursor:pointer;opacity:.7}.co-dn.on{color:var(--bad);opacity:1}
 button.lnk{appearance:none;background:none;border:0;color:var(--acc-tx,var(--acc));font:inherit;padding:0;cursor:pointer;text-decoration:underline}
 </style>
 
@@ -3403,33 +3404,38 @@ function watchCard() {
 }
 function hAppName() { return devOS() === 'android' ? 'هيلث كونكت' : 'صحتي'; }
 /* ===================== v3.5: الكوتش الذكي ===================== */
-var COACH_SUG = ['ما قدرت أزيد على البنش من أسبوعين', 'وزني واقف من 3 أسابيع', 'كم أحتاج بروتين؟', 'نمت قليل، أتمرن اليوم؟'];
+var COACH_SUG = ['قوتي نازلة، هل أخسر عضل؟', 'وزني واقف من 3 أسابيع', 'ليش نزل تقييمي في البطاقة؟', 'وش أسوي إذا الجهاز مشغول؟'];
 function aiOk() { return !!((S.boot.settings || {}).aiOk); }
 /** البيانات اللي تنحسب على الجوال وتروح مع السؤال (بدون إيميل ولا جوال) */
 function coachCtx(exId) {
   var ws = Calc.weekStart(ymd()), c = { muscles: {} };
   try { Calc.muscleVol(S.boot, ws, Calc.addDays(ws, 6)).forEach(function (x) { if (x.n) c.muscles[MUS[x.m] || x.m] = Math.round(x.n); }); } catch (e) {}
   try { var h = Calc.home(S.boot, ymd()), cd = h.card || {}; c.todayDay = cd.type === 'train' ? cd.dayName || cd.name || 'تمرين' : cd.type === 'full-rest' ? 'راحة كاملة' : cd.type === 'active-rest' ? 'راحة نشطة' : cd.type || ''; var k = h.food; if (k) c.targets = { kcal: k.kcal, protein: k.protein, carbs: k.carbs, fat: k.fat, style: k.style }; } catch (e) {}
-  var m = hLinked() && hModel(); if (m) c.watch = { sleepMin: m.sleep, rhr: m.rhr, rhrAvg7: Math.round(m.aRhr), hrv: m.hrv };
-  var adh = LS.get('adh', {}) || {}, n = 0, y = 0; Object.keys(adh).forEach(function (d) { if (daysBetween(d, ymd()) < 7) { n++; if (adh[d] === 'yes') y++; } }); if (n) c.adh = y + ' أيام من 7';
+  // v4: بدون بيانات الساعة. «مشيت على جدولي» آخر 14 يوم، وأكل اليوم، والبطاقة، والجهد
+  var adh = (S.boot.settings || {}).adh || {}, a = { yes: 0, almost: 0, no: 0, none: 0 };
+  for (var i = 0; i < 14; i++) { var dd = Calc.addDays(ymd(), -i), v = adh[dd]; if (i === 0 && !v) continue; a[v || 'none']++; }
+  c.adh = 'آخر 14 يوم: أيوه ' + a.yes + '، تقريباً ' + a.almost + '، لا ' + a.no + '، ما ضغط ' + a.none;
+  try { var fd = foodDay(ymd()), ate = ateOf(ymd()); if (fd) { var nx = nextMealOf(fd, ate); c.food = { kcal: fd.f.kcal, protein: fd.f.protein, meals: fd.meals.filter(function (m) { return m.pick; }).map(function (m) { return m.name + ': ' + m.pick.name + ' (' + m.pick.tot.k + ' سعرة، بروتين ' + m.pick.tot.p + ')' + (ate[m.key] ? ' ✓ أكلها' : ''); }), next: nx ? nx.name + ' الساعة ' + MEAL_HR[nx.key] : '' }; } } catch (e) {}
+  try { var cd2 = cardNow(); c.card = { rating: cd2.overall, tier: cd2.tierAr, month: cd2.s, prev: cd2.prev }; } catch (e) {}
+  try { var sv = 0; for (var j = 0; j < 7; j++) sv += strainParts(Calc.addDays(ymd(), -j)).v; c.strain = Math.round(sv / 7 * 10) / 10; } catch (e) {}
   if (exId) c.exId = exId;
   return c;
 }
 SC.coach = function () {
   if (!aiOk()) return topbar('كوتش نِدّ') + '<div class="card co-ok"><span class="dv-ic">' + ic('message-chatbot') + '</span><h2>كوتش نِدّ</h2>' +
-    '<p>الكوتش يقرأ أرقام تمرينك وجدول أكلك وساعتك عشان يرد عليك. موافق؟</p><p class="xs mut">ما يوصله إيميلك ولا جوالك. وتقدر تسحب موافقتك من «حسابي». <button class="lnk" data-act="go" data-to="privacy">الخصوصية</button></p>' +
+    '<p>الكوتش يقرأ أرقام تمرينك وجدول أكلك ومكملاتك عشان يرد عليك. موافق؟</p><p class="xs mut">ما يوصله إيميلك ولا جوالك. وتقدر تسحب موافقتك من «حسابي». <button class="lnk" data-act="go" data-to="privacy">الخصوصية</button></p>' +
     '<button class="v-btn" data-act="coachYes">موافق</button><button class="v-btn2" data-act="back">مو الحين</button></div>';
   var chat = LS.get('coachChat', []) || [];
   var wk = (S.boot.settings || {}).aiWeek;
   return topbar('كوتش نِدّ', { right: '<button class="icon-btn" data-act="coachWeek" aria-label="ملخص الأسبوع">' + ic('calendar-stats') + '</button>' }) +
     '<div class="co-list" id="coList">' + (chat.length ? '' : '<div class="co-m a">اسألني عن تمرينك أو أكلك. أرد من أرقامك.</div>') +
-    chat.map(function (m) { return '<div class="co-m ' + (m.r === 'a' ? 'a' : 'u') + '">' + esc(m.t).replace(/\n/g, '<br>') + '</div>'; }).join('') +
+    chat.map(function (m, i) { return '<div class="co-m ' + (m.r === 'a' ? 'a' : 'u') + '">' + esc(m.t).replace(/\n/g, '<br>') + (m.r === 'a' && !m.e ? '<button class="co-dn' + (m.dn ? ' on' : '') + '" data-act="coachDown" data-i="' + i + '" aria-label="الرد ما ضبط"' + (m.dn ? ' disabled' : '') + '>' + ic(m.dn ? 'thumb-down-filled' : 'thumb-down') + '</button>' : '') + '</div>'; }).join('') +
     (S.coachWait ? '<div class="co-m a wait"><i></i><i></i><i></i></div>' : '') + '</div>' +
     (chat.length ? '' : '<div class="chips co-sug">' + COACH_SUG.map(function (q) { return '<button class="chip" data-act="coachSug" data-q="' + esc(q) + '">' + q + '</button>'; }).join('') + '</div>') +
     '<div class="co-in"><textarea id="coQ" rows="1" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"></textarea><button class="co-send" data-act="coachSend" aria-label="أرسل"' + (S.coachWait ? ' disabled' : '') + '>' + ic('send') + '</button></div>';
 };
-function coachPush(r, t) { var c = LS.get('coachChat', []) || []; c.push({ r: r, t: t }); LS.set('coachChat', c.slice(-30)); }
-function coachErr(e) { return e && (e.code === 'AI_LIMIT' || e.code === 'PLAN') ? e.message : e && e.code === 'AI_CONSENT' ? e.message : 'الكوتش مشغول الحين، جرّب بعد شوي'; }
+function coachPush(r, t, e) { var c = LS.get('coachChat', []) || []; c.push(e ? { r: r, t: t, e: 1 } : { r: r, t: t }); LS.set('coachChat', c.slice(-30)); }
+function coachErr(e) { return e && (e.code === 'AI_LIMIT' || e.code === 'PLAN' || e.code === 'AI_STOP' || e.code === 'AI_CONSENT') ? e.message : 'الكوتش مشغول الحين، جرّب بعد شوي'; }
 
 /* ---------- صوّر الجهاز ---------- */
 /** v3.5: «صوّر الجهاز» مخفي لين نجرّبه، والأدمن يشوفه عشان يجمع الصور */
@@ -6224,13 +6230,19 @@ var ACT = {
     confirmSheet('تسحب موافقتك؟', 'الكوتش يوقف ويوقف ملخص الأسبوع. تقدر توافق من جديد وقت ما تبي.', 'اسحبها', 'coachNoGo', '', true);
   },
   coachNoGo: function () { closeSheet(); call('coachConsent', { ok: 0 }).then(function () { S.boot.settings.aiOk = ''; LS.set('coachChat', []); setBoot(S.boot); render(); toast('سحبنا الموافقة'); }).catch(function (e) { toast(e.message); }); },
+  coachDown: function (el) {
+    var c = LS.get('coachChat', []) || [], i = +el.dataset.i, m = c[i]; if (!m || m.dn) return;
+    var q = ''; for (var k = i - 1; k >= 0; k--) if (c[k].r === 'u') { q = c[k].t; break; }
+    m.dn = 1; LS.set('coachChat', c); render();
+    call('coachDown', { q: q, a: m.t }, { quiet: true }).then(function () { toast('وصلت، شكراً. بنراجع الرد'); }).catch(function () {});
+  },
   coachSug: function (el) { $('coQ').value = el.dataset.q; ACT.coachSend(); },
   coachSend: function () {
     var f = $('coQ'), q = f ? f.value.trim() : ''; if (!q || S.coachWait) return;
     var hist = (LS.get('coachChat', []) || []).slice(-6);
     coachPush('u', q); S.coachWait = 1; render(); var l = $('coList'); if (l) l.lastElementChild.scrollIntoView({ block: 'end' });
     call('coachAsk', { q: q, hist: hist, ctx: coachCtx() }, { quiet: true, timeout: 45000 }).then(function (r) { coachPush('a', r.a); })
-      .catch(function (e) { coachPush('a', coachErr(e)); })
+      .catch(function (e) { coachPush('a', coachErr(e), 1); })
       .then(function () { S.coachWait = 0; if (S.route === 'coach') { render(); var l2 = $('coList'); if (l2 && l2.lastElementChild) l2.lastElementChild.scrollIntoView({ block: 'end' }); } });
   },
   coachWeek: function () {

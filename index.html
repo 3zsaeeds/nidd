@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '90686672';</script>
-  <script src="/config.js?v=90686672"></script>
+  <script>window.NIDD_V = '122af9de';</script>
+  <script src="/config.js?v=122af9de"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2381,6 +2381,7 @@ function setBoot(b) {
   } else if (b.same && S.raw) {
     raw = S.raw;
     ['user', 'notif', 'config', 'serverDate', 'friends', 'libVer', 'etag'].forEach(function (k) { if (b[k] !== undefined) raw[k] = b[k]; });
+    raw.cut = b.cut; raw.nAll = b.nAll; // v4: تنمسح لو صار مشترك
   } else {
     raw = Object.assign({}, b); delete raw.library; delete raw.same;
     if (S.raw) ['myEx', 'friends', 'notes', 'templates'].forEach(function (k) { if (raw[k] === undefined && S.raw[k] !== undefined) raw[k] = S.raw[k]; });

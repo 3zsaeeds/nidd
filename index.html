@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '8128f23e';</script>
-  <script src="/config.js?v=8128f23e"></script>
+  <script>window.NIDD_V = '85f6dd93';</script>
+  <script src="/config.js?v=85f6dd93"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -995,6 +995,10 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .pbadge{appearance:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font:700 12.5px/1 inherit;font-family:inherit;border:1.5px solid #3A4157;background:rgba(255,255,255,.03);color:#AEB6C6;cursor:pointer;white-space:nowrap}
 .pbadge .pb-n{width:14px;height:13px}
 .pb-nidd{border-color:#2E6BC9;background:#0F2341;color:#7CC4FF}
+/* v4: أزرار الباقات في لوحة الأدمن بنفس لون شارة كل باقة */
+.btn.pl-pro{background:linear-gradient(100deg,#FF3B8D,#8B3DFF);color:#fff;border:0}
+.btn.pl-nidd{background:#0F2341;color:#7CC4FF;border:1.5px solid #2E6BC9}
+.btn.pl-free{background:rgba(255,255,255,.03);color:#AEB6C6;border:1.5px solid #3A4157}
 .pb-pro{border:0;background:linear-gradient(100deg,#FF3B8D,#8B3DFF);color:#fff;box-shadow:0 0 14px rgba(255,59,141,.35);position:relative;overflow:hidden}
 .pb-pro:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:pbShine 3.2s ease-in-out infinite}
 @keyframes pbShine{0%,60%{left:-60%}100%{left:130%}}
@@ -6518,10 +6522,10 @@ var ACT = {
     var m1 = (function () { var x = lnow(); x.setMonth(x.getMonth() + 1); return ymd(x); })();
     openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">باقة ' + esc(el.dataset.name) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
       '<p class="xs mut">يطبق على طول، وينحفظ في السجل.</p>' +
-      '<button class="btn" data-act="lgSet" data-id="' + id + '" data-plan="pro" data-u="forever">برو بدون انتهاء</button>' +
+      '<button class="btn pl-pro" data-act="lgSet" data-id="' + id + '" data-plan="pro" data-u="forever">برو بدون انتهاء</button>' +
       '<label class="xs mut" for="lgDate" style="margin-top:10px;display:block">لين تاريخ</label><input id="lgDate" type="date" dir="ltr" value="' + m1 + '" min="' + ymd() + '">' +
-      '<div class="row wrap" style="margin-top:8px"><button class="btn sm" data-act="lgSet" data-id="' + id + '" data-plan="pro">برو لين التاريخ</button><button class="btn sm" data-act="lgSet" data-id="' + id + '" data-plan="nidd">نِدّ لين التاريخ</button></div>' +
-      '<button class="btn dark" style="margin-top:10px" data-act="lgSet" data-id="' + id + '" data-plan="free">مجاني</button></div>');
+      '<div class="row wrap" style="margin-top:8px"><button class="btn sm pl-pro" data-act="lgSet" data-id="' + id + '" data-plan="pro">برو لين التاريخ</button><button class="btn sm pl-nidd" data-act="lgSet" data-id="' + id + '" data-plan="nidd">نِدّ لين التاريخ</button></div>' +
+      '<button class="btn pl-free" style="margin-top:10px" data-act="lgSet" data-id="' + id + '" data-plan="free">مجاني</button></div>');
   },
   lgSet: function (el) {
     var d = el.dataset, u = d.u || ($('lgDate') ? $('lgDate').value : '');

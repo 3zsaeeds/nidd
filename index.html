@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '75abc03f';</script>
-  <script src="/config.js?v=75abc03f"></script>
+  <script>window.NIDD_V = '2a074ebf';</script>
+  <script src="/config.js?v=2a074ebf"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2521,38 +2521,82 @@ var Card = (function () {
   function addD(d, n) { var t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
   function clamp(v) { return Math.max(30, Math.min(99, Math.round(v))); }
   function tierOf(o) { return o >= 90 ? ['special', 'الأسطورة', 'خاصة'] : o >= 75 ? ['gold', 'المنضبط', 'ذهبي'] : o >= 60 ? ['silver', 'الجاد', 'فضي'] : ['bronze', 'المبتدئ', 'برونزي']; }
-  /** الشهر = من أول الشهر لين اليوم. ramadan = true لو الشهر رمضان (من الإعدادات أو التقويم الهجري) */
-  function stats(b, today, month) {
-    var st = b.settings || {}, m = month || today.slice(0, 7), from = m + '-01', to = today.slice(0, 7) === m ? today : addD(m.slice(0, 7) === '' ? today : addD(m + '-28', 4).slice(0, 7) + '-01', -1);
+  function e1(w, r) { return r <= 1 ? w : w * (1 + r / 30); }
+  function monthEnd(m) { return addD(addD(m + '-28', 4).slice(0, 7) + '-01', -1); }
+  function nextM(m) { return addD(m + '-28', 4).slice(0, 7); }
+  /** v4: قوة تراكمية = أفضل أرقامه من البداية نسبة لوزن جسمه (الصدر، الظهر، الأرجل، الأكتاف)
+   *  النسبة: نص وزنه ≈ 50، وزنه ≈ 75، مرة ونص ≈ 90 */
+  var STR_G = { chest: 'chest', back: 'back', quads: 'legs', hamstrings: 'legs', glutes: 'legs', shoulders: 'shoulders' };
+  function ratioScore(r) { return r <= 0.5 ? 40 + 20 * r : r <= 1 ? 50 + 50 * (r - 0.5) : r <= 1.5 ? 75 + 30 * (r - 1) : 90 + 18 * (r - 1.5); }
+  function strengthOf(b, to) {
+    var lib = {}; (b.library || []).forEach(function (e) { lib[e.id] = e; });
+    var body = (b.body || []).filter(function (x) { return +x.weight > 0 && x.date <= to; });
+    var bw = body.length ? +body[body.length - 1].weight : +((b.settings || {}).weight || (b.user || {}).weight) || 75;
+    var best = {};
+    function put(ex, v) {
+      var e = lib[ex]; if (!e || e.type !== 'compound' || e.equip === 'bodyweight') return;
+      var g = STR_G[e.muscle]; if (!g || !(v > 0)) return;
+      if (e.equip === 'dumbbell') v *= 2; // الدنبل: الوزن لكل يد
+      if (g === 'legs' && e.equip === 'machine') v *= 0.5; // الليق برس والهاك أسهل من السكوات
+      best[g] = Math.max(best[g] || 0, v);
+    }
+    var hist = b.hist || {};
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (h) { if (h[0] <= to) put(k, +h[2] || 0); }); });
+    Object.keys(b.prs || {}).forEach(function (k) { var p = b.prs[k]; if (p.wDate && p.wDate <= to) put(k, e1(+p.w || 0, +p.r || 1)); });
+    var gs = Object.keys(best);
+    if (!gs.length) return 40;
+    return clamp(gs.reduce(function (a, g) { return a + ratioScore(best[g] / bw); }, 0) / gs.length);
+  }
+  /** أداء الشهر (من أول الشهر لين to): 5 أرقام كل واحد من 40 لـ 99، والجلسات */
+  function perf(b, m, to) {
+    var st = b.settings || {}, from = m + '-01';
     var days = Math.floor((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
     var ss = (b.sessions || []).filter(function (s) { return s.date >= from && s.date <= to; });
     var lift = ss.filter(function (s) { return s.dayId !== 'act'; });
     var plannedWk = Object.keys(st.schedule || {}).length || (st.mode === 'home' ? 3 : +st.days || 3);
     var planned = Math.max(1, Math.round(plannedWk * days / 7));
     var commit = clamp(40 + 59 * Math.min(1, lift.length / planned));
-    // قوة: الأرقام القياسية هذا الشهر
-    var prs = Object.keys(b.prs || {}).filter(function (k) { var p = b.prs[k]; return p.wDate && p.wDate >= from && p.wDate <= to; }).length;
-    var strength = clamp(55 + prs * 5 + Math.min(10, lift.length));
-    // تحمل: دقائق الكارديو مقابل الهدف
     var cmin = ss.reduce(function (a, s) { return a + (s.cardio || []).reduce(function (x, c) { return x + (+c.min || 0); }, 0); }, 0);
     var goalMin = (st.goal === 'fit' || st.goal === 'bulk' ? 150 : 250) * days / 7;
-    var endur = clamp(40 + 59 * Math.min(1, cmin / Math.max(1, goalMin)));
-    // أكل: «مشيت على جدولي» (أيوه = 1، تقريباً = نص، لا = 0)
+    var endur = clamp(40 + 59 * Math.min(2 * goalMin, cmin) / Math.max(1, goalMin)); // فوق ضعف الهدف ما ينحسب
     var adh = st.adh || {}, ad = Object.keys(adh).filter(function (d) { return d >= from && d <= to; });
-    var food = ad.length ? clamp(40 + 59 * ad.reduce(function (a, d) { return a + (adh[d] === 'yes' ? 1 : adh[d] === 'almost' ? 0.5 : 0); }, 0) / Math.max(ad.length, Math.min(days, 7))) : 40;
-    // تطور: التمارين اللي زاد فيها أعلى وزن أو عدّات عن الشهر الماضي
-    var hist = b.hist || {}, up = 0, n = 0, pm = addD(from, -1).slice(0, 7);
+    var food = clamp(40 + 59 * ad.reduce(function (a, d) { return a + (adh[d] === 'yes' ? 1 : adh[d] === 'almost' ? 0.5 : 0); }, 0) / days);
+    // تطور: التمارين اللي زاد فيها أفضل رقم (وزن أو عدّات) عن كل اللي قبل الشهر
+    var hist = b.hist || {}, up = 0, n = 0;
     Object.keys(hist).forEach(function (k) {
-      var cur = hist[k].filter(function (h) { return h[0] >= from && h[0] <= to; }), prev = hist[k].filter(function (h) { return h[0].slice(0, 7) === pm; });
+      var cur = hist[k].filter(function (h) { return h[0] >= from && h[0] <= to; }), prev = hist[k].filter(function (h) { return h[0] < from; });
       if (!cur.length || !prev.length) return; n++;
-      var bc = Math.max.apply(null, cur.map(function (h) { return h[2]; })), bp = Math.max.apply(null, prev.map(function (h) { return h[2]; }));
-      if (bc > bp) up++;
+      if (Math.max.apply(null, cur.map(function (h) { return +h[2] || 0; })) > Math.max.apply(null, prev.map(function (h) { return +h[2] || 0; }))) up++;
     });
-    var progress = clamp(n ? 45 + 54 * up / n : 50 + Math.min(20, lift.length * 2));
-    var overall = Math.round((strength + commit + endur + food + progress) / 5);
-    var t = tierOf(overall);
-    return { month: m, monthAr: MONTHS[+m.slice(5, 7) - 1], year: m.slice(0, 4), overall: overall, tier: t[0], title: t[1], tierAr: t[2],
-      s: { strength: strength, commit: commit, endur: endur, food: food, progress: progress, sessions: lift.length }, prs: prs, cmin: cmin, adhN: ad.length, planned: planned };
+    var progress = clamp(45 + 54 * (n ? up / n : 0));
+    var strength = strengthOf(b, to);
+    var prs = Object.keys(b.prs || {}).filter(function (k) { var p = b.prs[k]; return p.wDate && p.wDate >= from && p.wDate <= to; }).length;
+    return { s: { strength: strength, commit: commit, endur: endur, food: food, progress: progress, sessions: lift.length },
+      perf: Math.round((strength + commit + endur + food + progress) / 5), prs: prs, cmin: cmin, adhN: ad.length, planned: planned };
+  }
+  /** التقييم الجديد: أعلى من الأداء → +15% من الفرق، أقل → −10% */
+  function step(R, P) { return clamp(P > R ? R + 0.15 * (P - R) : R - 0.10 * (R - P)); }
+  var LVL_BASE = { beginner: 40, intermediate: 55, advanced: 65 };
+  /** تقييم كل شهر مكتمل قبل m (المحفوظ في cardR أو المحسوب) */
+  function ratingBefore(b, m) {
+    var st = b.settings || {}, saved = st.cardR || {}, R = LVL_BASE[st.level] || 40;
+    var start = String((b.user || {}).createdAt || '').slice(0, 7);
+    var firstS = (b.sessions || []).reduce(function (a, s) { return !a || s.date < a ? s.date : a; }, '').slice(0, 7);
+    if (!start || (firstS && firstS < start)) start = firstS;
+    var ks = Object.keys(saved).sort(); if (ks.length && (!start || ks[0] < start)) start = ks[0];
+    if (!start || start >= m) return { R: R, done: {} };
+    var done = {}, mo = start, guard = 0;
+    while (mo < m && guard++ < 60) { R = saved[mo] != null ? +saved[mo] : step(R, perf(b, mo, monthEnd(mo)).perf); done[mo] = R; mo = nextM(mo); }
+    return { R: R, done: done };
+  }
+  /** بطاقة الشهر m (الحالي: لين اليوم). overall = التقييم التراكمي، والأرقام الستة = أداء الشهر */
+  function stats(b, today, month) {
+    var m = month || today.slice(0, 7), to = today.slice(0, 7) === m ? today : monthEnd(m);
+    var pre = ratingBefore(b, m), p = perf(b, m, to), overall = step(pre.R, p.perf);
+    var t = tierOf(overall), nx = overall < 60 ? [60, 'الفضي'] : overall < 75 ? [75, 'الذهبي'] : overall < 90 ? [90, 'الأسطورة'] : null;
+    return { month: m, monthAr: MONTHS[+m.slice(5, 7) - 1], year: m.slice(0, 4), overall: overall, prev: pre.R, delta: overall - pre.R, perf: p.perf, done: pre.done,
+      tier: t[0], title: t[1], tierAr: t[2], next: nx ? { left: nx[0] - overall, name: nx[1] } : null,
+      s: p.s, prs: p.prs, cmin: p.cmin, adhN: p.adhN, planned: p.planned };
   }
   /** «وش يرفع تقييمي؟»: أقرب خطوة لكل رقم، مرتبة من الأسهل */
   function tips(c) {
@@ -2564,7 +2608,7 @@ var Card = (function () {
     if (c.s.progress < 90) out.push({ k: 'progress', gain: 6, t: 'زد وزن أو عدّة على تمارينك الأساسية', why: 'نقارن بأفضل أرقامك الشهر الماضي' });
     return out.sort(function (a, b) { return b.gain - a.gain; });
   }
-  return { stats: stats, tips: tips, tierOf: tierOf, MONTHS: MONTHS };
+  return { stats: stats, tips: tips, tierOf: tierOf, MONTHS: MONTHS, step: step, perf: perf, strengthOf: strengthOf, ratioScore: ratioScore };
 })();
 
 if (typeof module !== 'undefined') module.exports.Card = Card;
@@ -3549,10 +3593,16 @@ function adhCard() {
 /* ===================== v3.5: بطاقة نِدّ ===================== */
 var CARD_STATS = [['strength', 'قوة', 'barbell'], ['commit', 'التزام', 'calendar-check'], ['endur', 'تحمل', 'heartbeat'], ['food', 'أكل', 'salad'], ['progress', 'تطور', 'trending-up'], ['sessions', 'جلسات', 'flame']];
 function ramadanNow() { try { var p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', year: 'numeric' }).formatToParts(new Date()); var m = +(p.filter(function (x) { return x.type === 'month'; })[0] || {}).value, y = (p.filter(function (x) { return x.type === 'year'; })[0] || {}).value; return m === 9 ? String(y).replace(/\D/g, '') : ''; } catch (e) { return ''; } }
+/** v4: رابط التطبيق في مكان واحد. إذا تغيّر الدومين: نغيّر الرابط ونعيد توليد APP_QR (مصفوفة كود QR للرابط) */
+var APP_URL = 'https://nidd-app.pages.dev';
+var APP_QR = '25:fef2bfc159106e8b4bb75cc5dba532ec13a507faaafe01a000b72a25964c489ebf18073ad9c966feb96a9fc5b8192d33e6711e7cff807f457fa12af053313ba60fcdd7a37eea57ad045894fe8f3f8';
 function cardNow() {
-  var t = ymd(), c = Card.stats(S.boot, t), pe = Calc.addDays(t.slice(0, 7) + '-01', -1), prev = Card.stats(S.boot, pe);
-  c.delta = (S.boot.sessions || []).some(function (s) { return s.date.slice(0, 7) === pe.slice(0, 7); }) ? c.overall - prev.overall : null;
-  c.prevTier = prev.tier; c.ram = ramadanNow();
+  var t = ymd(), c = Card.stats(S.boot, t);
+  c.prevTier = Card.tierOf(c.prev)[0]; c.ram = ramadanNow();
+  // v4: تقييم الشهور اللي خلصت ينحفظ في الشيت، والحساب الجديد يبدأ منه
+  var saved = (S.boot.settings || {}).cardR || {}, add = {}, any = 0;
+  Object.keys(c.done || {}).forEach(function (m) { if (saved[m] == null) { add[m] = c.done[m]; any = 1; } });
+  if (any && !S._cardR) { S._cardR = 1; var all = Object.assign({}, saved, add); S.boot.settings.cardR = all; saveSettingsLocal({ cardR: all }); }
   return c;
 }
 function cardHtml(c, face) {
@@ -3560,7 +3610,7 @@ function cardHtml(c, face) {
   return '<div class="nc ' + cls + (face ? ' back' : '') + '" id="ncard"><div class="nc-in">' +
     '<div class="nc-f nc-front"><span class="nc-shine"></span><div class="nc-top">' +
     '<div class="nc-r"><b class="nc-o" data-n="' + c.overall + '">' + c.overall + '</b><span class="nc-t">' + c.title + '</span><i class="nc-line"></i><span class="nc-logo">' + logo(46) + '</span>' +
-    (c.delta != null && c.delta !== 0 ? '<span class="nc-d"><bdi dir="ltr">' + (c.delta > 0 ? '+' : '−') + Math.abs(c.delta) + '</bdi></span>' : '') + '</div>' +
+    (c.delta ? '<span class="nc-d ' + (c.delta > 0 ? 'up' : 'dn') + '" style="font-size:' + (13 + Math.min(10, Math.abs(c.delta)) * 1.3) + 'px"><bdi dir="ltr">' + (c.delta > 0 ? '+' : '−') + Math.abs(c.delta) + '</bdi></span>' : '') + '</div>' +
     '<div class="nc-av"><span>' + esc(nm.slice(0, 1)) + '</span></div></div>' +
     '<div class="nc-m">' + (c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year) + '</div><div class="nc-n">' + esc(nm) + '</div><i class="nc-line w"></i>' +
     '<div class="nc-s">' + CARD_STATS.map(function (x) { return '<div><b>' + c.s[x[0]] + '</b><span>' + ic(x[2]) + x[1] + '</span></div>'; }).join('') + '</div></div>' +
@@ -3569,9 +3619,10 @@ function cardHtml(c, face) {
 SC.card = function () {
   var c = cardNow(), key = 'cardSeen_' + c.month, seen = LS.get(key, 0);
   var tip = Card.tips(c)[0];
-  return '<div class="nc-page ' + (c.ram ? 'ramadan' : c.tier) + '"><div class="nc-head"><button class="icon-btn" data-act="back" aria-label="رجوع">' + ic('arrow-right') + '</button><div class="grow"><h2>بطاقتك' + (c.prevTier && c.prevTier !== c.tier && c.delta != null ? ' الجديدة' : '') + '</h2>' +
+  return '<div class="nc-page ' + (c.ram ? 'ramadan' : c.tier) + '"><div class="nc-head"><button class="icon-btn" data-act="back" aria-label="رجوع">' + ic('arrow-right') + '</button><div class="grow"><h2>بطاقتك' + (c.prevTier !== c.tier ? ' الجديدة' : '') + '</h2>' +
     '<span class="nc-sub">' + (c.ram ? 'نسخة رمضان' : 'صرت ' + c.tierAr + ' هذا الشهر') + '</span></div><span class="vt-l">' + c.monthAr + '</span></div>' +
     '<div class="nc-stage">' + cardHtml(c, !seen) + '</div>' +
+    (c.next ? '<div class="nc-next">باقي لك <b>' + c.next.left + '</b> ' + (c.next.left <= 10 && c.next.left >= 3 ? 'نقاط' : 'نقطة') + ' ل' + c.next.name.slice(1) + '</div>' : '') +
     '<div class="nc-btns"><button class="v-btn" data-act="cardShare">' + ic('share') + ' شاركها</button><button class="v-btn2" data-act="cardTips">وش يرفع تقييمي؟</button></div>' +
     (tip ? '<div class="card nc-tip">أقرب لك: <b>' + tip.t + '</b> ويرتفع ' + ({ food: 'الأكل', commit: 'الالتزام', endur: 'التحمل', strength: 'القوة', progress: 'التطور' })[tip.k] + ' ' + tip.gain + '</div>' : '') + '</div>';
 };
@@ -3589,30 +3640,52 @@ function cardAnim(reveal) {
   // الخاصة: اللون يتغير مع ميلان الجوال
   if (el.classList.contains('special') && window.DeviceOrientationEvent) window.addEventListener('deviceorientation', function (e) { el.style.setProperty('--tilt', Math.round((e.gamma || 0) * 3) + 'deg'); });
 }
-/** صورة البطاقة للمشاركة (رسم على canvas) */
-function cardPng(c) {
-  var W = 720, H = 1000, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  var x = cv.getContext('2d'), cs = getComputedStyle($('ncard'));
+/** يرسم البطاقة على canvas بمقاس 720×1000 عند (ox, oy) */
+function drawCard(x, c, ox, oy) {
+  var W = 720, H = 1000, cs = getComputedStyle($('ncard'));
   var c1 = cs.getPropertyValue('--nc1').trim(), c2 = cs.getPropertyValue('--nc2').trim(), c3 = cs.getPropertyValue('--nc3').trim(), ink = cs.getPropertyValue('--ncink').trim();
+  x.save(); x.translate(ox, oy);
   var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c3);
-  var rr = function (X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
-  rr(0, 0, W, H, 56); x.fillStyle = g; x.fill();
-  x.fillStyle = cs.getPropertyValue('--ncav').trim(); x.beginPath(); x.arc(230, 240, 150, 0, 7); x.fill();
-  x.strokeStyle = c1; x.lineWidth = 10; x.stroke();
+  rrect(x, 0, 0, W, H, 56); x.fillStyle = g; x.fill();
+  x.fillStyle = cs.getPropertyValue('--ncav').trim(); x.beginPath(); x.arc(200, 200, 120, 0, 7); x.fill();
   x.fillStyle = cs.getPropertyValue('--ncavt').trim(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
   var nm = String((S.boot.user || {}).name || '').split(' ')[0];
-  x.font = '800 150px Cairo, "IBM Plex Sans Arabic", sans-serif'; x.fillText(nm.slice(0, 1), 230, 250);
-  x.fillStyle = ink; x.font = '800 130px Cairo, sans-serif'; x.fillText(String(c.overall), 540, 190);
-  x.font = '700 40px Cairo, sans-serif'; x.fillText(c.title, 540, 290);
-  x.font = '600 30px Cairo, sans-serif'; x.globalAlpha = 0.7; x.fillText(c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year, W / 2, 470); x.globalAlpha = 1;
-  x.font = '800 64px Cairo, sans-serif'; x.fillText(nm, W / 2, 545);
-  x.fillRect(110, 600, W - 220, 4);
+  x.font = '800 120px Tajawal, Tajawal, Cairo, sans-serif'; x.fillText(nm.slice(0, 1), 200, 210);
+  x.fillStyle = ink; x.textAlign = 'right'; x.font = '800 190px Tajawal, Cairo, sans-serif'; x.fillText(String(c.overall), W - 64, 170);
+  x.font = '700 40px Tajawal, Cairo, sans-serif'; x.fillText(c.title, W - 64, 300);
+  x.font = '800 72px Tajawal, Cairo, sans-serif'; x.fillText(nm, W - 64, 420);
+  x.font = '600 32px Tajawal, Cairo, sans-serif'; x.globalAlpha = 0.75; x.fillText((c.ram ? 'رمضان ' + c.ram : c.monthAr + ' ' + c.year) + ' · ' + c.tierAr, W - 64, 500); x.globalAlpha = 1;
+  x.textAlign = 'center';
   CARD_STATS.forEach(function (s2, i) {
-    var col = i % 3, row = Math.floor(i / 3), X = W - 180 - col * 180, Y = 680 + row * 150;
-    x.font = '800 58px Cairo, sans-serif'; x.fillText(String(c.s[s2[0]]), X, Y);
-    x.font = '600 32px Cairo, sans-serif'; x.fillText(s2[1], X, Y + 56);
+    var col = i % 3, row = Math.floor(i / 3), X = W - 150 - col * 210, Y = 640 + row * 170;
+    x.font = '800 64px Tajawal, Cairo, sans-serif'; x.fillText(String(c.s[s2[0]]), X, Y);
+    x.font = '600 34px Tajawal, Cairo, sans-serif'; x.globalAlpha = 0.8; x.fillText(s2[1], X, Y + 62); x.globalAlpha = 1;
   });
-  x.font = '700 30px Cairo, sans-serif'; x.globalAlpha = 0.65; x.fillText('نِدّ · Nidd', W / 2, H - 50); x.globalAlpha = 1;
+  x.restore();
+}
+function rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+/** v4 (ملف 20): ستوري البطاقة 1080×1920: العنوان، والبطاقة، و«تقدر تتحداني؟» مع كود QR لرابط التطبيق */
+function cardStory(c) {
+  return (document.fonts && document.fonts.load ? Promise.all(['800 54px Tajawal', '500 36px Tajawal'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve()).then(function () { return cardStory_(c); });
+}
+function cardStory_(c) {
+  var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1c1a14'); bg.addColorStop(0.55, '#0d0f16'); bg.addColorStop(1, '#0a0c12');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
+  x.font = '800 54px Tajawal, Cairo, sans-serif'; x.fillStyle = '#fff';
+  x.fillText('بطاقتي في نِدّ لشهر ' + (c.ram ? 'رمضان' : c.monthAr), W / 2, 150);
+  var sc = 0.96; x.save(); x.translate((W - 720 * sc) / 2, 330); x.scale(sc, sc); drawCard(x, c, 0, 0); x.restore();
+  // لوحة التحدي
+  var py = 1400, ph = 300; rrect(x, 70, py, W - 140, ph, 48); x.fillStyle = '#141824'; x.fill(); x.strokeStyle = '#2a3142'; x.lineWidth = 3; x.stroke();
+  var q = APP_QR.split(':'), n = +q[0], bits = q[1].split('').map(function (h) { return ('000' + parseInt(h, 16).toString(2)).slice(-4); }).join('');
+  var qs = 220, qx = 120, qy = py + (ph - qs) / 2, pad = 16, cell = (qs - pad * 2) / n;
+  rrect(x, qx, qy, qs, qs, 24); x.fillStyle = '#fff'; x.fill(); x.fillStyle = '#000';
+  for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (bits[r * n + k] === '1') x.fillRect(qx + pad + k * cell, qy + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+  x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = '800 54px Tajawal, Cairo, sans-serif'; x.fillText('تقدر تتحداني؟', W - 130, py + 90);
+  x.fillStyle = '#9aa3b5'; x.font = '500 36px Tajawal, Cairo, sans-serif'; x.fillText('امسح الكود أو افتح الرابط وجرّب نِدّ', W - 130, py + 160);
+  x.fillStyle = '#6fb6ff'; x.font = '700 36px sans-serif'; x.direction = 'ltr'; x.fillText(APP_URL.replace('https://', ''), W - 130, py + 225);
   return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
 }
 
@@ -6038,8 +6111,8 @@ var ACT = {
   hBig: function () { saveHomeLocal({ big: homeSet().big ? 0 : 1 }); },
   cardShare: function () {
     var c = cardNow();
-    cardPng(c).then(function (blob) {
-      var f = new File([blob], 'nidd-card.png', { type: 'image/png' }), txt = 'بطاقتي في نِدّ: ' + c.overall + ' «' + c.title + '» 💪';
+    cardStory(c).then(function (blob) {
+      var f = new File([blob], 'nidd-card.png', { type: 'image/png' }), txt = 'بطاقتي في نِدّ: ' + c.overall + ' «' + c.title + '» 💪 تقدر تتحداني؟ ' + APP_URL;
       if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], text: txt }).catch(function () {});
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nidd-card.png'; a.click(); toast('نزّلنا صورة البطاقة');
     });
@@ -6281,7 +6354,7 @@ var ACT = {
   doneOk: function () { S.done = null; go('home', {}, { root: true }); },
   doneShare: function () {
     var x = S.done; if (!x) return;
-    var t = 'خلّصت ' + x.name + ' في نِدّ 💪\n' + x.n + ' مجموعة · ' + fmtN(x.vol) + ' كجم · ' + x.dur + ' د' + (x.prList.length ? '\n🏆 ' + x.prList.length + ' رقم قياسي جديد' : '') + '\nhttps://nidd-app.pages.dev';
+    var t = 'خلّصت ' + x.name + ' في نِدّ 💪\n' + x.n + ' مجموعة · ' + fmtN(x.vol) + ' كجم · ' + x.dur + ' د' + (x.prList.length ? '\n🏆 ' + x.prList.length + ' رقم قياسي جديد' : '') + '\n' + APP_URL;
     if (navigator.share) navigator.share({ text: t }).catch(function () {});
     else { try { navigator.clipboard.writeText(t); toast('نسخنا ملخص جلستك'); } catch (e) {} }
   },

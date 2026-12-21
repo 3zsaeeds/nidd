@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '85f6dd93';</script>
-  <script src="/config.js?v=85f6dd93"></script>
+  <script>window.NIDD_V = 'cb7637f6';</script>
+  <script src="/config.js?v=cb7637f6"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -4533,13 +4533,14 @@ function setupCard(h, small) {
 
 /* ===================== v4 §٢: الباقات والدفع ===================== */
 var PLAN_PRICES = { nidd: { 1: 19, 3: 49, 12: 149 }, pro: { 1: 39, 3: 99, 12: 299 } };
-function myPlan() { return ((S.boot && S.boot.user) || {}).plan || { id: 'free', name: 'مجاني', lim: { q: 3, s: 0, progDays: 30, foodDays: 1, build: 0, myEx: 0, pdfDays: 0 } }; }
+// v4: لو البيانات المحفوظة من النسخة القديمة (قبل ما يرد السيرفر) ما نفترض «مجاني»: الحسابات القديمة كلها برو. نخفي الشارة لين يوصل الرد
+function myPlan() { return ((S.boot && S.boot.user) || {}).plan || { id: 'pro', name: 'برو', unknown: 1, lim: { q: 100, s: 5, progDays: 0, foodDays: 0, build: 1, myEx: 1, pdfDays: 0 } }; }
 function isFree() { return myPlan().id === 'free'; }
 function nMini(c) { return '<svg class="pb-n" viewBox="0 0 120 104" aria-hidden="true"><path d="M22 88 V36 Q22 18 36 30 L72 70 Q84 84 84 66 V46" fill="none" stroke="' + c + '" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="20" r="13" fill="' + (c === 'currentColor' ? '#FF8A00' : c) + '"/></svg>'; }
 /** شارة الاشتراك جنب الاسم (الملف 22). المجاني يضغطها فتفتح الباقات */
 function planBadge() {
-  var p = myPlan(); if (p.admin) return '';
-  var k = p.founder ? 'fd' : p.id, t = p.founder ? 'برو · مؤسس' : p.name;
+  var p = myPlan(); if (p.unknown) return '';
+  var k = p.founder ? 'fd' : p.id, t = p.admin ? 'أدمن' : p.founder ? 'برو · مؤسس' : p.name; // v4: الأدمن يشوف شارته (برو)
   return '<button class="pbadge pb-' + k + '" data-act="go" data-to="plans" aria-label="باقتك: ' + t + '">' + nMini(k === 'free' ? '#8A93A6' : k === 'nidd' ? '#3EA8FF' : k === 'fd' ? '#2A1D05' : 'currentColor') + '<span>' + t + '</span></button>';
 }
 function payDraft() { var d = (S.boot.settings || {}).payDraft; return d && d.code ? d : null; }

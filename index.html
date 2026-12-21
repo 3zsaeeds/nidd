@@ -22,8 +22,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '051efb11';</script>
-  <script src="/config.js?v=051efb11"></script>
+  <script>window.NIDD_V = '93c03507';</script>
+  <script src="/config.js?v=93c03507"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1105,6 +1105,23 @@ body.bigf{font-size:18px}body.bigf .v-btn,body.bigf .tc-go{font-size:20px;min-he
 .dp-b .ti{font-size:22px}.dp-b b{font-size:14px}.dp-b span{font-size:12px;color:var(--mut)}.dp-b.s span{font-size:13px;color:var(--fg)}
 .dp .vs-t{display:block;margin:10px 0 6px}
 .sp-k{display:flex;gap:8px;align-items:center;border:1px solid var(--bd2);border-radius:16px;padding:12px;margin:12px 0}.sp-k .ti{color:var(--warn);font-size:20px}
+
+/* v4 الخطوة 8: الجلسة ونهايتها */
+.ss-auto{text-align:center;color:var(--mut);font-size:14px;padding:14px 0}
+.ss-add .v-chip.sq{min-width:46px;justify-content:center}
+.v-done{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.dn-ok{width:96px;height:96px;border-radius:50%;margin:8px auto 0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#3FE0AE,#14946E);color:#fff;font-size:52px}
+.v-done h1{text-align:center;margin:4px 0 0;font-size:26px}.dn-sub{text-align:center}
+.dn-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dn-st div{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dn-st b{font-size:24px}.dn-st span{font-size:13px;color:var(--mut)}
+.dn-pr{border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--warn) 12%,var(--card)),var(--card));border-radius:22px;padding:14px 16px}
+.dn-h{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:6px}.dn-h .ti{font-size:22px}
+.dn-r{display:flex;align-items:center;gap:10px;padding:8px 0}.dn-r .grow{display:flex;flex-direction:column}.dn-r>b{font-size:20px}
+.dn-l{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px}.dn-l .ti{font-size:20px}
+.dn-c .row{align-items:center;gap:10px}.dn-c .ti{font-size:26px}.dn-c .tc-2{margin-top:10px}
+.dn-card{display:flex;align-items:center;gap:10px;width:100%;text-align:start}.dn-card .ti{font-size:22px}
+.c-pink{color:var(--pink,#F0508C)}.ok-tx{color:var(--ok)}
 </style>
 
 </head>
@@ -3555,7 +3572,7 @@ function fw(v) { v = Math.round((+v || 0) * 100) / 100; return String(v); }
 function weeksStreak(n) { return n === 1 ? 'أول أسبوع كامل' : n === 2 ? 'أسبوعين متتاليين' : n <= 10 ? n + ' أسابيع متتالية' : n + ' أسبوع متتالي'; }
 function exCount(n) { return n === 1 ? 'تمرين واحد' : n === 2 ? 'تمرينين' : n <= 10 ? n + ' تمارين' : n + ' تمرين'; }
 function goalOf() { var st = S.boot.settings || {}, u = S.boot.user || {}; return st.goal || { cut: 'cut', bulk: 'bulk', maintain: 'fit' }[u.goal] || 'fit'; }
-function isV3(r) { return ['home', 'program', 'day', 'session', 'confirm', 'onboard', 'activity'].indexOf(r) >= 0; }
+function isV3(r) { return ['home', 'program', 'day', 'session', 'confirm', 'onboard', 'activity', 'done'].indexOf(r) >= 0; }
 
 /** سطر صغير واحد فوق الرئيسية: المحفوظ على الجوال، ثم التثبيت، ثم التنبيهات */
 /** «فهد شجّعك 👏»: يبان يوم واحد مكان التحية فوق (بدون ما يزيد طول الرئيسية) */
@@ -4817,19 +4834,19 @@ SC.session = function () {
     '<div class="ss-btns"><a class="v-chip" href="' + esc(videoUrl(e)) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' +
     '<button class="v-chip" data-act="swapAsk" data-ctx="sess" data-i="' + d.cur + '">' + ic('replace') + 'بدّل</button>' +
     '<button class="v-chip sq" data-act="exMore" data-i="' + d.cur + '" aria-label="خيارات أكثر">' + ic('dots') + '</button></div></div>' +
-    '<div class="ss-last"><span class="vt-l">آخر مرة:</span><b>' + (lt ? '<span>' + lt + '</span>' : sug.some(function (x) { return x && x.start; }) ? 'أول مرة · وزن البداية جاهز لك، عدّله لو ثقيل أو خفيف' : 'أول مرة لهذا التمرين، ابدأ بوزن خفيف') + '</b></div>' +
+    '<div class="ss-last"><span class="vt-l">' + (lt ? 'آخر مرة:' : 'أول مرة:') + '</span><b>' + (lt ? '<span>' + lt + '</span>' : sug.some(function (x) { return x && x.start; }) ? 'جهّزنا لك وزن بداية خفيف. عدّله إذا احتجت.' : 'ابدأ بوزن خفيف، وسجّل اللي رفعته.') + '</b></div>' +
     '<div class="ss-tbl"><div class="sr hd"><span>المجموعة</span><span>' + (e.equip === 'dumbbell' ? 'لكل يد (كجم)' : 'الوزن (كجم)') + '</span><span>' + (tm ? 'الثواني' : 'العدّات') + '</span><span></span></div>' + rows +
     (it.autoWu && !wuFold && it.rows.some(function (r) { return r.aw && !r.done; }) ? '<div class="rd-note wu-note">' + ic('flame') + '<span>أضفنا لك إحماء: 50% × 8 ثم 70% × 4 ثم 85% × 2. ما يدخل في الحجم ولا الأرقام القياسية</span></div>' : '') +
     (d.deload && !(d.ready && d.ready.f < 1) && open >= 0 ? (function () { var dl = Calc.deload(S.boot.sessions, ymd(), S.boot.settings) || {}; return '<div class="rd-note">' + ic('battery-charging') + '<span class="grow">أسبوع تخفيف: خففنا الأوزان المقترحة 10% هذا الأسبوع، عشان جسمك يرتاح ويرجع أقوى' + (dl.forced ? ' (أجّلته الأسبوع الماضي)' : '') + '</span>' + (dl.canSkip ? '<button class="v-chip" data-act="deloadSkip">أجّله أسبوع</button>' : '') + '</div>'; })() : '') +
     (d.ready && d.ready.f < 1 && open >= 0 ? '<div class="rd-note">' + ic('heart-handshake') + '<span>يومك اليوم أخف، فخففنا الأوزان المقترحة ' + Math.round((1 - d.ready.f) * 100) + '% لهذي الجلسة فقط</span></div>' : '') +
     // v3.3 (U9): علامة السحب أول 3 جلسات بس
     (sessCount() < 3 && open >= 0 && sug[open] ? '<div class="swp-tip">' + ic('arrows-horizontal') + '<span>اسحب على الرقم يمين أو يسار تعدّله، و✓ يسجّله</span></div>' : '') +
-    '<div class="ss-add"><button class="v-chip dash" data-act="addRow">+ مجموعة</button><button class="v-chip dash" data-act="addWu">+ إحماء</button>' +
-    (it.rows.length > 1 ? '<button class="v-chip dash" data-act="delRow">− آخر مجموعة</button>' : '') + '</div></div>' +
+    '<div class="ss-add"><button class="v-chip dash" data-act="addRow">+ مجموعة</button><button class="v-chip dash sq" data-act="rowMore" aria-label="خيارات المجموعات">' + ic('dots') + '</button></div></div>' +
     '<button class="ss-note" data-act="noteEdit" data-id="' + esc(it.exId) + '">' + ic('note') + '<span class="grow">' + (note ? esc(note) : '<span class="vt-l">أضف ملاحظة (مثل رقم المقعد)</span>') + '</span></button>' +
     '<div class="ss-foot">' + restCard() +
-    (nx ? '<div class="ss-next"><div><span class="vt-l">التالي</span><b class="en ell">' + esc(nx.name) + '</b></div>' + (nxl && nxl.length ? '<span class="vt-l">آخر مرة ' + fw(nxl[0].w) + ' كجم</span>' : '') + '</div>' : '') +
-    (isLast ? '<button class="v-btn" data-act="' + (doneAll(it) ? 'finish' : 'endPrompt') + '">' + ic('flag') + ' إنهاء التمرين</button>' : '<button class="v-btn" data-act="nextEx">التمرين التالي ' + ic('arrow-left') + '</button>') +
+    (nx && workDone(it) ? '<div class="ss-next"><div><span class="vt-l">التالي</span><b class="en ell">' + esc(nx.name) + '</b></div>' + (nxl && nxl.length ? '<span class="vt-l">آخر مرة ' + fw(nxl[0].w) + ' كجم</span>' : '') + '</div>' : '') +
+    (isLast ? '<button class="v-btn" data-act="' + (doneAll(it) ? 'finish' : 'endPrompt') + '">' + ic('flag') + ' إنهاء التمرين</button>' :
+      (workDone(it) ? '<button class="v-btn" data-act="nextEx">التمرين التالي ' + ic('arrow-left') + '</button>' : '<div class="ss-auto">بعد آخر مجموعة ننقلك لـ <span class="en">' + esc(nx.name) + '</span></div>')) +
     '</div></div>';
 };
 
@@ -4987,6 +5004,63 @@ SC.confirm = function () {
     '<button class="lnk" data-act="confBack">رجوع للتمرين</button></div>';
 };
 
+/* ---------- v4 (الملف 10): نهاية الجلسة ---------- */
+/** قبل ما تنحفظ: الأرقام القياسية والحجم والبطاقة، والجلسة الجاية */
+function doneBefore(d, payload) {
+  var b = S.boot, vol = 0, n = 0;
+  payload.sets.forEach(function (x) { if (!x.wu) { vol += x.w * x.r; n++; } });
+  var prevS = (b.sessions || []).filter(function (s) { return s.dayId === d.dayId && s.id !== d.id; })[0];
+  var cats = { up: 0, reps: 0, hard: 0, down: 0, keep: 0 };
+  d.items.forEach(function (it) {
+    var e = exOf(it.exId), w = it.rows.filter(function (r) { return r.done && !r.wu; }); if (!w.length || isTime(e) || e.equip === 'bodyweight') return;
+    var cur = { sets: w.map(function (r, i) { var o = { w: +r.w || 0, r: +r.r || 0 }; if (i === w.length - 1 && it.rir != null) o.rir = it.rir; return o; }) };
+    var sg = Calc.suggest(e, it.target, cur, (b.last || {})[it.exId], { beginner: isBeginner() });
+    if (sg.mode === 'up') cats.up++; else if (sg.mode === 'reps') cats.reps++; else if (sg.mode === 'down' && sg.feel === 'hard') cats.hard++; else if (sg.mode === 'down') cats.down++; else cats.keep++;
+  });
+  var sch = (b.settings || {}).schedule || {}, wd0 = lnow().getDay(), nxt = '';
+  for (var k = 1; k <= 7; k++) { var wd = (wd0 + k) % 7; if (sch[wd] === d.dayId) { nxt = WD[wd]; break; } }
+  var aft = Calc.cardioPlan('upper', goalOf()).after || { min: 15 }, cMin = (d.cardio || []).reduce(function (a, x) { return a + (+x.min || 0); }, 0);
+  return { name: d.dayName, date: d.date, dur: payload.duration, n: n, vol: Math.round(vol), prevVol: prevS ? +prevS.volume || 0 : 0,
+    prs: clone(b.prs || {}), exs: payload.sets.reduce(function (a, x) { if (a.indexOf(x.exId) < 0) a.push(x.exId); return a; }, []),
+    card: Card.stats(S.boot, ymd()).s, cats: cats, next: nxt, cardioLeft: Math.max(0, (aft.min || 15) - cMin), cnt: (b.sessions || []).filter(function (s) { return s.dayId !== 'act'; }).length + 1 };
+}
+function doneAfter(x) {
+  var b = S.boot, prs = [];
+  x.exs.forEach(function (id) {
+    var a = (b.prs || {})[id], p = x.prs[id];
+    if (a && p && JSON.stringify(a) !== JSON.stringify(p) && (+a.w > +p.w || (+a.w === +p.w && +a.r > +p.r))) prs.push({ id: id, now: a, was: p });
+  });
+  x.prList = prs;
+  var c2 = Card.stats(b, ymd()).s, dl = [];
+  [['commit', 'الالتزام'], ['strength', 'القوة'], ['endur', 'التحمل'], ['progress', 'التطور']].forEach(function (k) { var v = Math.round((+c2[k[0]] || 0) - (+x.card[k[0]] || 0)); if (v > 0) dl.push(k[1] + ' <b class="ok-tx">+' + v + '</b>'); });
+  x.cardDl = dl;
+  return x;
+}
+SC.done = function () {
+  var x = S.done; if (!x) return SC.home();
+  var dt = new Date(x.date + 'T12:00:00'), dts = WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + Card.MONTHS[dt.getMonth()];
+  var pct = x.prevVol ? Math.round((x.vol - x.prevVol) / x.prevVol * 100) : null;
+  var num = function (n) { return n === 1 ? 'تمرين واحد' : n === 2 ? 'تمرينين' : n + ' تمارين'; };
+  var lines = [];
+  if (x.cats.up) lines.push([ic('arrow-up', 'c-ok'), 'بنزيد الوزن في ' + num(x.cats.up)]);
+  if (x.cats.reps) lines.push([ic('repeat', 'c-acc'), num(x.cats.reps) + ' نزيد العدّات أول']);
+  if (x.cats.hard) lines.push([ic('arrow-down', 'c-warn'), num(x.cats.hard) + ' نخففه (قلت «ثقيلة»)']);
+  if (x.cats.down) lines.push([ic('arrow-down', 'c-warn'), num(x.cats.down) + ' نخففه، عدّاتك نزلت']);
+  if (x.cats.keep) lines.push([ic('equal', 'mut'), num(x.cats.keep) + ' نثبّته']);
+  var goalAr = { cut: 'تنشيف', lose: 'نزول وزن', bulk: 'تضخيم', fit: 'لياقة', recomp: 'تنشيف' }[goalOf()] || '';
+  return '<div class="v-done"><div class="dn-ok">' + ic('check') + '</div><h1>كفو! خلّصت <span class="en">' + esc(x.name) + '</span></h1>' +
+    '<div class="vt-l dn-sub">' + (dayNameAr(x.name) ? dayNameAr(x.name) + ' · ' : '') + 'جلستك رقم <bdi>' + x.cnt + '</bdi> · ' + dts + '</div>' +
+    '<div class="dn-st"><div><b><bdi>' + x.dur + '</bdi> د</b><span>المدة</span></div><div><b class="en">' + x.n + '</b><span>مجموعة</span></div><div><b class="en c-ok">' + fmtN(x.vol) + '</b><span>كجم رفعتها' + (pct > 0 ? ' · <bdi>+' + pct + '%</bdi>' : '') + '</span></div></div>' +
+    (x.prList.length ? '<section class="dn-pr"><b class="dn-h">' + ic('trophy', 'c-warn') + (x.prList.length === 1 ? 'رقم قياسي جديد' : x.prList.length === 2 ? 'رقمين قياسيين جديدين' : x.prList.length + ' أرقام قياسية جديدة') + '</b>' + x.prList.map(function (p) {
+      var e = exOf(p.id);
+      return '<div class="dn-r"><span class="grow"><b class="en">' + esc(e.name) + '</b>' + (e.ar ? '<span class="vt-l">' + esc(e.ar) + '</span>' : '') + '</span><b dir="ltr" class="en">' + fw(p.now.w) + ' × ' + p.now.r + '</b><span class="vt-l">كان <bdi dir="ltr">' + (p.was.w === p.now.w ? fw(p.was.w) + ' × ' + p.was.r : fw(p.was.w)) + '</bdi></span></div>';
+    }).join('') + '</section>' : '') +
+    (lines.length ? '<section class="v-card dn-nx"><b class="dn-h">الجلسة الجاية' + (x.next ? ' <span class="vt-l">(<span class="en">' + esc(x.name) + '</span> · ' + x.next + ')</span>' : '') + '</b>' + lines.map(function (l) { return '<div class="dn-l">' + l[0] + '<span>' + l[1] + '</span></div>'; }).join('') + '</section>' : '') +
+    (x.cardioLeft > 0 ? '<section class="v-card dn-c"><div class="row">' + ic('run', 'c-acc') + '<div class="grow"><b>باقي <bdi>' + x.cardioLeft + '</bdi> د كارديو</b><div class="vt-l">هدفك ' + goalAr + ' · مشي سريع أو دراجة</div></div></div>' +
+      '<div class="tc-2"><button class="v-btn2" data-act="cardioStart">ابدأ الكارديو</button><button class="v-btn2 mut" data-act="doneOk">بعدين</button></div></section>' : '') +
+    (x.cardDl.length ? '<button class="v-card dn-card" data-act="go" data-to="card">' + ic('id-badge-2', 'c-pink') + '<span class="grow">بطاقتك: ' + x.cardDl.join(' · ') + '</span>' + ic('chevron-left', 'mut') + '</button>' : '') +
+    '<button class="v-btn" data-act="doneOk">تم ' + ic('check') + '</button><button class="v-btn2" data-act="doneShare">' + ic('share') + ' شارك جلستك</button></div>';
+};
 /* ---------- ملخص الجلسة ---------- */
 SC.summary = function () {
   var s = S.summary;
@@ -6029,6 +6103,20 @@ var ACT = {
     });
     saveDraft(); render(); setTimeout(fitRest, 0);
   },
+  doneOk: function () { S.done = null; go('home', {}, { root: true }); },
+  doneShare: function () {
+    var x = S.done; if (!x) return;
+    var t = 'خلّصت ' + x.name + ' في نِدّ 💪\n' + x.n + ' مجموعة · ' + fmtN(x.vol) + ' كجم · ' + x.dur + ' د' + (x.prList.length ? '\n🏆 ' + x.prList.length + ' رقم قياسي جديد' : '') + '\nhttps://nidd-app.pages.dev';
+    if (navigator.share) navigator.share({ text: t }).catch(function () {});
+    else { try { navigator.clipboard.writeText(t); toast('نسخنا ملخص جلستك'); } catch (e) {} }
+  },
+  rowMore: function () {
+    var it = S.draft.items[S.draft.cur], r = readyToday(), f = readyCut(r);
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:18px">المجموعات</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<button class="list-item" data-act="addWu">' + ic('flame') + '<span class="grow">+ مجموعة إحماء</span></button>' +
+      (it.rows.length > 1 ? '<button class="list-item" data-act="delRow">' + ic('minus') + '<span class="grow">احذف آخر مجموعة</span></button>' : '') +
+      '<button class="list-item" data-act="rdOpen">' + ic('zzz') + '<span class="grow">' + (r && f < 1 ? 'خففنا أوزان اليوم ' + Math.round((1 - f) * 100) + '%' : 'يومك ضعيف؟ خفّف أوزان اليوم') + '</span></button></div>');
+  },
   exMore: function (el) {
     var i = +el.dataset.i, it = S.draft.items[i];
     openSheet('<div class="v3 vsheet"><div class="vs-h"><b class="en ell" style="font-size:18px">' + esc(it.name) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
@@ -6065,7 +6153,7 @@ var ACT = {
   logRowSure: function (el) { closeSheet(); ACT.logRow({ dataset: { row: el.dataset.row, sure: '1' } }); },
   logRowFix: function (el) { closeSheet(); render(); var f = document.querySelector('[data-bind="rowW"][data-row="' + el.dataset.row + '"]'); if (f) { f.focus(); f.select(); } },
   addRow: function () { var it = S.draft.items[S.draft.cur], last = it.rows[it.rows.length - 1]; it.rows.push({ w: '', r: '', wu: false, done: false }); it.target.sets = it.rows.length; if (last && last.done) { it.rows[it.rows.length - 1].w = ''; } saveDraft(); render(); },
-  delRow: function () { var it = S.draft.items[S.draft.cur]; if (it.rows.length > 1) { it.rows.pop(); it.target.sets = it.rows.length; saveDraft(); render(); } },
+  delRow: function () { closeSheet(); var it = S.draft.items[S.draft.cur]; if (it.rows.length > 1) { it.rows.pop(); it.target.sets = it.rows.length; saveDraft(); render(); } },
   stopwatch: function (el, silent) {
     var i = +el.dataset.row;
     if (S.sw && S.sw.row === i && S.sw.i === S.draft.cur) {
@@ -6143,13 +6231,14 @@ var ACT = {
         saveProg();
       }
     }
+    var done = doneBefore(d, payload); // v4 (الملف 10): نهاية الجلسة
     S.draft = null; LS.del('draft'); S.sw = null;
     S.queue.push({ k: 'session', id: payload.id, p: payload, key: 's:' + payload.id, uid: S.raw && S.raw.user ? S.raw.user.id : '', at: Date.now() });
     LS.set('queue', S.queue); refreshView();
-    go('home', {}, { root: true }); toast('تم حفظ الجلسة 💪');
+    S.done = doneAfter(done); go('done', {}, { root: true });
     flushQueue().then(function (r) {
       var p = (r.prs || [])[0];
-      if (p) toast('رقم قياسي ' + (p.kind === 'r' ? 'بالعدّات' : 'بالوزن') + ' 🏆 ' + p.name + ' ' + Calc.prText(p, exOf(p.exId)));
+      if (p && S.route !== 'done') toast('رقم قياسي ' + (p.kind === 'r' ? 'بالعدّات' : 'بالوزن') + ' 🏆 ' + p.name + ' ' + Calc.prText(p, exOf(p.exId)));
     }).catch(function () {});
   },
   macros: function () { openSheet(macrosHtml()); },
@@ -6167,7 +6256,7 @@ var ACT = {
     toast('أضف تمرين لـ ' + cov.missing[0] + ' في يوم ' + best.name);
     go('library', { pick: 'prog' });
   },
-  addWu: function () { var it = S.draft.items[S.draft.cur]; it.rows.unshift({ w: '', r: '', wu: true, done: false }); saveDraft(); render(); },
+  addWu: function () { closeSheet(); var it = S.draft.items[S.draft.cur]; it.rows.unshift({ w: '', r: '', wu: true, done: false }); saveDraft(); render(); },
   edReps: function (el) { S.ed.min = +el.dataset.a; S.ed.max = +el.dataset.b; S.ed.custom = false; itemSheet(S.ed.ctx, S.ed.i); },
   edCustom: function () { S.ed.custom = true; itemSheet(S.ed.ctx, S.ed.i); },
   edInc: function (el) { S.ed.inc = +el.dataset.v; itemSheet(S.ed.ctx, S.ed.i); },

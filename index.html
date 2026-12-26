@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'eb835fd5';</script>
-  <script src="/config.js?v=eb835fd5"></script>
+  <script>window.NIDD_V = '1365bc8d';</script>
+  <script src="/config.js?v=1365bc8d"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -4408,6 +4408,13 @@ function todayCard(h) {
       (c.type === 'active-rest' ? '<button class="tc-ghost" data-act="cardioStart">أو كارديو خفيف</button>' : '') + '</div></section>';
   }
   var tmr = nextTrainName();
+  // v4.1: تمرّن بيوم راحته: البطاقة تقول إنه خلّص، مو «راحة»
+  var lifted = (S.boot.sessions || []).filter(function (x) { return x.date === ymd() && x.dayId !== 'act'; });
+  if (lifted.length && (c.type === 'full-rest' || c.type === 'active-rest')) {
+    return '<section class="tcard rest' + (c.type === 'full-rest' ? ' full' : '') + '"><div class="tc-head"><div><div class="tc-sub">' + dayLbl + '</div><div class="tc-title">خلّصت تمرينك</div></div></div>' + watchLine() +
+      '<div class="tc-meta"><span class="en">' + esc(lifted[0].dayName || '') + '</span> بيوم راحتك' + (tmr ? '<span class="tc-nx">بكرة <span class="en">' + esc(tmr) + '</span></span>' : '') + '</div>' +
+      '<button class="tc-go" data-act="todaySess"><span class="tc-play">' + ic('check') + '</span>شوف ملخصك</button></section>';
+  }
   if (c.type === 'full-rest') {
     return '<section class="tcard rest full"><div class="tc-head"><div><div class="tc-sub">' + dayLbl + '</div><div class="tc-title">راحة كاملة</div></div></div>' + watchLine() +
       '<div class="tc-meta">جسمك يبني العضل الحين. نام زين واشرب مويه' + (tmr ? ' · بكرة <span class="en">' + esc(tmr) + '</span>' : '') + '</div>' +
@@ -5147,7 +5154,8 @@ SC.program = function () {
   var done = {};
   (b.sessions || []).forEach(function (s) { if (s.date >= ws) done[s.dayId + '|' + daysBetween(ws, s.date)] = 1; });
   var nd = Object.keys(sch).filter(function (k) { return sch[k]; }).length;
-  var cov = typeof coverageOf === 'function' ? coverageOf(p) : null;
+  // v4.1: تنبيه «ناقصك» ما يطلع لمستخدم ما عنده أيام حديد في جدوله (كارديو بس)
+  var cov = typeof coverageOf === 'function' && Object.keys(sch).some(function (k) { return p.some(function (d) { return d.id === sch[k]; }); }) ? coverageOf(p) : null;
   var ov = b.settings.over || {}, spm = b.settings.sports || {};
   var rows = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
     // v4 (الملفات 11–13): أي يوم يقبل أي شي. «اليوم بس» يغلب الجدول لهذا الأسبوع
@@ -6092,7 +6100,7 @@ SC.admin = function () {
     '<div class="bar"><i style="width:' + (members.length ? act7 / members.length * 100 : 0) + '%"></i></div></div>' +
     payAdminCard() + photoAdminCard() +
     // v4: زر رمضان الاحتياطي (التلقائي من التقويم الهجري)
-    '<div class="card"><div class="row between"><span><b>' + ic('moon') + ' رمضان</b><span class="xs mut d">' + (ramadanNow() ? 'شغّال الحين: التنبيهات بعد المغرب' : 'مو شغّال الحين') + '</span></span><select data-ram="1" aria-label="رمضان">' + [['auto', 'تلقائي'], ['on', 'شغّله'], ['off', 'وقّفه']].map(function (x) { return '<option value="' + x[0] + '"' + (((S.boot.config || {}).ramadan || 'auto') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div></div>' +
+    '<div class="card"><div class="row between" style="gap:12px"><span style="flex:1;min-width:0"><b style="display:flex;align-items:center;gap:6px">' + ic('moon') + ' رمضان</b><span class="xs mut d" style="display:block">' + (ramadanNow() ? 'شغّال الحين: التنبيهات بعد المغرب' : 'مو شغّال الحين') + '</span></span><select data-ram="1" aria-label="رمضان" style="width:140px;flex:0 0 140px">' + [['auto', 'تلقائي'], ['on', 'شغّله'], ['off', 'وقّفه']].map(function (x) { return '<option value="' + x[0] + '"' + (((S.boot.config || {}).ramadan || 'auto') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div></div>' +
     (nDel ? '<div class="note" style="color:var(--bad-tx);border-color:var(--bad-bd);background:var(--bad-bg)">' + ic('trash') + '<span>' + nDel + ' طلب حذف حساب</span><button class="chip" data-act="adminF" data-v="del">عرض</button></div>' : '') +
     (HOSTED ? '<details class="card"><summary class="b">' + ic('speakerphone') + ' رسالة لكل المستخدمين</summary><div class="stack" style="margin-top:12px">' +
       '<input id="bcT" maxlength="60" placeholder="العنوان (مثال: تحديث جديد 🎉)">' +
@@ -7978,7 +7986,7 @@ var homeF = SC.home;
 SC.home = function () {
   var w = document.createElement('div'); w.innerHTML = homeF();
   var h = homeModel(), c = h.card || {}, rc = w.querySelector('.tcard.rest.full .tc-meta'), n = h.week.filter(function (x) { return x.done; }).length, all = Calc.schedDays(S.boot.settings || {});
-  if (rc && c.type === 'full-rest') { var tm = nextTrainName(); rc.innerHTML = 'نام زين واشرب مويه' + (tm ? '<span class="tc-nx">بكرة <span class="en">' + esc(tm) + '</span></span>' : ''); }
+  if (rc && c.type === 'full-rest' && !w.querySelector('.tcard [data-act=todaySess]')) { var tm = nextTrainName(); rc.innerHTML = 'نام زين واشرب مويه' + (tm ? '<span class="tc-nx">بكرة <span class="en">' + esc(tm) + '</span></span>' : ''); }
   var x = w.querySelector('.wk-h'); if (x && all && n >= all) { x.classList.add('full'); x.querySelector('span').innerHTML = ic('circle-check-filled') + ' كمّلت أسبوعك'; }
   return w.innerHTML;
 };

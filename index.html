@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '1365bc8d';</script>
-  <script src="/config.js?v=1365bc8d"></script>
+  <script>window.NIDD_V = 'b5aaa700';</script>
+  <script src="/config.js?v=b5aaa700"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1368,6 +1368,14 @@ body:not([data-th="neon"]) .n-ban,body:not([data-th="neon"]) .tc-im{display:none
 
 /* v4.1: نقط الياء والجيم تحت السطر كانت تنقص في عنوان الصفحة (overflow:hidden) */
 .vh-n{padding-bottom:6px!important;margin-bottom:-6px!important}
+
+/* v4.1.1: آيفون يغبّش أعلى الشاشة تحت الساعة، فنزّلنا رأس الصفحات. والصور اللي فوق (n-ban) تبقى مكانها */
+#app.v3{padding-top:calc(env(safe-area-inset-top) + 24px)!important}
+#app.v3 .n-ban,[data-th="neon"] .v-day>.n-ban{margin-top:calc(-24px - env(safe-area-inset-top))!important}
+/* شارة برو في الرأس: توهجها كان ينقص عند حدود الاسم ويطلع مستطيل */
+.vh-n .pbadge{box-shadow:none}
+/* بطاقة اليوم: العنوان فوق والباقي تحت، وإذا كثرت الأسطر (مثل سطر الساعة) ما يركب بعضها على بعض */
+[data-th="neon"] .v-home .tcard.train .tc-head{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-bottom:auto}
 [data-th="neon"] .f-act{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin:14px 0}[data-th="neon"] .f-act button{margin:0;min-height:56px;font-size:17.5px;white-space:nowrap;padding:0 10px}
 @media(max-width:374px){.n-food{gap:10px!important}.n-food .card{padding:6px 12px!important}.n-food .card div{font-size:14.5px!important}.n-food .card small{font-size:12px}.n-food .card i{margin-left:5px!important}.kc-r b{font-size:50px}}
 .f-msg{background:#12233A;border:1px solid #23406B;color:#CFE4FF;border-radius:18px;font-size:15.5px;line-height:1.65;padding:12px 16px;margin-bottom:14px}

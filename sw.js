@@ -1,7 +1,7 @@
 // نِدّ: التخزين المؤقت + تنبيهات OneSignal
 // v3.1.1 (C8): النسخة المخزنة تنعرض فورًا وتتجدد بالخلفية · (W1): ما نخزّن إلا الردود السليمة (res.ok)
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
-var V = '60ef4383', C = 'nidd-' + V;
+var V = '9e15541a', C = 'nidd-' + V;
 var CORE = ['/', '/manifest.webmanifest', '/config.js', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -11,7 +11,13 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('nidd-') === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); })
     .then(function () { return self.clients.claim(); })
     .then(function () { return self.clients.matchAll({ type: 'window' }); })
-    .then(function (cs) { cs.forEach(function (c) { c.postMessage({ nidd: 'updated', v: V }); }); }));
+    .then(function (cs) { return Promise.all(cs.map(function (c) {
+      return new Promise(function (ok) {
+        var ch = new MessageChannel(), t = setTimeout(function () { ok(1); }, 800);
+        ch.port1.onmessage = function () { clearTimeout(t); ok(0); };
+        c.postMessage({ nidd: 'updated', v: V }, [ch.port2]);
+      }).then(function (old) { if (old && c.navigate) c.navigate(c.url).catch(function () {}); }); // بدون انتظار: التحميل يحتاج التفعيل يخلص أول
+    })); }));
 });
 function keep(req, res) {
   if (!res || !res.ok || res.type === 'opaque') return res;

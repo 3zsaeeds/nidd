@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '60ef4383';</script>
-  <script src="/config.js?v=60ef4383"></script>
+  <script>window.NIDD_V = '9e15541a';</script>
+  <script src="/config.js?v=9e15541a"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1413,6 +1413,43 @@ body:not([data-th="neon"]) .n-ban,body:not([data-th="neon"]) .tc-im{display:none
 [data-th="neon"] .col>.list-item>.grow>.en.b:has(+.xs.mut.en){direction:rtl}
 </style>
 
+<style>
+/* v4.1.3: صفحة التثبيت */
+html.ins-on body>*:not(#ins):not(.toast){display:none!important}
+#ins{min-height:100vh;background:#010208 url(/img/big-dumb.webp) center bottom 24px/min(86vw,360px) no-repeat;color:#fff}
+.ins{max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 24px 250px;box-sizing:border-box}
+.ins-h{display:flex;align-items:center;gap:10px;font-size:24px}.ins h1{font-size:31px;line-height:1.4;margin:22px 0 4px;font-weight:700}.ins-s{font-size:18px;color:#C9CCDA;margin:0 0 20px}
+.ins-c{list-style:none;margin:0;padding:4px 18px;background:#151929;border:1px solid #2B3050;border-radius:22px}.ins-c li{display:flex;align-items:center;gap:14px;padding:15px 0;font-size:17px;line-height:1.5}.ins-c li+li{border-top:1px solid #262B45}
+.ins-c b{width:32px;height:32px;border-radius:50%;background:#7B3CFF;display:grid;place-items:center;font-size:16px;flex:none}.ins-c span{flex:1}.ins-c svg{color:#FF6FAB;flex:none}
+.ins-b{display:block;width:100%;box-sizing:border-box;min-height:58px;padding:14px;border:0;border-radius:18px;background:#D92A75;color:#fff;font-family:inherit;font-weight:700;font-size:21px;line-height:1.4;text-align:center;text-decoration:none}
+.ins-n{font-size:15.5px;color:#C9CCDA;margin:14px 0;text-align:center;line-height:1.6}.ins-l{display:block;width:100%;min-height:46px;padding:10px;background:none;border:0;color:#fff;font-family:inherit;font-weight:500;font-size:16px;line-height:1.6;text-align:center;text-decoration:underline}
+.ins-q{background:#fff;border-radius:22px;padding:16px;width:max-content;margin:0 auto 10px}.ins-q img{display:block}
+/* v4.1.3: فيديو الأداء */
+html.vid-on{overflow:hidden}
+#vid{position:fixed;inset:0;z-index:1200;background:rgba(3,5,12,.82);display:flex;align-items:flex-end;justify-content:center}
+.vid-c{width:100%;max-width:560px;background:#151927;color:#fff;border-radius:26px 26px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);box-sizing:border-box}
+.vid-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.vid-h b{flex:1;min-width:0;font-size:19px;line-height:1.35;text-align:right;overflow-wrap:anywhere}.vid-h .vs-x{flex:none}
+.vid-f{aspect-ratio:16/9;background:#05070D;border-radius:16px;overflow:hidden;display:grid}.vid-f iframe{width:100%;height:100%;border:0;display:block}
+.vid-e{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;font-size:16px;line-height:1.6;color:#D5D9E6}.vid-e .ti{font-size:30px;color:#FF8FB8}
+.vid-n{margin:12px 0 2px;font-size:14.5px;color:#B6BDCE;text-align:center}.bad .vid-n{display:none}
+.vid-o{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;color:#fff;font-size:16px;font-weight:500;text-decoration:none}.bad .vid-o{background:#D92A75;border-radius:26px;margin-top:14px;font-weight:700}
+@media(orientation:landscape) and (max-height:480px){.vid-c{max-width:none;width:auto}.vid-f{height:calc(100vh - 92px)}.vid-n,.vid-o{display:none}.bad .vid-o{display:flex}}
+/* v4.1.3: بطاقة اليوم بعد التمرين */
+.v-home .tcard.dn,[data-th="neon"] .v-home:not(.n-more) .tcard.dn{min-height:0;background:#151927;border:1px solid #2A3148;color:#fff;box-shadow:none;padding:16px;gap:11px;justify-content:flex-start}
+.tcard.dn:before,.tcard.dn:after{display:none!important}
+.dn-h{display:flex;align-items:center;gap:13px}.dn-i{width:46px;height:46px;border-radius:50%;background:#12362E;color:#3BE0AE;display:grid;place-items:center;font-size:25px;flex:none}
+.v-home .tcard.dn .tc-title{font-size:23px!important;line-height:1.35;text-align:right;color:#fff}.v-home .tcard.dn .tc-sub{color:#B6BDCE;font-size:15.5px;opacity:1}
+.dn-s{display:flex;background:#1D2336;border-radius:18px;padding:9px 4px}.dn-s div{flex:1;text-align:center}.dn-s div+div{border-right:1px solid #323A54}.dn-s b{display:block;font-size:25px;line-height:1.25;color:#fff}.dn-s span{font-size:14.5px;color:#B6BDCE}
+.dn-l{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;color:#E4E7F0}.dn-l .ti{font-size:20px;color:#FFB04D;flex:none}.dn-l.nx .ti{color:#C3A0FF}
+[data-th="neon"] .v-home .tcard.dn .tc-ghost,.tcard.dn .tc-ghost{min-height:50px;background:#232A40;border:1px solid #39425F;color:#fff;border-radius:26px;width:100%}
+/* v4.1.3: شريط الشهر */
+.mo{padding:14px 14px 16px}.mo-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mo-h div{text-align:center}.mo-h b{display:block;font-size:19px}.mo-h div span{font-size:14.5px;color:var(--mut)}
+.mo-a{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:inherit;font-size:21px;padding:0}
+[data-m]:first-child.mo-a .ti{transform:rotate(180deg)}.mo-g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.mo-g em{font-style:normal;text-align:center;font-size:13px;color:var(--mut)}
+.mo-g button,.mo-g span{height:36px;border:0;border-radius:11px;display:grid;place-items:center;font-family:inherit;font-size:14.5px;padding:0;box-sizing:border-box;color:#9AA3B5;background:#1D2334}.mo-g .f{background:none;color:#7F889D}
+.mo-g button{color:#fff;font-weight:600}.mo-g .i,.mo-l i.i{background:#7B3CFF}.mo-g .c,.mo-l i.c{background:#0A78AD}.mo-g .b{background:linear-gradient(135deg,#7B3CFF 50%,#0A78AD 50%)}.mo-g .t{box-shadow:0 0 0 2px #FF9A4D}
+.mo-l{display:flex;justify-content:center;gap:22px;margin-top:13px;font-size:15px}.mo-l span{display:flex;align-items:center;gap:7px}.mo-l i{width:13px;height:13px;border-radius:4px}
+</style>
 </head>
 <body>
 <div id="nsp" aria-hidden="true"><div class="gw"></div><svg viewBox="0 300 390 230"><defs><linearGradient id="nA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF3B8D"/><stop offset=".55" stop-color="#7B3CFF"/><stop offset="1" stop-color="#00C2FF"/></linearGradient><linearGradient id="nB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF3B8D"/></linearGradient></defs><g transform="translate(129 317.4) scale(1.1)"><path class="ln" pathLength="1" d="M22 88V36Q22 18 36 30L72 70Q84 84 84 66V46" fill="none" stroke="url(#nA)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="96" cy="20" r="12" fill="url(#nB)"/></g><g class="wm" fill="#F3F5FA"><path transform="translate(135.10 486.69)" d="M6.15 -17.91Q5.279999999999999 -17.91 4.785 -18.57Q4.29 -19.229999999999997 4.29 -20.46V-22.77H6.33V-21.09Q6.33 -20.49 6.869999999999999 -20.49Q7.59 -20.49 7.59 -21.54V-23.67H9.629999999999999V-22.35Q9.629999999999999 -21.63 10.26 -21.63Q10.95 -21.63 10.95 -22.35Q10.95 -22.77 10.829999999999998 -23.310000000000002Q10.709999999999999 -23.85 10.469999999999999 -24.449999999999996L12.51 -25.019999999999996Q12.75 -24.33 12.870000000000001 -23.625Q12.99 -22.92 12.99 -22.35Q12.99 -20.79 12.27 -19.919999999999998Q11.549999999999999 -19.049999999999997 10.26 -19.049999999999997Q9.48 -19.049999999999997 8.969999999999999 -19.455Q8.459999999999999 -19.86 8.31 -20.58H8.16Q8.01 -19.2 7.545 -18.555Q7.08 -17.91 6.15 -17.91ZM5.22 0.0Q3.12 0.0 2.01 -1.05Q0.8999999999999999 -2.1 0.8999999999999999 -4.41V-6.42H4.35V-4.5H8.459999999999999Q9.45 -4.5 9.915 -4.8Q10.379999999999999 -5.1 10.379999999999999 -5.79Q10.379999999999999 -6.12 10.245 -6.57Q10.11 -7.02 9.959999999999999 -7.47L7.319999999999999 -15.059999999999999L11.16 -16.41L14.19 -7.739999999999999Q14.52 -6.75 14.85 -6.12Q15.18 -5.49 15.555 -5.13Q15.93 -4.77 16.365000000000002 -4.635Q16.8 -4.5 17.4 -4.5H18.3V-0.8999999999999999L17.4 0.0Q16.14 0.0 15.21 -0.18Q14.28 -0.36 13.544999999999998 -0.8399999999999999Q12.809999999999999 -1.3199999999999998 12.224999999999998 -2.0999999999999996Q11.639999999999999 -2.88 11.1 -4.109999999999999L10.98 -4.05Q10.799999999999999 -2.9699999999999998 10.485 -2.19Q10.17 -1.41 9.69 -0.9299999999999999Q9.209999999999999 -0.44999999999999996 8.52 -0.22499999999999998Q7.83 0.0 6.87 0.0ZM27.39 4.079999999999998 19.95 7.499999999999998 19.08 5.579999999999998 26.519999999999996 2.129999999999999ZM17.400000000000002 -3.5999999999999996 18.3 -4.5H19.17Q20.25 -4.5 20.955 -4.59Q21.66 -4.68 22.095 -4.904999999999999Q22.53 -5.13 22.695 -5.475Q22.86 -5.819999999999999 22.86 -6.33Q22.86 -6.779999999999999 22.785 -7.484999999999999Q22.71 -8.19 22.5 -9.33L21.990000000000002 -12.12L25.26 -12.66L25.71 -9.87Q25.86 -9.06 25.95 -8.07Q26.04 -7.08 26.04 -6.33Q26.04 -3.06 24.435000000000002 -1.53Q22.830000000000002 0.0 19.17 0.0H17.400000000000002ZM22.86 -15.059999999999999Q22.08 -15.059999999999999 21.585 -15.54Q21.09 -16.02 21.09 -17.07Q21.09 -18.119999999999997 21.585 -18.599999999999998Q22.08 -19.08 22.86 -19.08H23.46Q24.24 -19.08 24.735 -18.599999999999998Q25.229999999999997 -18.119999999999997 25.229999999999997 -17.07Q25.229999999999997 -16.02 24.735 -15.54Q24.24 -15.059999999999999 23.46 -15.059999999999999Z"/><path transform="translate(188.02 486.80)" d="M8.7 -9.9 6.6899999999999995 -14.1H6.6V0.0H2.31V-20.939999999999998H7.29L13.02 -11.04L15.03 -6.84H15.12V-20.939999999999998H19.41V0.0H14.43ZM26.009999999999998 -17.43Q24.66 -17.43 24.045 -18.045Q23.43 -18.66 23.43 -19.62V-20.279999999999998Q23.43 -21.24 24.045 -21.854999999999997Q24.66 -22.47 26.009999999999998 -22.47Q27.36 -22.47 27.975 -21.854999999999997Q28.59 -21.24 28.59 -20.279999999999998V-19.62Q28.59 -18.66 27.975 -18.045Q27.36 -17.43 26.009999999999998 -17.43ZM23.79 -15.75H28.229999999999997V0.0H23.79ZM42.03 -2.6399999999999997H41.879999999999995Q41.699999999999996 -2.01 41.309999999999995 -1.4549999999999998Q40.919999999999995 -0.8999999999999999 40.364999999999995 -0.49499999999999994Q39.809999999999995 -0.09 39.105 0.135Q38.4 0.36 37.65 0.36Q34.65 0.36 33.12 -1.755Q31.589999999999996 -3.8699999999999997 31.589999999999996 -7.89Q31.589999999999996 -11.91 33.12 -14.01Q34.65 -16.11 37.65 -16.11Q39.17999999999999 -16.11 40.364999999999995 -15.27Q41.55 -14.43 41.879999999999995 -13.11H42.03V-22.2H46.47V0.0H42.03ZM39.12 -3.2399999999999998Q40.379999999999995 -3.2399999999999998 41.205 -3.8549999999999995Q42.03 -4.47 42.03 -5.55V-10.2Q42.03 -11.28 41.205 -11.895Q40.379999999999995 -12.51 39.12 -12.51Q37.86 -12.51 37.035 -11.625Q36.209999999999994 -10.74 36.209999999999994 -9.24V-6.51Q36.209999999999994 -5.01 37.035 -4.125Q37.86 -3.2399999999999998 39.12 -3.2399999999999998ZM60.269999999999996 -2.6399999999999997H60.12Q59.94 -2.01 59.55 -1.4549999999999998Q59.16 -0.8999999999999999 58.605 -0.49499999999999994Q58.05 -0.09 57.345 0.135Q56.64 0.36 55.89 0.36Q52.89 0.36 51.36 -1.755Q49.83 -3.8699999999999997 49.83 -7.89Q49.83 -11.91 51.36 -14.01Q52.89 -16.11 55.89 -16.11Q57.42 -16.11 58.605000000000004 -15.27Q59.79 -14.43 60.12 -13.11H60.269999999999996V-22.2H64.71V0.0H60.269999999999996ZM57.36 -3.2399999999999998Q58.62 -3.2399999999999998 59.44499999999999 -3.8549999999999995Q60.269999999999996 -4.47 60.269999999999996 -5.55V-10.2Q60.269999999999996 -11.28 59.44499999999999 -11.895Q58.62 -12.51 57.36 -12.51Q56.1 -12.51 55.275000000000006 -11.625Q54.45 -10.74 54.45 -9.24V-6.51Q54.45 -5.01 55.275000000000006 -4.125Q56.1 -3.2399999999999998 57.36 -3.2399999999999998Z"/><rect x="174.00" y="463.00" width="2" height="26.00" rx="1" fill="#3A4157"/></g><g class="sl" fill="#9AA3B5"><path transform="translate(144.03 521.75)" d="M7.308 0.0 6.426 -2.646H2.7720000000000002L1.9180000000000001 0.0H0.308L3.64 -9.772H5.628L8.96 0.0ZM4.634 -8.316H4.564L3.15 -4.0040000000000004H6.034ZM13.914000000000001 0.0Q13.13 0.0 12.745000000000001 -0.399Q12.360000000000001 -0.798 12.360000000000001 -1.512V-10.36H13.886000000000001V-1.246H14.894V0.0ZM19.820000000000004 0.0Q19.036 0.0 18.651000000000003 -0.399Q18.266000000000002 -0.798 18.266000000000002 -1.512V-10.36H19.792V-1.246H20.800000000000004V0.0ZM31.982000000000003 0.0V-3.85L28.622000000000003 -9.772H30.428000000000004L32.80800000000001 -5.418H32.85L35.216 -9.772H36.952000000000005L33.56400000000001 -3.878V0.0ZM42.29800000000001 0.168Q41.54200000000001 0.168 40.91900000000001 -0.09799999999999999Q40.29600000000001 -0.364 39.86200000000001 -0.861Q39.42800000000001 -1.358 39.19000000000001 -2.0650000000000004Q38.952000000000005 -2.7720000000000002 38.952000000000005 -3.64Q38.952000000000005 -4.508 39.19000000000001 -5.215Q39.42800000000001 -5.922 39.86200000000001 -6.4190000000000005Q40.29600000000001 -6.916 40.91900000000001 -7.182Q41.54200000000001 -7.448 42.29800000000001 -7.448Q43.05400000000001 -7.448 43.67700000000001 -7.182Q44.30000000000001 -6.916 44.73400000000001 -6.4190000000000005Q45.168000000000006 -5.922 45.406000000000006 -5.215Q45.644000000000005 -4.508 45.644000000000005 -3.64Q45.644000000000005 -2.7720000000000002 45.406000000000006 -2.0650000000000004Q45.168000000000006 -1.358 44.73400000000001 -0.861Q44.30000000000001 -0.364 43.67700000000001 -0.09799999999999999Q43.05400000000001 0.168 42.29800000000001 0.168ZM42.29800000000001 -1.092Q43.08200000000001 -1.092 43.55800000000001 -1.575Q44.034000000000006 -2.058 44.034000000000006 -3.024V-4.256Q44.034000000000006 -5.222 43.55800000000001 -5.705Q43.08200000000001 -6.188 42.29800000000001 -6.188Q41.51400000000001 -6.188 41.03800000000001 -5.705Q40.56200000000001 -5.222 40.56200000000001 -4.256V-3.024Q40.56200000000001 -2.058 41.03800000000001 -1.575Q41.51400000000001 -1.092 42.29800000000001 -1.092ZM53.74800000000001 -1.204H53.69200000000001Q53.59400000000001 -0.9380000000000001 53.43300000000001 -0.686Q53.272000000000006 -0.434 53.02700000000001 -0.245Q52.78200000000001 -0.056 52.43900000000001 0.05600000000000001Q52.09600000000001 0.168 51.64800000000001 0.168Q50.51400000000001 0.168 49.891000000000005 -0.56Q49.26800000000001 -1.288 49.26800000000001 -2.646V-7.28H50.79400000000001V-2.842Q50.79400000000001 -1.1480000000000001 52.19400000000001 -1.1480000000000001Q52.48800000000001 -1.1480000000000001 52.76800000000001 -1.225Q53.04800000000001 -1.302 53.26500000000001 -1.456Q53.482000000000006 -1.61 53.61500000000001 -1.8479999999999999Q53.74800000000001 -2.086 53.74800000000001 -2.408V-7.28H55.27400000000001V0.0H53.74800000000001ZM67.50600000000001 -5.404 66.42800000000001 -7.476H66.38600000000001V0.0H64.87400000000001V-9.772H66.63800000000002L69.83000000000001 -4.368L70.90800000000002 -2.2960000000000003H70.95000000000002V-9.772H72.46200000000002V0.0H70.69800000000002ZM77.52800000000002 -8.582Q77.05200000000002 -8.582 76.83500000000002 -8.806000000000001Q76.61800000000002 -9.03 76.61800000000002 -9.38V-9.618Q76.61800000000002 -9.968 76.83500000000002 -10.192Q77.05200000000002 -10.416 77.52800000000002 -10.416Q78.00400000000002 -10.416 78.21400000000003 -10.192Q78.42400000000002 -9.968 78.42400000000002 -9.618V-9.38Q78.42400000000002 -9.03 78.21400000000003 -8.806000000000001Q78.00400000000002 -8.582 77.52800000000002 -8.582ZM76.75800000000002 -7.28H78.28400000000002V0.0H76.75800000000002ZM87.04600000000002 -1.204H86.97600000000001Q86.73800000000001 -0.56 86.19900000000001 -0.196Q85.66000000000003 0.168 84.93200000000002 0.168Q83.54600000000002 0.168 82.79000000000002 -0.8330000000000001Q82.03400000000002 -1.834 82.03400000000002 -3.64Q82.03400000000002 -5.446 82.79000000000002 -6.447Q83.54600000000002 -7.448 84.93200000000002 -7.448Q85.66000000000003 -7.448 86.19900000000001 -7.091Q86.73800000000001 -6.734 86.97600000000001 -6.0760000000000005H87.04600000000002V-10.36H88.57200000000002V0.0H87.04600000000002ZM85.39400000000002 -1.1480000000000001Q86.09400000000002 -1.1480000000000001 86.57000000000002 -1.491Q87.04600000000002 -1.834 87.04600000000002 -2.394V-4.886Q87.04600000000002 -5.446 86.57000000000002 -5.789Q86.09400000000002 -6.132000000000001 85.39400000000002 -6.132000000000001Q84.59600000000002 -6.132000000000001 84.12000000000002 -5.621Q83.64400000000002 -5.11 83.64400000000002 -4.2700000000000005V-3.0100000000000002Q83.64400000000002 -2.17 84.12000000000002 -1.659Q84.59600000000002 -1.1480000000000001 85.39400000000002 -1.1480000000000001ZM97.33400000000003 -1.204H97.26400000000002Q97.02600000000002 -0.56 96.48700000000002 -0.196Q95.94800000000004 0.168 95.22000000000003 0.168Q93.83400000000003 0.168 93.07800000000003 -0.8330000000000001Q92.32200000000003 -1.834 92.32200000000003 -3.64Q92.32200000000003 -5.446 93.07800000000003 -6.447Q93.83400000000003 -7.448 95.22000000000003 -7.448Q95.94800000000004 -7.448 96.48700000000002 -7.091Q97.02600000000002 -6.734 97.26400000000002 -6.0760000000000005H97.33400000000003V-10.36H98.86000000000003V0.0H97.33400000000003ZM95.68200000000003 -1.1480000000000001Q96.38200000000003 -1.1480000000000001 96.85800000000003 -1.491Q97.33400000000003 -1.834 97.33400000000003 -2.394V-4.886Q97.33400000000003 -5.446 96.85800000000003 -5.789Q96.38200000000003 -6.132000000000001 95.68200000000003 -6.132000000000001Q94.88400000000003 -6.132000000000001 94.40800000000003 -5.621Q93.93200000000003 -5.11 93.93200000000003 -4.2700000000000005V-3.0100000000000002Q93.93200000000003 -2.17 94.40800000000003 -1.659Q94.88400000000003 -1.1480000000000001 95.68200000000003 -1.1480000000000001Z"/></g></svg></div>
@@ -1478,7 +1515,8 @@ var Calc = (function () {
     var feel = ws[ws.length - 1].rir, iso = e.type !== 'compound', fs = iso ? 2.5 : 5;
     if (e.equip === 'dumbbell') fs = iso ? 1 : 2;
     var isDb = e.equip === 'dumbbell';
-    if (feel === 0) { var dn = Math.round((t - fs) * 100) / 100; if (isDb) dn = dbDown(dn); return dn > 0 ? { mode: 'down', w: dn, last: t, feel: 'hard' } : { mode: 'same', w: t, last: t, feel: 'hard' }; }
+    // v4.1.3: «ثقيلة» تنزّل الوزن بس إذا العدّات تحت الحد الأدنى. داخل المدى = نفس الوزن، وكمّل الحد الأعلى = زيادة عادية
+    if (feel === 0 && min && ws.some(function (x) { return +x.r < min; })) { var dn = Math.round((t - fs) * 100) / 100; if (isDb) dn = dbDown(dn); return dn > 0 ? { mode: 'down', w: dn, last: t, feel: 'hard' } : { mode: 'same', w: t, last: t, feel: 'hard' }; }
     if (feel === 3) {
       var allMax = max && ws.every(function (x) { return +x.r >= max; }), allMin = !min || ws.every(function (x) { return +x.r >= min; });
       if (iso && !allMax) return { mode: 'reps', w: t, last: t, feel: 'easy', reps: max };
@@ -1563,14 +1601,17 @@ var Calc = (function () {
     var style = p.style || 'balanced';
     var h = (+p.height || 170) / 100, kg = +p.weight || 70;
     var bmi = kg / (h * h);
+    // v4.1.3: أقل من 18 أو وزنه ناقص ما ينقّص، واللي وزنه عالي ما ياخذ فائض تضخيم (إلا المتقدم). السعرات = الاحتياج
+    var down = goal === 'cut' || goal === 'lose' || goal === 'recomp', guard = down && +p.age > 0 && +p.age < 18 ? 'teen' : down && bmi < 18.5 ? 'under' : goal === 'bulk' && bmi >= 30 && p.level !== 'advanced' ? 'bulk' : '';
     var b = bmr({ sex: p.sex, age: +p.age || 30, height: +p.height || 170, weight: kg });
     var f = factor(p.days, p.active), tdee = b * f;
     var pct = { cut: -0.20, recomp: -0.10, lose: bmi >= 30 ? -0.25 : -0.20, bulk: 0.10, fit: 0 }[goal] || 0;
+    if (guard) pct = 0;
     var floor = p.sex === 'female' ? 1200 : 1500;
     // v3.1 (C2): فائض التضخيم = الأقل من 10% من الاحتياج أو 350 سعرة
     var delta = goal === 'bulk' ? Math.min(tdee * pct, 350) : tdee * pct;
     var kcal = Math.max(floor, goal === 'bulk' ? Math.floor((tdee + delta) / 50) * 50 : rnd(tdee + delta, 50));
-    if (+p.adj) kcal = Math.max(floor, kcal + Math.round(+p.adj / 50) * 50); // v3.2 (A6): تعديل أسبوعي وافق عليه المستخدم
+    if (+p.adj && !(guard && guard !== 'bulk' && +p.adj < 0)) kcal = Math.max(floor, kcal + Math.round(+p.adj / 50) * 50); // v3.2 (A6): تعديل أسبوعي وافق عليه المستخدم
     var basis = bmi >= 30 ? (+p.targetWeight > 0 ? +p.targetWeight : 25 * h * h) : kg;
     var unavailable = goal === 'bulk' && (style === 'lowcarb' || style === 'keto');
     var m = macroSplit(kcal, goal, style, basis);
@@ -1579,7 +1620,7 @@ var Calc = (function () {
     if (style === 'keto' || style === 'lowcarb') warn.push('doctor');
     return {
       kcal: kcal, tdee: Math.round(tdee), bmr: Math.round(b), factor: f, pct: pct, goal: goal, style: style, floor: kcal === floor,
-      protein: m.protein, fat: m.fat, carbs: m.carbs, locked: false, unavailable: unavailable, kP: m.protein * 4, kF: m.fat * 9, kC: m.carbs * 4, basis: r1(basis), bmi: r1(bmi), warn: warn
+      protein: m.protein, fat: m.fat, carbs: m.carbs, locked: false, unavailable: unavailable, kP: m.protein * 4, kF: m.fat * 9, kC: m.carbs * 4, basis: r1(basis), bmi: r1(bmi), warn: warn, guard: guard
     };
   }
   /**
@@ -1689,6 +1730,11 @@ var Calc = (function () {
   function repsAr(n) { return n === 1 ? 'عدّة وحدة' : n === 2 ? 'عدّتين' : n >= 3 && n <= 10 ? n + ' عدّات' : n + ' عدّة'; }
 
   /* ===================== جلسة محلية (قبل ما توصل السيرفر) ===================== */
+  /**
+   * v4.1.3: جلسة خفيفة (lite: 1 أسبوع تخفيف، 2 يوم تعب) ما تصير «آخر مرة» لتمرين، إلا إذا شال فيها مثل وزنه العادي أو أكثر.
+   * أول مرة للتمرين تنحسب عادي.
+   */
+  function liteSkip(s, sets, last) { return !!(+s.lite && last && top(work(last)) > 0 && top(work({ sets: sets })) < top(work(last))); }
   /** يطبّق جلسة من صندوق الصادر على نسخة الواجهة (نفس منطق computeStats_ في السيرفر) */
   function applySession(b, s) {
     if (!b || !s || (b.sessions || []).some(function (x) { return x.id === s.id; })) return b;
@@ -1697,7 +1743,8 @@ var Calc = (function () {
     (s.sets || []).forEach(function (x) { (byEx[x.exId] = byEx[x.exId] || []).push(x); });
     Object.keys(byEx).forEach(function (ex) {
       var arr = byEx[ex].sort(function (a, c) { return a.setNo - c.setNo; }).map(function (x) { var o = { w: +x.w || 0, r: +x.r || 0, wu: !!x.wu }; if (x.late) o.late = true; if (x.rir != null && x.rir !== '') o.rir = +x.rir; return o; });
-      if (!b.last[ex] || b.last[ex].date <= s.date) { if (b.last[ex]) b.prev[ex] = b.last[ex]; b.last[ex] = { date: s.date, sets: arr }; }
+      if (liteSkip(s, arr, b.last[ex])) { /* v4.1.3: جلسة تخفيف أو تعب: ما تدخل في الوزن المقترح */ }
+      else if (!b.last[ex] || b.last[ex].date <= s.date) { if (b.last[ex]) b.prev[ex] = b.last[ex]; b.last[ex] = { date: s.date, sets: arr }; }
       var ws = arr.filter(function (x) { return !x.wu; });
       if (!ws.length) return;
       var bw = 0, be = 0, v = 0, pw = 0, pe = 0;
@@ -1718,6 +1765,7 @@ var Calc = (function () {
     });
     var o = { id: s.id, date: s.date, dayId: s.dayId, dayName: s.dayName, duration: +s.duration || 0, sets: cnt, volume: Math.round(vol), pending: true };
     if (s.rpe) o.rpe = +s.rpe;
+    if (+s.lite) o.lite = +s.lite;
     if (s.cardio && s.cardio.length) o.cardio = s.cardio;
     b.sessions.unshift(o);
     b.sessions.sort(function (a, c) { return a.date < c.date ? 1 : a.date > c.date ? -1 : 0; });
@@ -2152,6 +2200,31 @@ var Calc = (function () {
     var n = noTrim ? 0 : LEVEL_N[level];
     return n ? out.slice(0, n) : out;
   }
+  /**
+   * v4.1.3: البرنامج كامل حسب المستوى (كل الأيام مع بعض). نفس عدد التمارين (5 و7)، وبعدها:
+   * ١) أي عضلة من الأربع ناقصة طول الأسبوع (سمانة، بطن، باي، تراي) ينضاف لها تمرين واحد مجموعتين في يومها، واليوم الأقصر أول
+   * ٢) مجموعات الظهر بالأسبوع: المبتدئ 16 والمتوسط 20 كحد أعلى (ننقص مجموعة من آخر تمارين الظهر، وأقل شي مجموعتين)
+   */
+  var MUST = ['triceps', 'biceps', 'calves', 'abs'], BACK_MAX = { beginner: 16, intermediate: 20 };
+  function levelizeAll(days, level, lib) {
+    var out = (days || []).map(function (d) { return levelize(d, level, lib); });
+    if (!LEVEL_N[level]) return out;
+    var mus = function (it) { return ((lib || {})[it.ex] || {}).muscle; };
+    MUST.forEach(function (m) {
+      if (out.some(function (d) { return d.some(function (it) { return mus(it) === m; }); })) return;
+      var best = null;
+      days.forEach(function (d, i) { levelize(d, level, lib, true).forEach(function (it) { if (mus(it) === m && !out[i].some(function (x) { return x.ex === it.ex; }) && (!best || out[i].length < out[best[0]].length)) best = [i, it]; }); });
+      if (!best) return;
+      var c = {}; for (var k in best[1]) c[k] = best[1][k]; c.sets = 2; out[best[0]].push(c);
+    });
+    var bk = []; out.forEach(function (d, i) { d.forEach(function (it, j) { if (mus(it) === 'back') bk.push([i, j]); }); });
+    var n = bk.reduce(function (a, p) { return a + (+out[p[0]][p[1]].sets || 0); }, 0);
+    bk.sort(function (a, b) { return b[1] - a[1]; }).forEach(function (p) {
+      var it = out[p[0]][p[1]]; if (n <= BACK_MAX[level] || it.sets <= 2) return;
+      var c = {}; for (var k in it) c[k] = it[k]; c.sets = it.sets - 1; n--; out[p[0]][p[1]] = c;
+    });
+    return out;
+  }
   /** v4: وزن البداية للمبتدئ = نسبة من وزن جسمه حسب نوع التمرين والجنس. العزل: أخف وزن */
   var PUSH_M = { chest: 1, shoulders: 1, triceps: 1 }, PULL_M = { back: 1, biceps: 1, forearms: 1 }, LEG_M = { quads: 1, hamstrings: 1, glutes: 1 };
   var START_PCT = { push: [0.30, 0.20], pull: [0.35, 0.25], legs: [0.60, 0.45] };
@@ -2173,25 +2246,32 @@ var Calc = (function () {
     return Math.max(mn, Math.round(w / st) * st);
   }
   /**
-   * v4: أسبوع تخفيف تلقائي كل 7 أسابيع (بين 6 و 8) من أول أسبوع تمرين، بشرط إنه تمرن 4 أسابيع على الأقل من آخر 6.
-   * sessions: [{date}] · يرجع true لو هذا الأسبوع تخفيف
+   * v4.1.3: المرحلة = 6 أسابيع متمرَّنة ثم أسبوع تخفيف. أسبوع الغياب ما ينحسب، والغياب أسبوعين ورا بعض يصفّر العداد.
+   * الكارديو لحاله (dayId = act) ما ينحسب أسبوع حديد. sessions: [{date, dayId, lite}]
+   * يرجع {on, canSkip} أو {on, forced} (بعد التأجيل) أو false
    */
+  var DL_FROM = '2027-01-03'; // أول أحد بعد نشر v4.1.3: من هنا نعتمد على علامة lite بدل الافتراض
   function deload(sessions, today, st) {
-    st = st || {};
-    var wn0 = weekStart(today), skip = String(st.deloadSkip || '');
-    var now = deloadBase(sessions, today), prev = deloadBase(sessions, addDays(wn0, -7));
-    if (prev && skip === addDays(wn0, -7)) return { on: 1, forced: 1 }; // أجّله أسبوع: الحين إلزامي
-    if (now && skip === wn0) return false; // تأجّل
-    return now ? { on: 1, canSkip: 1 } : false;
-  }
-  function deloadBase(sessions, today) {
-    var ds = (sessions || []).map(function (s) { return String(s.date || '').slice(0, 10); }).filter(Boolean).sort();
-    if (!ds.length) return false;
-    var w0 = weekStart(ds[0]), wn = weekStart(today), k = Math.round(diff(w0, wn) / 7);
-    if (k < 6 || k % 7 !== 6) return false;
-    var wk = {};
-    ds.forEach(function (d) { var x = Math.round(diff(weekStart(d), wn) / 7); if (x >= 1 && x <= 6) wk[x] = 1; });
-    return Object.keys(wk).length >= 4;
+    var skip = String((st || {}).deloadSkip || ''), wn = weekStart(today), wk = {}, first = '';
+    (sessions || []).forEach(function (s) {
+      var d = String(s.date || '').slice(0, 10); if (!d || s.dayId === 'act') return;
+      var w = weekStart(d), x = (wk[w] = wk[w] || { lite: 0 }); if (+s.lite === 1) x.lite = 1;
+      if (!first || w < first) first = w;
+    });
+    if (!first) return false;
+    var n = 0, gap = 0, post = false; // post: تأجّل الأسبوع اللي قبل
+    for (var w = first; w < wn; w = addDays(w, 7)) {
+      var t = wk[w];
+      if (t && t.lite) { n = 0; gap = 0; post = false; continue; } // أسبوع تخفيف صار فعلاً: مرحلة جديدة
+      if (n >= 6) {
+        if (skip === w || (w >= DL_FROM && t)) { post = true; continue; } // تمرّن عادي بدل التخفيف
+        n = 0; gap = t ? 0 : 1; post = false; continue; // أسبوع تخفيف أو راحة: مرحلة جديدة
+      }
+      if (t) { n++; gap = 0; } else if (++gap >= 2) n = 0;
+    }
+    if (n < 6) return false;
+    if (post) return { on: 1, forced: 1 };
+    return skip === wn ? false : { on: 1, canSkip: 1 };
   }
   /** المبتدئ أول أسبوعين: مجموعة أقل في تمارين العزل، وأقل شي مجموعتين */
   function beginnerSets(e, sets) {
@@ -2339,7 +2419,7 @@ var Calc = (function () {
   return {
     prStep: prStep, prText: prText, repsAr: repsAr, macroSplit: macroSplit, muscleGroups: muscleGroups, GROUPS: GROUPS, relDate: relDate, MONTHS: MONTHS,
     toolize: toolize, sameMove: sameMove, subReason: subReason, coverage: coverage, headsOf: headsOf, slotOf: function (id) { return SLOT_OF[id]; }, TOOL_AR: TOOL_AR, slug: slug,
-    inc: inc, suggest: suggest, recommend: recommend, levelize: levelize, startWeight: startWeight, startKind: startKind, deload: deload, SPORT_K: SPORT_K, EFF_V: EFF_V, sportName: sportName, sportKcal: sportKcal, dbUp: dbUp, dbDown: dbDown, cardioGoal: cardioGoal, ACTS: ACTS, ACT_AR: ACT_AR, SPORTS: SPORTS, actMet: actMet, dayKind: dayKind, beginnerSets: beginnerSets, factor: factor, bmr: bmr, targets: targets, foodPlan: foodPlan, schedDays: schedDays, isFullRest: isFullRest, needsRefresh: needsRefresh,
+    inc: inc, suggest: suggest, recommend: recommend, levelize: levelize, levelizeAll: levelizeAll, startWeight: startWeight, startKind: startKind, deload: deload, liteSkip: liteSkip, SPORT_K: SPORT_K, EFF_V: EFF_V, sportName: sportName, sportKcal: sportKcal, dbUp: dbUp, dbDown: dbDown, cardioGoal: cardioGoal, ACTS: ACTS, ACT_AR: ACT_AR, SPORTS: SPORTS, actMet: actMet, dayKind: dayKind, beginnerSets: beginnerSets, factor: factor, bmr: bmr, targets: targets, foodPlan: foodPlan, schedDays: schedDays, isFullRest: isFullRest, needsRefresh: needsRefresh,
     cardioMet: cardioMet, liftMet: liftMet, kcal: kcal, load: load, strainOf: strainOf, dayStrain: dayStrain, strainLabel: strainLabel,
     RPE_WORDS: RPE_WORDS, CARDIO: CARDIO, applySession: applySession, progress: progress, kcalCheck: kcalCheck, muscleVol: muscleVol, warmup: warmup, cardioEntries: cardioEntries, home: home, cardioPlan: cardioPlan, weekStart: weekStart, addDays: addDays
   };
@@ -2370,7 +2450,7 @@ var Food = (function () {
     whey: ['بروتين واي', 30, 120, 24, 3, 2, 'scoop', 30, ['dairy']],
     milk: ['حليب قليل الدسم', 240, 101, 8, 12, 2, 'cup', 240, ['dairy']],
     banana: ['موز', 120, 107, 1, 28, 0, 'pc', 120, ['fruit']],
-    oats: ['شوفان (ني)', 60, 233, 10, 40, 4, 'cup', 80, ['grain']],
+    oats: ['شوفان (ني)', 60, 233, 10, 40, 4, 'cup', 80, ['grain', 'gluten']],
     gyog: ['زبادي يوناني خالي الدسم', 170, 100, 17, 6, 1, 'can', 170, ['dairy']],
     dates: ['تمر', 30, 85, 1, 23, 0, 'date', 10, ['fruit']],
     almond: ['لوز', 15, 87, 3, 3, 8, 'pc', 1.25, ['nuts']],
@@ -2382,11 +2462,11 @@ var Food = (function () {
     cslice: ['جبن شرائح لايت', 20, 46, 4, 1, 3, 'slice', 20, ['dairy']],
     tortilla: ['خبز تورتيلا بر', 90, 261, 7, 43, 6, 'loaf', 60, ['gluten']],
     chicken: ['صدر دجاج مشوي', 160, 264, 50, 0, 6, 'palm', 120, ['poultry']],
-    hummus: ['حمص بالطحينة', 30, 50, 2, 4, 3, 'tbsp', 15, ['legume']],
+    hummus: ['حمص بالطحينة', 30, 50, 2, 4, 3, 'tbsp', 15, ['legume', 'sesame']],
     rice: ['رز بسمتي مطبوخ', 250, 325, 7, 70, 1, 'cup', 160, ['grain']],
     lamb: ['لحم غنم بدون شحم', 170, 391, 44, 0, 24, 'palm', 100, ['red']],
     laban: ['لبن قليل الدسم', 240, 96, 8, 12, 2, 'cup', 240, ['dairy']],
-    jareesh: ['جريش مطبوخ', 430, 357, 13, 80, 1, 'cup', 170, ['grain', 'dairy']],
+    jareesh: ['جريش مطبوخ', 430, 357, 13, 80, 1, 'cup', 170, ['grain', 'dairy', 'gluten']],
     hammour: ['سمك هامور مشوي', 220, 260, 53, 0, 3, 'palm', 125, ['fish']],
     mince: ['لحم مفروم قليل الدسم (مطبوخ)', 150, 326, 39, 0, 18, 'palm', 100, ['red']],
     pasta: ['مكرونة مطبوخة', 170, 269, 10, 53, 2, 'cup', 140, ['gluten']],
@@ -2408,7 +2488,7 @@ var Food = (function () {
     popcorn: ['فشار بدون زبدة', 24, 93, 3, 19, 1, 'cup', 8, ['grain']],
     orange: ['برتقال', 150, 71, 1, 18, 0, 'pc', 150, ['fruit']],
     sweet: ['حلى (قطعة صغيرة)', 60, 210, 3, 27, 10, 'piece', 60, ['sweets']],
-    soup: ['شوربة شوفان أو عدس', 250, 150, 8, 23, 3, 'plate', 250, ['grain', 'legume']],
+    soup: ['شوربة شوفان أو عدس', 250, 150, 8, 23, 3, 'plate', 250, ['grain', 'legume', 'gluten']],
     pb: ['زبدة فول سوداني', 16, 94, 4, 3, 8, 'tbsp', 16, ['nuts']]
   };
   // المجموعات اللي يقدر يستبعدها كاملة (الإعدادات ← «ما آكله»)
@@ -2597,6 +2677,222 @@ var Food = (function () {
 })();
 
 if (typeof module !== 'undefined') module.exports.Food = Food;
+/* نِدّ — محرك الأكل الجديد (تجربة): السعرات ← الماكروز ← الوجبات ← الكميات */
+var Food2=(function(){
+// id:[الاسم, جرام, سعرات, بروتين, كارب, دهون, مجموعات, أقل, أعلى, خطوة, أعلى باليوم, وحدة, جرام الوحدة]
+var F={
+egg:['بيض',50,72,6.3,.4,4.8,['egg'],50,150,50,250,'حبة',50],eggw:['بياض بيض',33,17.16,3.6,0.23,0.07,['egg'],33,99,33,165,'بياض حبة',33],
+fava:['فول مدمس',170,187,12.92,33.49,0.68,['legume'],85,255,85,255,'كوب',170],hummus:['حمص بالطحينة',30,71.1,2.34,4.5,5.34,['legume','sesame'],15,90,15,120,'ملعقة كبيرة',15],lentil:['عدس مطبوخ',200,232,18,40,.8,['legume'],100,300,50,300,'كوب',200],beans:['فاصوليا مطبوخة',170,236.3,16.49,42.67,0.68,['legume'],85,255,85,255,'كوب',170],
+oil:['زيت زيتون',5,44.2,0,0,5,[],5,15,5,50,'ملعقة صغيرة',5],salad:['سلطة خضار',150,38,2,8,.3,['veg'],75,225,75,450,'صحن',150],sveg:['خضار مطبوخة',150,53,3,9,.8,['veg'],75,225,75,450,'صحن',150],tomsauce:['صلصة طماطم',120,36,2,7,.3,['veg'],60,120,60,240,'كوب',240],cauli:['رز قرنبيط',150,38,3,7,.5,['veg'],75,300,75,450,'كوب',150],
+toast:['توست بر',30,75.6,3.75,12.81,1.05,['gluten'],30,120,30,240,'شريحة',30],arab:['خبز عربي بر',60,157.2,5.88,33.54,1.02,['gluten'],30,120,30,240,'رغيف',60],tortilla:['خبز تورتيلا بر',60,186,5.88,27.54,5.88,['gluten'],60,120,60,180,'رغيف',60],pasta:['مكرونة مطبوخة',140,221,8.1,43,1.3,['gluten'],70,350,35,350,'كوب',140],
+rice:['رز بسمتي مطبوخ',160,208,4.3,45,.5,['grain'],80,360,40,560,'كوب',160],brice:['رز بني مطبوخ',180,221.4,4.86,46.08,1.8,['grain'],90,360,45,540,'كوب',180],oats:['شوفان',80,303.2,10.56,54.16,5.2,['grain','gluten'],20,120,20,160,'كوب',80],jareesh:['جريش مطبوخ',170,141,5.1,31.6,.4,['gluten','dairy'],170,340,85,340,'كوب',170],quinoa:['كينوا مطبوخة',180,216,7.9,38,3.5,['grain'],45,270,45,360,'كوب',180],corn:['كورن فليكس',30,107,2,25,.1,['grain','gluten'],30,90,15,90,'كوب',30],ricecake:['كعك رز',9,35,.7,7.3,.3,['grain'],18,54,9,72,'حبة',9],
+potato:['بطاطس مسلوقة',150,130,2.8,30,.2,['starch'],75,450,75,525,'حبة',150],sweetpot:['بطاطا حلوة مشوية',150,135,3,31,.2,['starch'],75,450,75,525,'حبة',150],
+chicken:['صدر دجاج مشوي',120,198,37.2,0,4.3,['poultry'],60,240,30,390,'قطعة بحجم الكف',120],thigh:['فخذ دجاج بدون جلد',120,214.8,29.76,0,9.84,['poultry'],60,240,30,360,'قطعة بحجم الكف',120],turkey:['شرائح ديك رومي',20,21,3.4,.8,.4,['poultry'],60,100,20,140,'شريحة',20],
+lamb:['لحم غنم بدون شحم',100,230,26,0,14,['red'],50,225,25,250,'قطعة بحجم الكف',100],mince:['لحم مفروم قليل الدسم',100,230,28.5,0,12,['red'],50,225,25,300,'قطعة بحجم الكف',100],steak:['ستيك قليل الدهن',100,200,29,0,8.8,['red'],50,225,25,300,'قطعة بحجم الكف',100],
+hammour:['هامور مشوي',120,142,29,0,1.6,['fish'],60,240,30,300,'قطعة بحجم الكف',120],shrimp:['روبيان',120,119,28.8,.2,.4,['fish'],60,240,30,300,'كف',120],tuna:['تونة بالماء مصفّاة',120,139,31,0,1,['fish'],60,180,30,180,'علبة',120],salmon:['سلمون مشوي',120,247,26.5,0,14.8,['fish'],60,210,30,240,'قطعة بحجم الكف',120],
+whey:['بروتين واي',30,120,24,3,2,['dairy'],30,45,15,75,'سكوب',30],milk:['حليب قليل الدسم',240,101,8,12,2.4,['dairy'],120,360,120,720,'كوب',240],milkf:['حليب كامل الدسم',240,149,8,12,8,['dairy'],120,480,120,960,'كوب',240],laban:['لبن قليل الدسم',240,96,8,12,2,['dairy'],120,240,120,480,'كوب',240],gyog:['زبادي يوناني خالي الدسم',170,100,17,6,.7,['dairy'],85,340,85,510,'علبة',170],cream:['زبادي يوناني كامل الدسم',170,165,15,7,8.5,['dairy'],85,340,85,510,'علبة',170],cottage:['جبن قريش قليل الدسم',110,89.1,11.55,5.28,2.53,['dairy'],110,220,55,330,'كوب',220],labneh:['لبنة',20,34.6,1.2,1.6,2.6,['dairy'],40,80,20,120,'ملعقة كبيرة',20],cslice:['جبن شرائح لايت',20,48,3.52,2.12,2.82,['dairy'],20,60,20,80,'شريحة',20],feta:['جبن فيتا',30,80,4.2,1.2,6.4,['dairy'],15,60,15,90,'قطعة',30],halloumi:['حلوم مشوي',30,93.9,7.2,0.51,7.2,['dairy'],30,120,30,120,'شريحة',30],
+banana:['موز',120,107,1.3,27.5,.4,['fruit'],60,120,60,240,'حبة',120],apple:['تفاح',180,94,.5,25,.3,['fruit'],90,180,90,360,'حبة',180],orange:['برتقال',150,71,1.4,17.6,.2,['fruit'],150,300,75,300,'حبة',150],straw:['فراولة',150,48,1,11.5,.4,['fruit'],75,300,75,300,'كوب',150],dates:['تمر',10,28.2,0.25,7.5,0.04,['fruit'],20,60,10,90,'تمرة',10],avocado:['أفوكادو',160,256,3.2,13.6,23.5,['fruit'],40,160,40,200,'حبة',160],
+almond:['لوز',10,58,2.1,2.2,5,['nuts'],10,40,5,70,'حبات',1.25],walnut:['عين جمل',10,65,1.5,1.4,6.5,['nuts'],10,40,10,60,'ملعقة كبيرة',10],pb:['زبدة فول سوداني',16,94,3.6,3.5,8,['nuts'],16,48,8,64,'ملعقة كبيرة',16],tahini:['طحينة',15,89,2.6,3.2,8,['sesame'],15,30,7.5,60,'ملعقة كبيرة',15],olive:['زيتون',30,40,.3,1.8,3.6,['fruit'],15,60,15,90,'حبات',4],honey:['عسل',20,61,0,16.5,0,[],10,40,10,60,'ملعقة كبيرة',20],
+soup:['شوربة شوفان',250,150,6,23,3.5,['grain','gluten'],125,250,125,250,'صحن',250],sweet:['حلى',30,105,1.5,13.5,5,['sweets'],30,60,30,60,'قطعة',30],butter:['زبدة',5,35.85,0.04,0.01,4.05,['dairy'],5,20,5,40,'ملعقة صغيرة',5],mayo:['مايونيز',15,102,.2,.1,11.2,['egg'],15,30,15,45,'ملعقة كبيرة',15],seeds:['بذور دوار الشمس',10,58,2.1,2,5.1,[],10,20,10,30,'ملعقة كبيرة',10]};
+var G={};Object.keys(F).forEach(function(k){var x=F[k];G[k]={k:x[2]/x[1],p:x[3]/x[1],c:x[4]/x[1],f:x[5]/x[1]}});
+/* الوصفات: [id, الوجبة, الاسم, النمط: n عادي / l قليل كارب / k كيتو, المكونات]. «?» = اختياري */
+var R=[
+['b1','b','شكشوكة وخبز','n','egg eggw? tomsauce oil toast feta? salad?'],['b2','b','شوفان بالحليب والموز','n','oats milk banana whey? pb? honey? almond?'],['b3','b','زبادي يوناني بالشوفان والتمر','n','gyog oats dates almond? honey? whey?'],['b4','b','بيض وجبن قريش وتوست','n','egg eggw? cottage toast salad? oil? olive?'],['b5','b','لبنة وبيض وخبز بر','n','labneh egg eggw? arab salad? oil? honey?'],['b6','b','فول وبيض وخبز','n','fava egg eggw? arab salad? oil'],['b7','b','ساندويتش دجاج بالحمص','n','chicken hummus arab salad? oil? banana?'],['b8','b','توست بالأفوكادو والبيض','n','egg eggw? avocado toast salad? oil? orange?'],['b9','b','فول بالطحينة وخبز','n','fava tahini arab salad? oil? dates?'],['b10','b','بطاطس وبيض','n','egg eggw? potato sveg? oil orange?'],['b11','b','شوفان بزبدة الفول والتمر','n','oats pb dates banana? whey?'],['b12','b','راب ديك رومي','n','turkey tortilla avocado? cslice? salad? banana?'],['b13','b','رز وبيض وديك رومي','n','rice egg turkey sveg? oil dates?'],['b14','b','شوفان بالموز والبذور','n','oats banana seeds dates? turkey? whey? honey?'],['b15','b','بطاطا حلوة وديك رومي وأفوكادو','n','sweetpot turkey avocado salad? oil? orange?'],
+['l1','l','كبسة دجاج','n','chicken rice salad? oil laban?'],['l2','l','كبسة لحم','n','lamb rice salad? oil? laban?'],['l3','l','سمك مشوي ورز','n','hammour rice salad? oil tahini? laban?'],['l4','l','مكرونة باللحم المفروم','n','mince pasta tomsauce? salad? oil? feta?'],['l5','l','دجاج مع بطاطا حلوة','n','chicken sweetpot sveg? oil hummus?'],['l6','l','مندي دجاج','n','thigh rice salad? oil? laban?'],['l7','l','ستيك مع بطاطس','n','steak potato sveg? oil hummus?'],['l8','l','روبيان مع رز بني','n','shrimp brice salad? oil avocado?'],['l9','l','دجاج مع كينوا','n','chicken quinoa sveg? oil avocado? orange?'],['l10','l','مجدرة عدس ورز وبيض','n','lentil rice egg salad? oil laban?'],['l11','l','مكرونة بالدجاج','n','chicken pasta tomsauce? salad? oil feta?'],['l12','l','فاصوليا ورز','n','beans rice salad? oil chicken? laban?'],['l13','l','تونة وبطاطس وبيض','n','tuna potato egg salad? oil'],
+['d1','d','ساندويتش تونة','n','tuna toast salad? oil laban? avocado?'],['d2','d','دجاج مشوي مع بطاطس','n','chicken potato sveg? oil hummus?'],['d3','d','شاورما دجاج بيتية','n','chicken arab hummus? salad? oil tahini?'],['d4','d','سلمون مع رز','n','salmon rice salad? oil?'],['d5','d','كفتة وخبز','n','mince arab hummus? salad? oil? laban?'],['d6','d','عدس ودجاج','n','lentil chicken toast? salad? oil'],['d7','d','أومليت وتوست','n','egg eggw? toast sveg? oil feta? orange?'],['d8','d','راب دجاج','n','chicken tortilla cslice? salad? oil? avocado?'],['d9','d','روبيان وخبز','n','shrimp arab sveg? oil avocado?'],['d10','d','بيض وبطاطس','n','egg eggw? potato sveg? oil hummus?'],['d11','d','فاصوليا وخبز','n','beans arab salad? oil tuna?'],['d12','d','ستيك مع بطاطا حلوة','n','steak sweetpot sveg? oil?'],
+['s1','s','زبادي يوناني وتمر','n','gyog dates almond?'],['s2','s','موز ولوز','n','banana almond'],['s3','s','تمر ولبن','n','dates laban almond?'],['s4','s','تفاحة وزبدة فول سوداني','n','apple pb'],['s5','s','واي وموزة','n','whey banana milkf?'],['s6','s','توست وجبن قريش','n','cottage toast honey?'],['s7','s','برتقالة وعين جمل','n','orange walnut'],['s8','s','تفاحة وبيض','n','apple egg'],['s9','s','كعك رز وحمص','n','ricecake hummus turkey?'],['s10','s','برتقالة وديك رومي','n','orange turkey'],['s11','s','تمر وبذور','n','dates seeds'],['s12','s','موز وديك رومي','n','banana turkey seeds?'],
+['x1','x','ساندويتش زبدة فول وعسل','n','toast pb honey milkf? banana?'],['x2','x','سموذي الشوفان والموز','n','oats banana milkf pb? honey? whey?'],['x3','x','رز ودجاج','n','rice chicken oil? salad?'],['x4','x','بطاطس وتونة','n','potato tuna oil salad?'],['x5','x','كورن فليكس بالحليب والموز','n','corn milkf banana almond? honey?'],['x6','x','كعك رز وعسل وموز','n','ricecake honey banana seeds? almond? milkf?'],['x7','x','خبز وحمص وبيض','n','arab hummus egg salad? oil?'],['x8','x','شوفان بالتمر والبذور','n','oats dates seeds honey? banana?'],
+/* قليل كارب */
+['lb1','b','بيض وأفوكادو','l','egg eggw? avocado toast? salad? oil? feta?'],['lb2','b','شكشوكة بالفيتا','l','egg eggw? tomsauce feta toast? oil salad?'],['lb3','b','زبادي كامل الدسم بالفراولة وعين الجمل','l','cream straw walnut almond? whey?'],['lb4','b','أومليت حلوم','l','egg eggw? halloumi sveg? oil toast?'],['lb5','b','ديك رومي وأفوكادو','l','turkey avocado salad? oil? egg? toast? seeds?'],['lb6','b','دجاج وحمص','l','chicken hummus salad? oil arab? avocado?'],
+['ll1','l','دجاج مع رز قرنبيط','l','chicken cauli salad? oil avocado? laban? rice?'],['ll2','l','ستيك وبطاطس صغيرة','l','steak potato sveg? oil salad? olive?'],['ll3','l','سلمون وأفوكادو','l','salmon avocado salad? oil? rice?'],['ll4','l','كباب وطحينة','l','mince tahini salad? oil? arab?'],['ll5','l','فخذ دجاج بالزيتون','l','thigh olive sveg? salad? oil? rice?'],['ll6','l','دجاج وكينوا وأفوكادو','l','chicken quinoa avocado salad? oil'],['ll7','l','سمك مشوي وطحينة','l','hammour tahini salad? sveg? oil potato?'],
+['ld1','d','تونة وبيض وزيتون','l','tuna egg olive salad? oil toast?'],['ld2','d','روبيان وأفوكادو','l','shrimp avocado sveg? oil toast?'],['ld3','d','دجاج بالفيتا','l','chicken feta salad? olive? oil toast?'],['ld4','d','كفتة ورز قرنبيط','l','mince cauli salad? oil? tahini?'],['ld5','d','دجاج بالزيتون','l','thigh olive salad? sveg? oil? potato?'],['ld6','d','ستيك وأفوكادو','l','steak avocado salad? oil? potato?'],['ld7','d','أومليت وأفوكادو','l','egg eggw? avocado sveg? oil toast? feta?'],
+['ls1','s','جبن قريش ولوز','l','cottage almond'],['ls2','s','زبادي كامل الدسم وعين جمل','l','cream walnut'],['ls3','s','بيض مسلوق وزيتون','l','egg olive'],['ls4','s','تفاحة ولوز','l','apple almond'],['ls5','s','فراولة وزبادي','l','straw cream almond?'],['ls6','s','تفاحة وزبدة فول سوداني','l','apple pb'],['ls7','s','ديك رومي وبذور','l','turkey seeds apple?'],['ls8','s','أفوكادو وبيض','l','avocado egg'],['ls9','s','برتقالة وبذور','l','orange seeds'],['ls10','s','ديك رومي وأفوكادو','l','turkey avocado straw?'],
+['lx1','x','سموذي زبدة الفول','l','milkf pb whey? straw? oats? almond?'],['lx2','x','دجاج وأفوكادو','l','chicken avocado toast? oil?'],['lx3','x','بيض وأفوكادو','l','egg avocado oil? toast? feta?'],['lx4','x','لوز وفراولة وزبادي','l','cream almond straw oats?'],['lx5','x','بذور وتفاحة وديك رومي','l','seeds apple turkey oil? toast?'],
+/* كيتو */
+['kb1','b','بيض وأفوكادو','k','egg eggw? avocado oil feta? salad? butter?'],['kb2','b','أومليت حلوم','k','egg eggw? halloumi oil olive? salad? butter?'],['kb3','b','زبادي كامل الدسم وعين جمل','k','cream walnut almond? whey?'],['kb4','b','ديك رومي وأفوكادو وزيتون','k','turkey avocado olive oil egg? seeds?'],['kb5','b','دجاج وأفوكادو','k','chicken avocado oil salad? seeds? butter?'],
+['kl1','l','دجاج مع رز قرنبيط','k','thigh cauli oil avocado? feta? olive? butter?'],['kl2','l','ستيك بالزيتون','k','steak olive salad? oil avocado? feta? butter?'],['kl3','l','سلمون وأفوكادو','k','salmon avocado salad? oil mayo?'],['kl4','l','كباب وطحينة','k','mince tahini salad? oil avocado?'],['kl5','l','لحم غنم مشوي','k','lamb salad? oil avocado? olive? seeds? butter?'],['kl6','l','فخذ دجاج وأفوكادو','k','thigh avocado sveg? oil olive? butter?'],
+['kd1','d','تونة وبيض','k','tuna egg olive? salad? oil avocado? mayo?'],['kd2','d','روبيان وأفوكادو','k','shrimp avocado oil salad? seeds? mayo?'],['kd3','d','دجاج بالفيتا','k','thigh feta salad? olive? oil avocado? mayo?'],['kd4','d','كفتة ورز قرنبيط','k','mince cauli oil tahini? feta?'],['kd5','d','ستيك مشوي','k','steak sveg? oil avocado? olive? butter?'],['kd6','d','أومليت بالأفوكادو','k','egg eggw? avocado oil salad? seeds? butter?'],
+['ks1','s','لوز','k','almond'],['ks2','s','عين جمل وجبن قريش','k','walnut cottage'],['ks3','s','بيض وزيتون','k','egg olive'],['ks4','s','ديك رومي وبذور','k','turkey seeds'],['ks5','s','أفوكادو وبيض','k','avocado egg'],['ks6','s','جبن فيتا وزيتون','k','feta olive'],['ks7','s','بذور دوار الشمس','k','seeds'],
+['ks8','s','جبن قريش وبذور','k','cottage seeds'],['ks9','s','زبادي كامل الدسم','k','cream seeds? almond?'],['ks10','s','بيض مسلوق','k','egg'],['kd7','d','دجاج بصوص المايونيز','k','thigh mayo salad? oil? avocado?'],['kd8','d','سمك مشوي بالطحينة','k','hammour tahini salad? oil avocado? butter?'],['kb6','b','بيض وجبن قريش','k','egg eggw? cottage oil? olive? butter? avocado?'],['kx1','x','بيض وأفوكادو بالزيت','k','egg avocado oil feta?'],['kx2','x','دجاج وأفوكادو بالزيت','k','thigh avocado oil seeds? mayo?'],['kx3','x','سموذي زبدة الفول والأفوكادو','k','pb avocado whey almond?'],['kx4','x','حلوم ولوز وزيتون','k','halloumi almond olive oil?'],
+['b16','b','بيض وخبز','n','egg eggw? arab tomsauce? sveg? oil hummus?'],['b17','b','توست بالديك الرومي والجبن','n','turkey cslice toast salad? orange? avocado? olive?'],['b18','b','تونة وخبز','n','tuna arab salad? oil hummus? orange?'],
+['l21','l','جريش بالدجاج','n','chicken jareesh salad? oil laban? dates?'],['l14','l','صيادية سمك','n','hammour brice salad? oil tahini?'],['l15','l','كباب ورز','n','mince rice salad? oil? hummus? laban?'],['l16','l','دجاج ورز','n','chicken rice sveg? oil banana?'],['l17','l','برغر بيتي','n','mince toast salad? oil? cslice? potato?'],['l18','l','ستيك ورز','n','steak rice sveg? oil hummus? laban?'],['l19','l','فخذ دجاج وبطاطس','n','thigh potato salad? oil? laban?'],['l20','l','مكرونة بالتونة','n','tuna pasta tomsauce? salad? oil'],
+['lb7','b','تونة وبيض','l','tuna egg eggw? salad? oil toast? avocado?'],['lb8','b','بيض وزيتون وخبز','l','egg eggw? olive sveg? oil toast cslice?'],['lb9','b','ديك رومي وبيض','l','turkey egg eggw? salad? oil toast? avocado? olive?'],['lb10','b','بيض وحمص','l','egg eggw? hummus salad? oil? toast? turkey?'],
+['ll8','l','قرص برغر وبيض','l','mince egg salad? sveg? oil? potato? avocado?'],['ll9','l','لحم غنم ورز قليل','l','lamb rice salad? oil? tahini?'],['ll10','l','دجاج وبطاطس صغيرة','l','chicken potato salad? oil avocado? olive?'],['ll11','l','مكرونة صغيرة بالدجاج','l','chicken pasta salad? oil olive? avocado?'],['ll12','l','ستيك ورز قرنبيط','l','steak cauli salad? oil avocado? rice?'],['ll13','l','دجاج بالطحينة','l','chicken tahini salad? oil? arab? rice?'],['ll14','l','تونة وبطاطس','l','tuna potato salad? oil egg? avocado?'],['ll15','l','فخذ دجاج وحمص','l','thigh hummus salad? oil? arab? sveg?'],
+['kb7','b','تونة وبيض','k','tuna egg oil avocado? olive? mayo? salad?'],['kb8','b','بيض بالزيتون','k','egg eggw? butter olive avocado? salad? oil?'],['kb9','b','ديك رومي وبيض','k','turkey egg eggw? oil avocado? olive? butter? salad?'],['kb10','b','بيض وعين جمل','k','egg eggw? walnut oil? avocado? salad?'],
+['kl7','l','قرص برغر وبيض','k','mince egg salad? oil avocado? mayo?'],['kl8','l','تونة وأفوكادو','k','tuna avocado oil salad? olive? mayo? egg?'],['kl9','l','دجاج بالطحينة','k','thigh tahini salad? oil avocado?'],['kl10','l','ستيك وأفوكادو','k','steak avocado salad? oil butter? olive?'],['kl11','l','لحم غنم ورز قرنبيط','k','lamb cauli oil olive? avocado?'],['kl12','l','صدر دجاج بالزيتون','k','chicken olive salad? oil avocado? mayo? butter?'],
+['lb11','b','دجاج وأفوكادو','l','chicken avocado salad? oil? toast? hummus?'],['lb12','b','تونة وأفوكادو','l','tuna avocado salad? oil? toast? olive?'],['lb13','b','لحم مفروم وخبز','l','mince arab salad? oil? tomsauce? olive?'],['lb14','b','شوفان وبذور وديك رومي','l','oats seeds turkey almond? straw?'],
+['kb11','b','تونة وأفوكادو','k','tuna avocado oil? olive? seeds? mayo?'],['kb12','b','لحم مفروم وأفوكادو','k','mince avocado oil? olive? salad?'],['kb13','b','ديك رومي وطحينة','k','turkey tahini avocado? oil? olive? seeds?'],['kb14','b','دجاج وزيتون','k','thigh olive avocado? oil? salad? almond?'],
+['ks11','s','أفوكادو وبذور','k','avocado seeds'],['ks12','s','لوز وزيتون','k','almond olive'],['ks13','s','ديك رومي وزيتون','k','turkey olive almond?'],['ks14','s','ديك رومي وأفوكادو','k','turkey avocado'],
+['rf7','f','تمر وزبادي','n','dates gyog soup? almond?'],['rf8','f','تمر وسلطة وحمص','n','dates hummus salad arab? laban? turkey? oil?'],['rf9','f','تمر وسموذي موز بالحليب','n','dates milk banana almond? oats?'],
+['lf5','f','تمر وسلطة وحمص','l','dates hummus salad oil? turkey?'],['lf6','f','تمر وتونة','l','dates tuna salad? oil? olive?'],['lf7','f','تمر وزبادي كامل الدسم','l','dates cream almond? walnut?'],
+['kf5','f','تونة وزيتون','k','tuna olive oil? salad? mayo?'],['kf6','f','سلطة وأفوكادو','k','salad avocado oil? turkey? egg? seeds?'],['kf7','f','زبادي كامل الدسم وعين جمل','k','cream walnut'],['kf8','f','دجاج وزيتون','k','chicken olive oil? salad?'],
+['rh7','h','سحور بيض وخبز','n','egg eggw? arab labneh? salad? oil? orange? hummus?'],['rh8','h','سحور تونة وخبز','n','tuna arab hummus? salad? oil? banana?'],['rh9','h','سحور ديك رومي وتوست','n','turkey toast cslice? avocado? salad? orange?'],['rh10','h','سحور لحم مفروم وخبز','n','mince arab salad? oil? tomsauce? banana?'],
+['b19','b','بطاطس وجبن قريش','n','potato cottage salad? oil orange? dates?'],['rf10','f','تمر وتونة وبطاطس','n','dates tuna potato salad? oil?'],['rh11','h','سحور بطاطس وبيض','n','potato egg eggw? labneh? salad? oil orange? dates?'],['rh12','h','سحور رز وتونة','n','rice tuna egg? salad? oil banana? dates?'],['lh5','h','سحور تونة وبيض','l','tuna egg salad? oil? toast? avocado? olive?'],['lh6','h','سحور لحم مفروم وخبز','l','mince arab salad? oil? tomsauce? olive?'],['lh7','h','سحور بيض وحمص','l','egg eggw? hummus toast? salad? oil?'],['lh8','h','سحور ديك رومي وحمص','l','turkey hummus toast? salad? oil? avocado? seeds?'],
+['kh5','h','سحور تونة وأفوكادو','k','tuna avocado oil? olive? mayo? salad?'],['kh6','h','سحور لحم مفروم وأفوكادو','k','mince avocado salad? oil? olive?'],['kh7','h','سحور بيض وزيتون','k','egg eggw? olive butter? salad? oil? cottage?'],['kh8','h','سحور دجاج وزيتون','k','thigh olive salad? oil? almond? seeds?'],
+['lx6','x','ديك رومي وحمص','l','turkey hummus arab? oil? salad?'],['lx7','x','تونة وأفوكادو','l','tuna avocado toast? oil?'],['lx8','x','تفاحة ولوز وجبن قريش','l','apple almond cottage'],['lx9','x','دجاج وزيتون','l','chicken olive toast? oil? salad?'],
+['kx5','x','تونة وزيتون','k','tuna olive oil? mayo? salad?'],['kx6','x','لحم مفروم وأفوكادو','k','mince avocado oil?'],['kx7','x','ديك رومي وعين جمل','k','turkey walnut olive? avocado?'],['kx8','x','بيض وزيتون','k','egg olive oil? butter? feta?'],['kx9','x','زبادي كامل الدسم ولوز','k','cream almond walnut? seeds?'],
+['e16','e','سفرة العزيمة','k','mince salad? tahini? olive? oil? avocado?'],['e17','e','سفرة العزيمة','k','hammour salad? tahini? oil? avocado?'],['e18','e','سفرة العزيمة','k','chicken salad? olive? oil? avocado? mayo?'],['e19','e','سفرة العزيمة','l','mince salad? hummus? tahini? rice? oil? dates?'],['e20','e','سفرة العزيمة','l','thigh salad? hummus? rice? oil? dates?'],
+/* رمضان: f إفطار، q الوجبة الرئيسية = غدا، w بين الوجبتين = x، h سحور */
+['rf1','f','تمر ولبن وشوربة','n','dates laban soup oil?'],['rf2','f','تمر وشوربة شوفان','n','dates soup laban? egg? oil?'],['rf6','f','تمر وشوربة عدس','n','dates lentil laban? oil?'],['rf3','f','تمر وعدس','n','dates lentil oil? laban?'],
+['rf4','f','شوربة عدس ولبن','n','lentil laban oil? orange?'],['rf5','f','شوربة وفاكهة','n','soup banana? orange? laban? oil?'],['lf1','f','تمر وبيض','l','dates lentil? egg oil? almond? turkey?'],['lf2','f','شوربة عدس ولبن','l','laban lentil oil? egg? almond?'],['lf3','f','تمرة ولبن ولوز','l','dates laban almond egg? turkey?'],['lf4','f','تمرة وديك رومي','l','dates turkey avocado? oil?'],['kf2','f','بيض وزيتون','k','egg olive oil? feta?'],['kf3','f','ديك رومي وأفوكادو','k','turkey avocado oil? seeds?'],['kf4','f','جبن قريش ولوز','k','cottage almond seeds?'],['kf1','f','زيتون ولوز','k','almond olive seeds? feta? turkey?'],
+['rh1','h','سحور شوفان وبيض','n','oats egg eggw? milk? dates? banana? pb?'],['rh2','h','سحور فول وخبز وبيض','n','fava arab egg labneh? salad? oil? dates?'],['rh3','h','سحور زبادي وشوفان','n','gyog oats banana? dates? almond? whey? egg?'],['rh4','h','سحور دجاج وخبز','n','chicken arab hummus? salad? oil? banana?'],['rh5','h','سحور بطاطس وديك رومي','n','potato turkey avocado? oil? orange? egg?'],
+['rh6','h','سحور جبن قريش وتوست','n','cottage toast egg? dates? salad? oil? banana?'],['lh4','h','سحور ديك رومي وجبن','l','turkey cslice avocado? toast? salad? oil? egg? straw?'],['kh4','h','سحور ديك رومي وأفوكادو','k','turkey avocado oil? seeds? salad? butter?'],['lh1','h','سحور بيض وأفوكادو','l','egg eggw? avocado toast? oil? salad? feta?'],['lh2','h','سحور زبادي كامل الدسم','l','cream walnut straw? whey? oats? almond?'],['lh3','h','سحور دجاج وأفوكادو','l','chicken avocado toast? salad? oil? seeds?'],
+['kh1','h','سحور بيض وأفوكادو','k','egg eggw? avocado oil? salad? feta? butter?'],['kh2','h','سحور زبادي كامل الدسم','k','cream walnut almond? whey?'],['kh3','h','سحور دجاج وأفوكادو','k','thigh avocado oil? salad? seeds?'],
+/* عزيمة: e السفرة */
+['e1','e','سفرة العزيمة','n','lamb rice salad? oil? dates? sweet?'],['e2','e','سفرة العزيمة','n','chicken rice salad? oil? dates? sweet?'],['e3','e','سفرة العزيمة','n','hammour rice salad? oil? dates? sweet?'],['e4','e','سفرة العزيمة','l','lamb salad? hummus? rice? oil? dates?'],['e5','e','سفرة العزيمة','l','chicken salad? hummus? rice? oil? dates?'],['e8','e','سفرة العزيمة','l','steak salad? hummus? potato? oil? dates?'],['e9','e','سفرة العزيمة','l','hammour salad? tahini? hummus? rice? oil? dates?'],['e10','e','سفرة العزيمة','k','steak salad? olive? oil? avocado?'],['e11','e','سفرة العزيمة','k','salmon salad? tahini? oil? avocado?'],['e12','e','سفرة العزيمة','n','thigh rice salad? oil? hummus? sweet?'],['e13','e','سفرة العزيمة','n','lamb arab hummus? salad? oil? dates? sweet?'],['e21','e','سفرة العزيمة','n','beans rice egg salad? oil? dates? sweet?'],['e22','e','سفرة العزيمة','n','lentil rice egg salad? oil? dates? sweet?'],['e14','e','سفرة العزيمة','n','chicken potato hummus? salad? oil? dates? sweet?'],['e15','e','سفرة العزيمة','n','steak potato hummus? salad? oil? dates? sweet?'],['e6','e','سفرة العزيمة','k','lamb salad? olive? oil? avocado?'],['e7','e','سفرة العزيمة','k','thigh salad? olive? oil? avocado?']
+].map(function(r){return{id:r[0],m:r[1],name:r[2],st:r[3],it:r[4].split(' ').map(function(x){var z=x.slice(-1)==='?';return{id:z?x.slice(0,-1):x,opt:z}})}});
+var BACKUP={rf10:1,rh12:1,b19:1,s10:1,s12:1,b13:1,b15:1,x5:0,rf4:1,rf5:1,rf3:1,lf2:1,e13:1,e14:1,e15:1};var RAM={l:'الوجبة الرئيسية',x:'بين الوجبتين',d:'وجبة ثانية'};
+var NAMES={b:'الفطور',l:'الغدا',d:'العشا',s:'سناك',x:'وجبة خفيفة',f:'الإفطار',h:'السحور',e:'العزيمة'};
+var ANIM={cut:-.2,recomp:-.1,lose:-.2,bulk:.1,fit:0};
+function r5(v){return Math.round(v/5)*5}
+var PROT={cut:[2,2.4],recomp:[2,2.4],lose:[1.8,2.2],bulk:[1.8,2.2],fit:[1.6,2]};
+/** p:{sex,age,height,weight,days,active,goal,level,style,adj} */
+function targets(p){
+ var h=p.height/100,kg=+p.weight,bmi=kg/(h*h),goal=p.goal||'fit',st=p.style||'balanced',notes=[];
+ if(goal==='cut'&&p.level==='beginner')goal='recomp';
+ if((goal==='cut'||goal==='lose'||goal==='recomp')&&bmi<18.5){goal='fit';notes.push('under')}
+ if(p.age<18&&(goal==='cut'||goal==='lose'||goal==='recomp')){goal='fit';notes.push('teen')}
+ if(goal==='bulk'&&(st==='lowcarb'||st==='keto')){st='balanced';notes.push('style')}
+ if(p.age<18&&st==='keto'){st='balanced';notes.push('style')}
+ var bmr=10*kg+6.25*p.height-5*p.age+(p.sex==='female'?-161:5),move=bmr*((p.active?1.5:1.3)-1),train=(+p.days||0)*3*Math.min(kg,120)/7,tdee=bmr+move+train;
+ var pct=goal==='lose'?-.2-.05*Math.min(1,Math.max(0,(bmi-27)/8)):ANIM[goal],delta=goal==='bulk'?Math.min(tdee*.1,350):tdee*pct,floor=p.sex==='female'?1200:1500;
+ var kcal=Math.max(floor,Math.round((tdee+delta+(+p.adj||0))/50)*50);
+ var b25=25*h*h,basis=kg<=b25?kg:b25+.25*(kg-b25),k=PROT[goal],fat,carb;
+if(st==='keto'&&kcal>2500){st='balanced';notes.push('ketohigh')}
+ var prot=Math.min(st==='balanced'?200:220,basis*k[st==='high'||st==='lowcarb'?1:0]);
+ // البروتين ما يقل عن 15% ولا يزيد عن 40% من السعرات
+ prot=Math.min(Math.max(prot,kcal*.15/4),kcal*.4/4);
+ if(st==='keto'){carb=40;prot=Math.max(prot,kcal*.22/4);fat=(kcal-prot*4-carb*4)/9}
+ else if(st==='lowcarb'){carb=kcal*.25/4;prot=Math.max(prot,kcal*.22/4);fat=(kcal-prot*4-carb*4)/9}
+ else{fat=Math.max(kcal*(goal==='fit'||goal==='bulk'?.3:.25)/9,.6*basis);carb=(kcal-prot*4-fat*9)/4;var cm=Math.min(100,kcal*.25/4);if(carb<cm){prot-=cm-carb;carb=cm}}
+ return{kcal:kcal,p:r5(prot),c:r5(carb),f:r5(fat),style:st,goal:goal,bmr:Math.round(bmr),move:Math.round(move),train:Math.round(train),tdee:Math.round(tdee),floor:kcal===floor,notes:notes};
+}
+function slots(k,sit){
+ var a;
+ if(sit==='ramadan'){a=k<1700?[['f',.2],['l',.42],['h',.38]]:k<2900?[['f',.17],['l',.36],['x',.17],['h',.3]]:k<3900?[['f',.14],['l',.28],['x',.16],['d',.2],['h',.22]]:[['f',.12],['l',.23],['x',.14],['d',.2],['x',.12],['h',.19]];return a}
+ if(sit==='feast'){a=k<1700?[['b',.23],['l',.27],['e',.5]]:k<2900?[['b',.2],['l',.24],['s',.1],['e',.46]]:k<3900?[['b',.2],['l',.23],['x',.14],['s',.07],['e',.36]]:[['b',.18],['l',.22],['x',.15],['x',.13],['s',.06],['e',.26]];return a}
+ return k<1700?[['b',.27],['l',.35],['s',.1],['d',.28]]:k<2700?[['b',.24],['l',.32],['s',.09],['d',.26],['s',.09]]:k<3300?[['b',.22],['l',.27],['s',.08],['x',.18],['d',.25]]:k<4000?[['b',.2],['l',.24],['s',.07],['x',.15],['d',.22],['x',.12]]:[['b',.18],['l',.22],['s',.08],['x',.14],['d',.2],['x',.12],['s',.06]];
+}
+function cap(id,T,d){var v=F[id][d?10:8],hi=T.kcal>=2900,k=T.style==='keto';
+ if(id==='oil')return k?(d?80:20):d?v:hi?15:10;
+ if(d)return v;
+ if(id==='rice'&&!hi)return 280;
+ if(id==='avocado')return k||hi?120:80;
+ if(id==='toast')return hi?120:90;
+ if(id==='arab')return T.kcal<2000?90:120;
+ if(id==='tortilla')return T.kcal<2000?60:120;
+ return v}
+function limits(T){return{k:T.kcal*.05,p:T.p*.1,c:T.style==='keto'?10:T.c*.15,f:T.f*.15}}
+function total(ms){var t={k:0,p:0,c:0,f:0};ms.forEach(function(m){m.it.forEach(function(i){var q=G[i.id];t.k+=q.k*i.g;t.p+=q.p*i.g;t.c+=q.c*i.g;t.f+=q.f*i.g})});return t}
+function pass(ms,T){var t=total(ms),L=limits(T);if(!(Math.abs(t.k-T.kcal)<=L.k&&Math.abs(t.p-T.p)<=L.p&&(T.style==='keto'?t.c>=20&&t.c<=50:Math.abs(t.c-T.c)<=L.c)&&Math.abs(t.f-T.f)<=L.f))return false;var d={};ms.forEach(function(m){m.it.forEach(function(i){d[i.id]=(d[i.id]||0)+i.g})});return Object.keys(d).every(function(k){return d[k]<=cap(k,T,1)+.01})}
+var PR={chicken:1,thigh:1,lamb:1,mince:1,steak:1,hammour:1,shrimp:1,tuna:1,salmon:1};
+function make(r,share,no){ // وصفة بعد «ما آكله». null = ما تنفع
+ var it=[],hasV=0;for(var a=0;a<r.it.length;a++){var x=r.it[a],b=no.id[x.id]||F[x.id][6].some(function(g){return no.grp[g]});if(b){if(x.opt||x.id==='oil')continue;return null}var l=F[x.id];var veg=l[6][0]==='veg'&&x.id!=='tomsauce'&&'lde'.indexOf(r.m)>=0&&!hasV,mn=veg?150:PR[x.id]&&'lde'.indexOf(r.m)>=0?(F[x.id][12]===100?75:90):l[7],op=x.opt&&!veg;if(veg)hasV=1;it.push({id:x.id,g:op?0:mn,opt:op,mn:mn})}
+ return it.length?{m:r.m,rid:r.id,name:r.name,share:share,it:it}:null}
+var MAIN={lentil:1,beans:1,fava:1,pasta:1,chicken:1,thigh:1,turkey:1,lamb:1,mince:1,steak:1,hammour:1,shrimp:1,tuna:1,salmon:1};
+function solve(ms,T,free){
+ // free: الوجبات اللي تتعدل (الباقي مقفل لأنه أكلها)
+ var L=limits(T),t=total(ms),day={},mt=ms.map(function(m){return total([m])});
+ ms.forEach(function(m){m.it.forEach(function(i){day[i.id]=(day[i.id]||0)+i.g})});
+ function glob(k,p,c,f){var a=(k-T.kcal)/L.k,b=(p-T.p)/L.p,d=(c-T.c)/L.c,e=(f-T.f)/L.f;return 3*(a*a+b*b+d*d+e*e)}
+ function loc(m,q){var s=m.share,a=Math.max(0,Math.abs(q.k/T.kcal/s-1)-.15)/.25,e=a*a*.8;if(m.m!=='s'&&m.m!=='f'&&m.m!=='x'){var b=Math.max(0,Math.abs(q.p/T.p/s-1)-.3)/.3;e+=b*b*.35;var c=Math.max(0,q.c/T.c/s-1.45)/.4;e+=c*c*.25;var ps=q.p/T.p,cs=q.c/T.c,lo=m.m==='l'||m.m==='d'?.19:.15,u=Math.max(0,ps-.44)/.05,w=Math.max(0,lo-ps)/.03,z=T.c>100&&m.m!=='e'?Math.max(0,cs-.47)/.05:0;e+=u*u+w*w+z*z}return e}
+ var mv=[];ms.forEach(function(m,a){if(free&&!free[a])return;m.it.forEach(function(i){mv.push([a,i])})});
+ var le=ms.map(function(m,a){return loc(m,mt[a])}),E=glob(t.k,t.p,t.c,t.f)+le.reduce(function(x,y){return x+y},0);
+ function nxt(i,d){var l=F[i.id],g=i.g+d*l[9];if(i.g===0){if(d<0)return null;g=i.mn}if(g<i.mn-.01){if(!i.opt||i.g===0)return null;g=0}if(g>cap(i.id,T)+.01)return null;if(day[i.id]-i.g+g>cap(i.id,T,1)+.01&&g>i.g)return null;return g}
+ function ap(a,i,g){var d=g-i.g,q=G[i.id];['k','p','c','f'].forEach(function(z){t[z]+=q[z]*d;mt[a][z]+=q[z]*d});day[i.id]+=d;i.g=g}
+ function ev(chg){var k=t.k,p=t.p,c=t.c,f=t.f,e=0,dm={};chg.forEach(function(x){var q=G[x[1].id],d=x[2]-x[1].g;k+=q.k*d;p+=q.p*d;c+=q.c*d;f+=q.f*d;var o=dm[x[0]]||(dm[x[0]]={k:mt[x[0]].k,p:mt[x[0]].p,c:mt[x[0]].c});o.k+=q.k*d;o.p+=q.p*d;o.c+=q.c*d});for(var a=0;a<ms.length;a++)e+=dm[a]?loc(ms[a],dm[a]):le[a];return glob(k,p,c,f)+e}
+ for(var n=0;n<400;n++){var c1=[],best=null,be=E-1e-7;mv.forEach(function(x){[1,-1].forEach(function(d){var g=nxt(x[1],d);if(g===null)return;var c=[x[0],x[1],g];c1.push(c);var e=ev([c]);if(e<be){be=e;best=[c]}})});
+  if(!best)for(var a=0;a<c1.length;a++)for(var b=a+1;b<c1.length;b++){if(c1[a][1]===c1[b][1])continue;if(c1[a][1].id===c1[b][1].id&&c1[a][2]>c1[a][1].g&&c1[b][2]>c1[b][1].g)continue;var e=ev([c1[a],c1[b]]);if(e<be){be=e;best=[c1[a],c1[b]]}}
+  if(!best)break;best.forEach(function(x){ap(x[0],x[1],x[2]);le[x[0]]=loc(ms[x[0]],mt[x[0]])});E=be}
+ return E}
+/** عيوب الصحن: صفر = يوم طبيعي */
+var MANY={egg:1,avocado:1,whey:1,turkey:1,chicken:1,thigh:1,shrimp:1,tuna:1,salmon:1,hammour:1,mince:1,steak:1,lamb:1,lentil:1,beans:1,fava:1,banana:1,dates:1,oats:1,hummus:1,almond:1,seeds:1,cottage:1,gyog:1,cream:1,olive:1};
+function plate(ms,T){var n=0,ct={};ms.forEach(function(m){m.it.forEach(function(i){if(i.g>0&&MANY[i.id])ct[i.id]=(ct[i.id]||0)+1})});Object.keys(ct).forEach(function(k){if(ct[k]>(PR[k]&&k!=='chicken'?1:2))n++});
+ ms.forEach(function(m){var t=total([m]),ps=t.p/T.p,cs=t.c/T.c,big='bldh'.indexOf(m.m)>=0,g={},meat=0;m.it.forEach(function(i){if(i.g>0){g[i.id]=i.g;if(PR[i.id])meat+=i.g}});
+ if(big&&ps>.46)n++;if((m.m==='l'||m.m==='d')&&ps<.18)n++;if((m.m==='b'||m.m==='h')&&ps<.13)n++;if(big&&T.c>100&&cs>.5)n++;
+ if(T.style==='balanced'&&meat>=180&&g.rice&&g.rice<=80)n++;if(Object.keys(g).length>6)n++});return n}
+function rnd(s){return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+var SEA={hammour:1,shrimp:1,salmon:1};function isSea(r){return r.it.some(function(x){return SEA[x.id]&&!x.opt})}
+function fam(m){return m==='l'||m==='d'?'ld':m}
+function noOf(o){var n={id:{},grp:{}};(o.no||[]).forEach(function(x){n.id[x]=1});(o.grp||[]).forEach(function(x){n.grp[x]=1});if(!o.whey)n.id.whey=1;return n}
+/** o:{seed, sit, no:[], grp:[], sel:{index:rid}, lock:[وجبات مأكولة], once:{index:[ids]}} */
+function plan(T,o){o=o||{};var no=noOf(o),sl=slots(T.kcal,o.sit),S={balanced:'n',high:'n',lowcarb:'l',keto:'k'}[T.style],rr=rnd((o.seed||1)*7919+13),best=null,free=sl.map(function(_,i){return!(o.lock&&o.lock[i])});
+ var pools=sl.map(function(s,i){var nn=no;if(o.once&&o.once[i]){nn={id:Object.assign({},no.id),grp:no.grp};o.once[i].forEach(function(x){nn.id[x]=1})}return R.filter(function(r){return r.st===S&&fam(r.m)===fam(s[0])&&make(r,1,nn)}).map(function(r){return[r,nn]})});
+ if(pools.some(function(p,i){return!p.length&&free[i]}))return null;
+ for(var tr=0;tr<(o.tries||1500);tr++){var used={},mains={},ms=sl.map(function(s,i){if(!free[i]){used[o.lock[i].rid]=1;return JSON.parse(JSON.stringify(o.lock[i]))}
+   var pl=pools[i],pp=pl.filter(function(x){return!BACKUP[x[0].id]}),sv=o.sel&&o.sel[i];if(pp.length&&!sv&&tr<=60)pl=pp;if(!sv&&tr<300){var fr=pl.filter(function(x){return!(o.recent&&o.recent[x[0].id])&&!(o.sea>=2&&isSea(x[0]))});if(fr.length)pl=fr}var c=pl.filter(function(x){return!used[x[0].id]&&(tr>40||!x[0].it.some(function(y){return MAIN[y.id]&&!y.opt&&mains[y.id]}))});if(!c.length)c=pl;var x=o.sel&&o.sel[i]?pl.filter(function(y){return y[0].id===o.sel[i]})[0]:null;if(!x)x=c[Math.floor(rr()*c.length)];used[x[0].id]=1;x[0].it.forEach(function(y){if(MAIN[y.id]&&!y.opt)mains[y.id]=1});var mm=make(x[0],s[1],x[1]);mm.m=s[0];return mm});
+  var e=solve(ms,T,free),ok=pass(ms,T),fl=ok?plate(ms,T):99;if(!best||fl<best.flaws||(fl===best.flaws&&e<best.e))best={e:e,ok:ok,flaws:fl,meals:ms};if(!fl&&e<1.8)break;if(!best.flaws&&tr>14)break;if(best.ok&&tr>(o.deep||250))break}
+ best.meals.forEach(function(m){m.label=(o.sit==='ramadan'&&RAM[m.m])||NAMES[m.m];m.it=m.it.filter(function(i){return i.g>0})});best.tot=total(best.meals);return best}
+/** بدائل الوجبة i: ما يطلع إلا بديل ينجح يومه كامل (المأكول مقفل، والباقي يتعدل كميته بس) */
+function swaps(T,pl,i,o){o=Object.assign({},o||{});var S={balanced:'n',high:'n',lowcarb:'l',keto:'k'}[T.style],out=[];var sel={};pl.meals.forEach(function(m,a){sel[a]=m.rid});
+ R.forEach(function(r){if(r.st!==S||fam(r.m)!==fam(pl.meals[i].m)||pl.meals.some(function(m){return m.rid===r.id})||!make(r,1,noOf(o)))return;var s=Object.assign({},sel);s[i]=r.id;var q=plan(T,Object.assign({},o,{sel:s,tries:1}));if(!(q&&q.ok&&!q.flaws)){var s2=Object.assign({},s);pl.meals.forEach(function(m,a){if(a!==i&&(m.m==='s'||m.m==='x'||m.m==='f'))delete s2[a]});var q2=plan(T,Object.assign({},o,{sel:s2,tries:25}));if(q2&&q2.ok&&(!q||!q.ok||q2.flaws<q.flaws))q=q2}if(q&&q.ok)out.push({rid:r.id,plan:q})});var good=out.filter(function(x){return!x.plan.flaws});return good.length?good:out}
+var U={'حبة':['حبتين','حبات'],'بياض حبة':['بياض حبتين','بياض حبات'],'كوب':['كوبين','أكواب'],'ملعقة كبيرة':['ملعقتين كبار','ملاعق كبار'],'ملعقة صغيرة':['ملعقتين صغار','ملاعق صغار'],'صحن':['صحنين','صحون'],'شريحة':['شريحتين','شرائح'],'رغيف':['رغيفين','أرغفة'],'قطعة بحجم الكف':['قطعتين بحجم الكف','قطع بحجم الكف'],'كف':['كفين','كفوف'],'علبة':['علبتين','علب'],'سكوب':['سكوبين','سكوبات'],'تمرة':['تمرتين','تمرات'],'قطعة':['قطعتين','قطع']};
+function home(id,g){var x=F[id],n=g/x[12];if(id==='almond'||id==='olive'){n=Math.round(n);return n+(n>10?' حبة':' حبات')}n=Math.round(n*4)/4;if(id==='eggw')return n===1?'بياض بيضة':n===2?'بياض بيضتين':'بياض '+n+' بيضات';var w=Math.floor(n),r=n-w,q=r?r===.25?'ربع':r===.5?'نص':'ثلاث أرباع':'';if(!w)return(q||'ربع')+' '+x[11];return(w===1?x[11]:w===2?U[x[11]][0]:w+' '+U[x[11]][1])+(q?' و'+q:'')}
+return{solve:solve,isSea:isSea,plate:plate,F:F,R:R,G:G,targets:targets,plan:plan,swaps:swaps,total:total,pass:pass,limits:limits,slots:slots,home:home}})();
+
+
+/* ===================== v4.1.3: محرك الأكل (سقف لكل صنف + الماكروز كلها) ===================== */
+/** الجسر بين المحرك (Food2) وشاشات التطبيق. المفاتيح: b الفطور، s1/s2 سناك، l الغدا، d العشا، x1/x2 وجبة خفيفة (فوق 2,700 سعرة) */
+var FoodX = (function () {
+  var NM = { b: 'الفطور', s1: 'سناك', l: 'الغدا', x1: 'وجبة خفيفة', s2: 'سناك', d: 'العشا', x2: 'وجبة خفيفة' }, ORD = ['b', 's1', 'l', 's2', 'x1', 'd', 'x2'], MEMO = {};
+  Object.keys(Food2.F).forEach(function (k) { var x = Food2.F[k]; if (!Food.FOODS[k]) Food.FOODS[k] = [x[0], x[1], x[2], x[3], x[4], x[5], '', x[12], x[6]]; });
+  Food.GROUPS.push(['sesame', 'السمسم والطحينة']);
+  function keysOf(sl) { var s = 0, x = 0, ns = sl.filter(function (q) { return q[0] === 's'; }).length; return sl.map(function (q) { return q[0] === 's' ? (ns === 1 && sl.length === 4 ? 's2' : 's' + (++s)) : q[0] === 'x' ? 'x' + (++x) : q[0]; }); }
+  function tot(m) { var t = Food2.total([m]); return { k: Math.round(t.k), p: Math.round(t.p), c: Math.round(t.c), fa: Math.round(t.f) }; }
+  function pick(m, label) {
+    return { id: m.rid, name: m.name, label: label, kind: 'dy', raw: m, notes: [], tot: tot(m), lines: m.it.filter(function (i) { return i.g > 0; }).map(function (i) {
+      var x = Food2.F[i.id], q = tot({ it: [i] }); return { f: i.id, name: x[0], g: Math.round(i.g), home: Food2.home(i.id, i.g), k: q.k, p: q.p, c: q.c, fa: q.fa, grp: x[6] }; }) };
+  }
+  function tOf(f) { return { kcal: f.kcal, p: f.protein, c: f.carbs, f: f.fat, style: f.style || 'balanced' }; }
+  function opt(o, keys) {
+    var sd = 0, d = o.date || '', q = { no: Object.keys(o.no || {}), grp: Object.keys(o.grp || {}), sit: o.sit, tries: 400 };
+    for (var i = 0; i < d.length; i++) sd = (sd * 31 + d.charCodeAt(i)) % 99991; q.seed = sd + 1;
+    if (keys) { q.sel = {}; q.once = {}; keys.forEach(function (k, i) { if ((o.sel || {})[k]) q.sel[i] = o.sel[k]; if ((o.once || {})[k]) q.once[i] = Object.keys(o.once[k]); }); }
+    return q;
+  }
+  function raw(f, o) {
+    var T = tOf(f), k = JSON.stringify([T, o.no, o.grp, o.sel, o.once, o.date, o.sit]); if (MEMO[k]) return MEMO[k];
+    var keys = keysOf(Food2.slots(T.kcal, o.sit)), q = opt(o, keys), pl = Food2.plan(T, q);
+    if (pl && !pl.ok && Object.keys(q.sel || {}).length) { q.sel = {}; var p2 = Food2.plan(T, q); if (p2 && p2.ok) pl = p2; }
+    var n = Object.keys(MEMO); if (n.length > 12) delete MEMO[n[0]];
+    return MEMO[k] = { plan: pl, keys: keys, T: T, q: q };
+  }
+  /** وجبات اليوم. f: السعرات والماكروز من الحسبة. null = استبعد أشياء كثيرة وما بقى وصفات */
+  function day(f, o) {
+    var r = raw(f, o); if (!r.plan) return null;
+    return r.plan.meals.map(function (m, i) { return { key: r.keys[i], name: NM[r.keys[i]], target: Math.round(f.kcal * m.share), pick: pick(m), opts: [] }; }).sort(function (a, b) { return ORD.indexOf(a.key) - ORD.indexOf(b.key); });
+  }
+  /** «بدّل»: كل بديل ينحسب معه يوم كامل صحيح. [{id, name, tot, sel}] */
+  function swaps(f, o, key) {
+    var r = raw(f, o), i = r.keys.indexOf(key); if (!r.plan || i < 0) return [];
+    var old = r.plan.meals[i], op = old && tot(old).p;
+    return Food2.swaps(r.T, r.plan, i, Object.assign({}, r.q, { deep: 20 })).map(function (x) {
+      var sel = {}; x.plan.meals.forEach(function (m, a) { sel[r.keys[a]] = m.rid; }); var p = pick(x.plan.meals[i]); return { id: x.rid, name: p.name, tot: p.tot, sel: sel };
+    }).sort(function (a, b) { return Math.abs(a.tot.p - op) - Math.abs(b.tot.p - op); });
+  }
+  /** أكل شي من برا: نوزّع الباقي من السعرات والماكروز على الوجبات اللي ما انأكلت (نفس الوصفات، الكميات تتغير) */
+  function fit(live, rem, f) {
+    var ms = live.filter(function (m) { return m.pick && m.pick.raw; }); if (!ms.length) return;
+    var P = { k: 0, p: 0, c: 0, fa: 0 }; ms.forEach(function (m) { Object.keys(P).forEach(function (k) { P[k] += m.pick.tot[k]; }); });
+    var cl = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, k = cl(rem.k, P.k * .4, P.k * 1.25), p = cl(rem.p, P.p * .5, P.p * 1.3), T;
+    if (f.style === 'keto') { var kc = cl(rem.c, 5, Math.max(6, P.c)); T = { kcal: k, p: p, c: kc, f: Math.max(8, (k - p * 4 - kc * 4) / 9), style: 'keto' }; }
+    else { var left = Math.max(k * .35, k - p * 4), sh = cl(Math.max(0, rem.c) * 4 / Math.max(1, Math.max(0, rem.c) * 4 + Math.max(0, rem.fa) * 9), .3, .8); T = { kcal: k, p: p, c: left * sh / 4, f: left * (1 - sh) / 9, style: f.style || 'balanced' }; }
+    var sum = ms.reduce(function (a, m) { return a + m.pick.raw.share; }, 0), cp = ms.map(function (m) { var c = JSON.parse(JSON.stringify(m.pick.raw)); c.share = c.share / sum; return c; });
+    Food2.solve(cp, T, null);
+    cp.forEach(function (c, i) { c.share = ms[i].pick.raw.share; var n = pick(c), was = ms[i].pick.tot.k; if (Math.abs(n.tot.k - was) >= 15) ms[i].was = was; ms[i].pick = n; });
+  }
+  /** «عندي ظرف»: رمضان وعزيمة بالمحرك نفسه، والباقي نصايح */
+  function situation(key, f, o) {
+    var s = Food.SIT[key]; if (!s || !s.meals) return s && { key: key, name: s.name, sub: s.sub, tips: s.tips };
+    var r = raw(f, Object.assign({}, o, { sit: key, sel: {}, once: {} })), z = { k: 0, p: 0, c: 0, fa: 0 }, L = { f: 1, h: 9, b: 0, l: key === 'ramadan' ? 2 : 1, x: 3, s: 4, d: 5, e: 8 };
+    if (!r.plan) return { key: key, name: s.name, sub: s.sub, tips: ['ما بقى وصفات تكفي يوم كامل بعد اللي استبعدته. خفّف «ما آكله».'].concat(s.tips) };
+    var ms = r.plan.meals.map(function (m) { var p = pick(m); Object.keys(z).forEach(function (k) { z[k] += p.tot[k]; }); return { o: L[m.m], name: m.label + (m.name !== m.label ? ': ' + m.name : ''), lines: p.lines, tot: p.tot, notes: [] }; }).sort(function (a, b) { return a.o - b.o; });
+    return { key: key, name: s.name, sub: s.sub, meals: ms, tot: z, tips: s.tips };
+  }
+  return { day: day, swaps: swaps, fit: fit, situation: situation, NM: NM, ORD: ORD };
+})();
+if (typeof module !== 'undefined') module.exports.FoodX = FoodX;
+
 /**
  * v3.5 (د): نِدّ البيت. البرامج من «برامج نِدّ البيت — كبار السن والأمهات» و«— المتوسط والمتقدم»،
  * والروابط والبدائل من «روابط يوتيوب — برامج نِدّ البيت». الرابط الافتراضي هنا، وورقة HomeExercises في السيرفر تغيّره بدون تحديث.
@@ -2801,6 +3097,7 @@ var Card = (function () {
     var lift = ss.filter(function (s) { return s.dayId !== 'act'; });
     var plannedWk = Object.keys(st.schedule || {}).length || (st.mode === 'home' ? 3 : +st.days || 3);
     var planned = Math.max(1, Math.round(plannedWk * days / 7));
+    if (st.mode === 'cardio') { var seen = {}; lift = ss.filter(function (s) { return seen[s.date] ? false : (seen[s.date] = 1); }); planned = Math.max(1, Math.round((+st.days || 3) * days / 7)); } // v4.1.3: كارديو بس = أيام النشاط
     var commit = clamp(40 + 59 * Math.min(1, lift.length / planned));
     var cmin = ss.reduce(function (a, s) { return a + (s.cardio || []).reduce(function (x, c) { return x + (+c.min || 0); }, 0); }, 0);
     var goalMin = (st.goal === 'fit' || st.goal === 'bulk' ? 150 : 250) * days / 7;
@@ -2839,6 +3136,7 @@ var Card = (function () {
   function stats(b, today, month) {
     var m = month || today.slice(0, 7), to = today.slice(0, 7) === m ? today : monthEnd(m);
     var pre = ratingBefore(b, m), p = perf(b, m, to), overall = step(pre.R, p.perf);
+    if (to === today && +today.slice(8, 10) <= 7) overall = Math.max(overall, pre.R); // v4.1.3: أول أسبوع بالشهر ما ينزل التقييم
     var t = tierOf(overall), nx = overall < 60 ? [60, 'الفضي'] : overall < 75 ? [75, 'الذهبي'] : overall < 90 ? [90, 'الأسطورة'] : null;
     return { month: m, monthAr: MONTHS[+m.slice(5, 7) - 1], year: m.slice(0, 4), overall: overall, prev: pre.R, delta: overall - pre.R, perf: p.perf, done: pre.done,
       tier: t[0], title: t[1], tierAr: t[2], next: nx ? { left: nx[0] - overall, name: nx[1] } : null,
@@ -3486,6 +3784,8 @@ function todayPlan() {
   var doneToday = (b.sessions || []).some(function (s) { return s.date === ymd() && (!day || s.dayId === day.id); });
   return { day: day, rest: rest, doneToday: doneToday };
 }
+/** v4.1.3: 1 = أسبوع تخفيف، 2 = يوم تعب (خففنا الأوزان المقترحة)، 0 = جلسة عادية */
+function liteOf(d) { return !d ? 0 : d.deload ? 1 : d.ready && d.ready.f < 1 ? 2 : 0; }
 function lastSets(exId) { var l = S.boot.last[exId]; return l ? l.sets : []; }
 function latestWeight() {
   var ws = (S.boot.body || []).filter(function (r) { return r.weight > 0; });
@@ -3548,8 +3848,13 @@ function buildTips(items) {
     } else if (!mxW) {
       tip = allTop ? ['up', 'ممتاز! زد عدّتين، أو أضف وزن خفيف'] : ['keep', 'حاول توصل ' + t.max + ' عدّة في كل المجموعات'];
     } else {
-      var cur = { sets: work.map(function (r) { return { w: +r.w || 0, r: +r.r || 0 }; }) };
-      var sg = Calc.suggest(e, { sets: t.sets, min: t.min, max: t.max, inc: t.inc }, cur, (S.boot.last || {})[it.exId], { beginner: beg });
+      var cur = { sets: work.map(function (r, i) { var o = { w: +r.w || 0, r: +r.r || 0 }; if (i === work.length - 1 && it.rir != null) o.rir = it.rir; return o; }) };
+      var lst = (S.boot.last || {})[it.exId], lt = liteOf(S.draft), tg0 = { sets: t.sets, min: t.min, max: t.max, inc: t.inc };
+      if (lt && Calc.liteSkip({ lite: lt }, cur.sets, lst)) { // v4.1.3: الجلسة الخفيفة ما تغيّر الوزن الجاي
+        var sl = Calc.suggest(e, tg0, lst, (S.boot.prev || {})[it.exId], { beginner: beg });
+        if (sl.w > 0) { out.push({ name: it.name, kind: 'keep', text: (lt === 1 ? 'بعد أسبوع التخفيف: ' : 'المرة الجاية: ') + fw(sl.w) + ' كجم' + (e.equip === 'dumbbell' ? ' لكل يد' : '') + '. جلسة اليوم الخفيفة ما تنزّل وزنك' }); return; }
+      }
+      var sg = Calc.suggest(e, tg0, cur, lst, { beginner: beg });
       var ph2 = e.equip === 'dumbbell' ? ' لكل يد' : '';
       if (sg.mode === 'up') tip = ['up', 'جرّب ' + fw(sg.w) + ' كجم' + ph2 + ' المرة الجاية (+' + fw(sg.step) + ' كجم' + ph2 + ')'];
       else if (sg.mode === 'reps') tip = ['up', 'كانت سهلة: ثبّت ' + fw(sg.w) + ' كجم وزد عدّاتك لين ' + sg.reps + '، بعدها نزيد الوزن'];
@@ -3774,9 +4079,11 @@ function foodDay(date) {
   if (goalOf() === 'bulk') {
     var burn = (S.boot.sessions || []).filter(function (s) { return s.date === date; }).reduce(function (a, s) { return a + (s.cardio || []).reduce(function (q, c) { return q + (+c.kcal || 0); }, 0); }, 0);
     var bonus = Math.round(burn / 2 / 10) * 10;
-    if (bonus > 0) { f = Object.assign({}, f, { kcal: f.kcal + bonus, bonus: bonus }); }
+    if (bonus > 0) { f = Object.assign({}, f, { kcal: f.kcal + bonus, carbs: f.carbs + Math.round(bonus / 20) * 5, bonus: bonus }); }
   }
   var pr = foodPrefs(), sel = (LS.get('foodSel', {}) || {})[date] || {}, once = (LS.get('foodOnce', {}) || {})[date] || {};
+  var nw = FoodX.day(f, { no: pr.no, grp: pr.grp, sel: sel, once: once, date: date }); // v4.1.3: المحرك الجديد، والقديم احتياط
+  if (nw) return { f: f, meals: nw };
   return { f: f, meals: Food.day({ kcal: f.kcal }, { style: f.style || pr.style, no: pr.no, grp: pr.grp, sel: sel, once: once, date: date }) };
 }
 /** v4 (B2): الافتراضي المكوّن والكمية والسعرات، والماكروز بضغطة «التفاصيل». زر «ما آكله» 40 بكسل */
@@ -5115,7 +5422,7 @@ SC.onboard = function () {
       // v4 (الملف 08): «خطتك جاهزة» للمستخدم الجديد
       if (!o.edit && !o.mig) {
         var gl = GOAL_ME[o.goal] || '', lv = (OB_LEVELS.filter(function (x) { return x[0] === o.level; })[0] || [])[1] || '';
-        var schd = (t && t.sched) || {}, it0 = Calc.levelize(t && t.items ? (t.items[0] || []).filter(function (x) { return S.ex[x.ex]; }) : [], o.level, S.ex);
+        var schd = (t && t.sched) || {}, it0 = t && t.items ? Calc.levelizeAll(t.items.map(function (q) { return q.filter(function (x) { return S.ex[x.ex]; }); }), o.level, S.ex)[0] : [];
         var cp = Calc.cardioPlan('upper', o.goal), cmin = cp.after ? cp.after.min : 15;
         var fd = Calc.foodPlan({ sex: o.gender, age: +o.age, height: +o.height, weight: +o.weight, days: nd, active: o.active, goal: o.goal, level: o.level, style: (S.boot.settings || {}).foodStyle || 'balanced' });
         var cells = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
@@ -5543,7 +5850,7 @@ SC.session = function () {
     '<div class="ss-ex"><span class="ss-m" style="color:' + (MUS_COLOR[e.muscle] || 'var(--pink-tx)') + '">' + (MUS[e.muscle] || '') + ' · <span class="en">' + '\u2066' + it.target.sets + ' × ' + it.target.min + '–' + it.target.max + '\u2069' + (tm ? ' ث' : '') + '</span></span>' +
     '<h1 class="en">' + esc(it.name) + '</h1>' + (e.ar ? '<div class="ss-ar">' + esc(e.ar) + '</div>' : '') +
 
-    '<div class="ss-btns"><a class="v-chip" href="' + esc(videoUrl(e)) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' +
+    '<div class="ss-btns"><a class="v-chip" href="' + esc(videoUrl(e)) + '" data-n="' + esc(e.name) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' +
     '<button class="v-chip" data-act="swapAsk" data-ctx="sess" data-i="' + d.cur + '">' + ic('replace') + 'بدّل</button>' +
     '<button class="v-chip sq" data-act="exMore" data-i="' + d.cur + '" aria-label="خيارات أكثر">' + ic('dots') + '</button></div></div>' +
     '<div class="ss-last"><span class="vt-l">' + (lt ? 'آخر مرة:' : 'أول مرة:') + '</span><b>' + (lt ? '<span>' + lt + '</span>' : sug.some(function (x) { return x && x.start; }) ? 'جهّزنا لك وزن بداية خفيف. عدّله إذا احتجت.' : 'ابدأ بوزن خفيف، وسجّل اللي رفعته.') + '</b></div>' +
@@ -5589,7 +5896,7 @@ function itemSheet(ctx, i) {
       '<button class="' + (!ed.inc ? 'on' : '') + '" data-act="edInc" data-v="0" aria-pressed="' + !ed.inc + '">تلقائي (' + fw(Calc.inc(e, {}, ((lastSets(r.ex).filter(function (x) { return !x.wu; })[0]) || {}).w || 0)) + ')</button>' +
       [1, 2, 2.5, 5].map(function (v) { return '<button class="' + (ed.inc === v ? 'on' : '') + '" data-act="edInc" data-v="' + v + '" aria-pressed="' + (ed.inc === v) + '"><span class="en">' + v + '</span> كجم</button>'; }).join('') + '</div></div>') +
     '<div class="ed-2"><button data-act="swapAsk" data-ctx="' + ctx + '" data-i="' + i + '">' + ic('replace') + 'تمرين بديل</button>' +
-    '<a href="' + esc(videoUrl(e)) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a></div>' +
+    '<a href="' + esc(videoUrl(e)) + '" data-n="' + esc(e.name) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a></div>' +
     '<button class="v-btn" data-act="edSave">حفظ</button>' +
     '<button class="ed-del" data-act="itemDel" data-ctx="' + ctx + '" data-i="' + i + '">حذف التمرين من اليوم</button></div>');
 }
@@ -5727,6 +6034,7 @@ function doneBefore(d, payload) {
   d.items.forEach(function (it) {
     var e = exOf(it.exId), w = it.rows.filter(function (r) { return r.done && !r.wu; }); if (!w.length || isTime(e) || e.equip === 'bodyweight') return;
     var cur = { sets: w.map(function (r, i) { var o = { w: +r.w || 0, r: +r.r || 0 }; if (i === w.length - 1 && it.rir != null) o.rir = it.rir; return o; }) };
+    var lt = liteOf(d); if (lt && Calc.liteSkip({ lite: lt }, cur.sets, (b.last || {})[it.exId])) { cats.keep++; return; } // v4.1.3
     var sg = Calc.suggest(e, it.target, cur, (b.last || {})[it.exId], { beginner: isBeginner() });
     if (sg.mode === 'up') cats.up++; else if (sg.mode === 'reps') cats.reps++; else if (sg.mode === 'down' && sg.feel === 'hard') cats.hard++; else if (sg.mode === 'down') cats.down++; else cats.keep++;
   });
@@ -6004,7 +6312,7 @@ SC.more = function () {
     groups.map(function (g) { var xs = g[1].filter(ok); return xs.length ? '<div class="menu-h">' + g[0] + '</div><div class="menu">' + xs.map(row).join('') + '</div>' : ''; }).join('') +
     '<div class="menu"><button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
     '<div class="center xs mut more-plan">باقتك: ' + esc(pn) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + (mp.next ? ' · بعدها ' + esc(mp.next.name) : '') + '</div>' +
-    '<div class="center xs mut"><span class="en">Nidd v4.1 · All You Nidd</span></div>' + nav('more');
+    '<div class="center xs mut"><span class="en">Nidd v4.1.3 · ' + (window.NIDD_V || '') + ' · All You Nidd</span></div>' + nav('more');
 };
 
 SC.feedback = function () {
@@ -6365,8 +6673,9 @@ var ACT = {
       if (!p.keep) {
         var t = obTpl(p.tpl);
         if (t && t.items) {
+          var lvA = Calc.levelizeAll(t.items.map(function (q) { return q.filter(function (it) { return S.ex[it.ex]; }).map(clone); }), o.level, S.ex); // v4.1.3
           var days = t.days.map(function (nm, i) {
-            return { id: 'd' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6), name: nm, items: Calc.levelize(t.items[i].filter(function (it) { return S.ex[it.ex]; }).map(clone), o.level, S.ex) };
+            return { id: 'd' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6), name: nm, items: lvA[i] };
           });
           var sch = {};
           Object.keys(t.sched || {}).forEach(function (wd) { sch[wd] = days[t.sched[wd]].id; });
@@ -6933,10 +7242,11 @@ var ACT = {
     if (!(w >= 0) || !(rr >= 1)) return toast(isTime(e) ? 'اكتب الوزن والثواني' : 'اكتب الوزن والعدّات');
     // v3.3 (R3): وزن أكثر من 1.5 × أفضل وزن سابق؟ نتأكد قبل التسجيل (غلطة كتابة مثل 1000 بدل 100)
     var bp = (S.boot.prs || {})[it.exId], bw = bp ? +bp.w || 0 : 0;
-    if (!r.wu && !el.dataset.sure && bw > 0 && w > bw * 1.5) {
+    var big1 = !(bw > 0) && w > (e.equip === 'dumbbell' ? 60 : /^(quads|hamstrings|glutes|calves)$/.test(e.muscle) ? 300 : 200), bigR = !isTime(e) && rr > 100; // v4.1.3: أول مرة أو عدّات غريبة
+    if (!r.wu && !el.dataset.sure && (bw > 0 && w > bw * 1.5 || big1 || bigR)) {
       r.w = r2(w); r.r = Math.round(rr); saveDraft();
-      return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:20px">متأكد؟ <bdi>' + fw(w) + '</bdi> كجم</b></div>' +
-        '<p class="vt-l" style="margin:0">أفضل وزن سجّلته في هذا التمرين <bdi>' + fw(bw) + '</bdi> كجم.</p>' +
+      return openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:20px">متأكد؟ <bdi>' + fw(w) + '</bdi> كجم' + (bigR ? ' × <bdi>' + Math.round(rr) + '</bdi>' : '') + '</b></div>' +
+        '<p class="vt-l" style="margin:0">' + (bigR ? 'العدّات كثيرة، تأكد منها.' : bw > 0 ? 'أفضل وزن سجّلته في هذا التمرين <bdi>' + fw(bw) + '</bdi> كجم.' : 'الوزن كبير على أول مرة، تأكد منه.') + '</p>' +
         '<button class="v-btn" data-act="logRowSure" data-row="' + i + '">إيه، سجّلها</button><button class="v-btn2" data-act="logRowFix" data-row="' + i + '">عدّل</button></div>');
     }
     r.w = r2(w); r.r = Math.round(rr); r.done = true;
@@ -7023,6 +7333,7 @@ var ACT = {
     var payload = { id: d.id, date: d.date, dayId: d.dayId, dayName: d.dayName, startedAt: d.startedAt, duration: c.dur, sets: sets };
     if ((d.cardio || []).length) payload.cardio = d.cardio.map(function (x) { var o = clone(x); var k = afKcal(x); if (k) o.kcal = k; return o; });
     if (c.rating) payload.rpe = c.rating;
+    var lt = liteOf(d); if (lt) payload.lite = lt; // v4.1.3
     if (c.saveProg && d.dayId) {
       var day = (S.boot.program || []).filter(function (x) { return x.id === d.dayId; })[0];
       if (day) {
@@ -7201,7 +7512,7 @@ var ACT = {
     var sets = e.sets.map(function (x) {
       cnt[x.exId] = (cnt[x.exId] || 0) + 1;
       if (!(+x.r >= 1) || !(+x.w >= 0)) bad = true;
-      return { exId: x.exId, exName: x.exName, setNo: cnt[x.exId], w: +x.w, r: +x.r, wu: !!x.wu, late: !!x.late };
+      return { exId: x.exId, exName: x.exName, setNo: cnt[x.exId], w: +x.w, r: +x.r, wu: !!x.wu, late: !!x.late, rir: x.rir };
     });
     if (bad) return toast('تأكد إن كل مجموعة فيها وزن وعدّات صحيحة');
     call('updateSession', { id: e.id, date: val('sedate'), sets: sets }).then(function (r) {
@@ -7330,7 +7641,9 @@ var ACT = {
     var nd = it.rows.filter(function (r) { return r.done && !r.wu; }).length;
     if (!workDone(it) && nd >= 1) {
       var e = exOf(it.exId), iso = e.type !== 'compound', fs = e.equip === 'dumbbell' ? (iso ? 1 : 2) : iso ? 2.5 : 5;
-      it.adj = it.rir === 3 ? fs : it.rir === 0 ? -fs : 0; it.adjAt = nd;
+      var lr = it.rows.filter(function (r) { return r.done && !r.wu; }).pop(), low = lr && +it.target.min && +lr.r < +it.target.min; // v4.1.3: نخفف بس إذا العدّات تحت الحد الأدنى
+      it.adj = it.rir === 3 ? fs : it.rir === 0 && low ? -fs : 0; it.adjAt = nd;
+      if (it.rir === 0 && !low) toast('نثبّت نفس الوزن، عدّاتك داخل المطلوب');
       var ph = e.equip === 'dumbbell' ? ' لكل يد' : '';
       if (it.adj) toast(it.adj > 0 ? 'زدنا ' + fw(fs) + ' كجم' + ph + ' للمجموعة الجاية' : 'خففنا ' + fw(fs) + ' كجم' + ph + ' للمجموعة الجاية');
     }
@@ -7796,13 +8109,14 @@ foodDay = function (date) {
   d.eat = eat; d.adj = 0;
   var rest = d.meals.filter(function (m) { return m.pick && !at[m.key]; }), plan = rest.reduce(function (a, m) { return a + m.pick.tot.k; }, 0), rem = d.f.kcal - eat.k;
   if (!rest.length || !logs.length && Math.abs(rem - plan) <= 100) { d.end = eat.k + plan; return d; }
-  if (Math.abs(rem - plan) > 40) {
-    d.adj = rem < plan ? -1 : 1;
+  if (Math.abs(rem - plan) > 40 || logs.length) {
+    d.adj = Math.abs(rem - plan) <= 40 ? 0 : rem < plan ? -1 : 1;
     var live = rest.slice(), sumK = function () { return live.reduce(function (a, m) { return a + m.pick.tot.k; }, 0); };
     // أكل أكثر: السناكات تنشال أول، والوجبات الأساسية تبقى
-    ['s2', 's1'].forEach(function (k) { var i = live.map(function (m) { return m.key; }).indexOf(k); if (i >= 0 && live.length > 1 && rem < sumK() * .87) { live[i].gone = live[i].pick; live[i].pick = null; live.splice(i, 1); } });
+    ['x2', 's2', 'x1', 's1'].forEach(function (k) { var i = live.map(function (m) { return m.key; }).indexOf(k); if (i >= 0 && live.length > 1 && rem < sumK() * .87) { live[i].gone = live[i].pick; live[i].pick = null; live.splice(i, 1); } });
     var q = Math.min(1.25, rem / Math.max(1, sumK()));
-    live.forEach(function (m) {
+    if (live.every(function (m) { return m.pick.raw; })) FoodX.fit(live, { k: rem, p: d.f.protein - eat.p, c: d.f.carbs - eat.c, fa: d.f.fat - eat.fa }, d.f);
+    else live.forEach(function (m) {
       var was = m.pick, big = m.key.charAt(0) !== 's', target = Math.max(big ? 300 : 90, was.tot.k * q), o = { target: target, style: d.f.style || pr.style, no: pr.no, grp: pr.grp, once: once[m.key] };
       var nw = Food.build(was.id, o); if (!nw || nw.hidden) return;
       if (Math.abs(nw.tot.k - was.tot.k) >= 15) { m.was = was.tot.k; m.pick = nw; }
@@ -8011,6 +8325,266 @@ nextMealTile = function () {
 
 /* شكل واحد للكل: صفحة «المظهر» مخفية */
 curTheme = function () { return 'neon'; };
+/* ===================== v4.1.3: التحديث التلقائي ===================== */
+/** آمن نحدّث؟ مو وسط تمرين أو كارديو، ولا نافذة مفتوحة، ولا يكتب، ولا فيه طلب شغّال */
+function updSafe() {
+  var a = document.activeElement, d = S.draft;
+  if (d && Date.now() - (d.startedAt || 0) < 6 * 3600e3) return false;
+  if (S.sw || $('sheet') || $('prX') || $('vid') || busyN) return false;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+  return ['home', 'program', 'progress', 'food', 'more'].indexOf(S.route) >= 0;
+}
+function updTry() {
+  if (!S.upd || S.upd === window.NIDD_V || !updSafe()) return;
+  try { if (sessionStorage.getItem('updTo') === S.upd) return; sessionStorage.setItem('updTo', S.upd); } catch (e) { return; } // مرة وحدة لكل نسخة
+  location.reload();
+}
+/** نسأل الموقع عن نسخة جديدة، ونقرأ النسخة الجاهزة من الكاش (لو فاتت الرسالة والتطبيق نايم) */
+var updAt = 0;
+function updCheck() {
+  if (!window.NIDD_V || !('serviceWorker' in navigator)) return;
+  if (window.caches) caches.keys().then(function (ks) {
+    var v = ks.filter(function (k) { return k.indexOf('nidd-') === 0; }).map(function (k) { return k.slice(5); });
+    if (v.length === 1 && v[0] !== window.NIDD_V) { S.upd = v[0]; updTry(); }
+  }).catch(function () {});
+  if (Date.now() - updAt < 60000) return;
+  updAt = Date.now();
+  navigator.serviceWorker.getRegistration('/').then(function (r) { if (r) return r.update(); }).catch(function () {});
+}
+updBar = updTry; // بدل شريط الخمس ثواني
+// نرد على الـ Service Worker: «أنا أتحدث لحالي»، فما يحمّل الصفحة وسط تمرين
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.nidd === 'updated' && e.ports && e.ports[0]) e.ports[0].postMessage('self'); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') updCheck(); });
+window.addEventListener('pageshow', updCheck);
+setInterval(function () { if (document.visibilityState === 'visible') { updCheck(); updTry(); } }, 120000);
+
+/* ===================== v4.1.3: صفحة التثبيت ===================== */
+/** وش نعرض لهذا الجوال: app يعني مثبّت، وما تطلع الصفحة */
+function instKind(ua, o) {
+  o = o || {};
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && o.touch > 1), and = /Android/i.test(ua);
+  if (o.standalone) return 'app';
+  var inapp = /Snapchat|Instagram|BytedanceWebview|musical_ly|TikTok|FBAN|FBAV|FB_IAB|Twitter|; wv\)/i.test(ua) || (ios && !/Safari\//.test(ua));
+  if (ios) {
+    if (inapp) return /Instagram/i.test(ua) ? 'ios-insta' : 'ios-inapp';
+    if (/CriOS|FxiOS|EdgiOS|OPT\//.test(ua)) return 'ios-other';
+    var v = ua.match(/Version\/(\d+)/);
+    return v && +v[1] >= 26 ? 'ios-26' : 'ios';
+  }
+  if (and) return inapp ? 'and-inapp' : o.prompt ? 'and' : 'and-menu';
+  return 'desk';
+}
+function instNeed() {
+  if (!HOSTED || S.instSkip || S.draft || S.queue.length) return '';
+  var k = instKind(UA, { touch: navigator.maxTouchPoints, standalone: standalone(), prompt: !!installEvt });
+  return k === 'app' || (k === 'desk' && S.token) ? '' : k;
+}
+var I_SVG = function (d) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+var I_DOT = I_SVG('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>'), I_SHARE = I_SVG('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),
+  I_ADD = I_SVG('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'), I_NAV = I_SVG('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>');
+function instView(k) {
+  var st = function (a) { return '<ol class="ins-c">' + a.map(function (x, i) { return '<li><b>' + (i + 1) + '</b><span>' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ol>'; };
+  var add = ['اختر «إضافة إلى الشاشة الرئيسية»', I_ADD], host = location.host, sub = 'ثبّته بخطوات بسيطة', b = '';
+  if (k === 'ios-26') b = st([['اضغط النقاط تحت', I_DOT], ['اختر «مشاركة»', I_SHARE], add]) + '<p class="ins-n">ما لقيت «إضافة»؟ انزل تحت في القائمة.</p>';
+  else if (k === 'ios') b = st([['اضغط زر المشاركة تحت', I_SHARE], ['انزل تحت في القائمة', I_DOT], add]);
+  else if (k === 'ios-other') b = st([['اضغط زر المشاركة فوق', I_SHARE], ['انزل تحت في القائمة', I_DOT], add]);
+  else if (k === 'ios-inapp') { sub = 'باقي خطوة: افتحه في سفاري'; b = '<a class="ins-b" href="x-safari-https://' + host + '/">افتح في سفاري</a><p class="ins-n">إذا ما فتح:</p>' + st([['اضغط النقاط أو زر المشاركة', I_DOT], ['اختر «فتح في المتصفح»', I_NAV]]); }
+  else if (k === 'ios-insta') { sub = 'باقي خطوة: افتحه في المتصفح'; b = st([['اضغط النقاط فوق', I_DOT], ['اختر «فتح في المتصفح الخارجي»', I_NAV]]); }
+  else if (k === 'and') { sub = 'بضغطة وحدة'; b = '<button class="ins-b" data-act="install">ثبّت نِدّ</button>'; }
+  else if (k === 'and-menu') b = st([['اضغط النقاط الثلاث في المتصفح', I_DOT], ['اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»', I_ADD]]);
+  else if (k === 'and-inapp') { sub = 'باقي خطوة: افتحه في كروم'; b = '<a class="ins-b" href="intent://' + host + '/#Intent;scheme=https;package=com.android.chrome;end">افتح في كروم</a><p class="ins-n">إذا ما فتح، اضغط النقاط واختر «فتح في المتصفح».</p>'; }
+  else { sub = 'صوّر الباركود بجوالك'; b = '<div class="ins-q"><img src="/img/qr.png" width="190" height="190" alt="باركود نِدّ"></div><button class="ins-l" data-act="instSkip">عندي حساب، دخول من الكمبيوتر</button>'; }
+  var copy = /inapp|insta|menu/.test(k) ? '<button class="ins-l" data-act="instCopy">انسخ الرابط</button>' : '';
+  return '<main class="ins"><div class="ins-h">' + logo(34) + '<b>نِدّ</b></div><h1>تمرينك وأكلك<br>وتطورك في جوالك</h1><p class="ins-s">' + sub + '</p>' + b + copy +
+    (k === 'desk' ? '' : '<p class="ins-n">بعد التثبيت افتح نِدّ من شاشتك، وسجّل أو ادخل من داخله.</p>') +
+    (S.cfgWa ? '<a class="ins-l" href="https://wa.me/' + esc(S.cfgWa) + '?text=' + encodeURIComponent('السلام عليكم، ما ضبط معي تثبيت نِدّ') + '">ما ضبط معك؟ كلمنا واتساب</a>' : '') + '</main>';
+}
+ACT.instSkip = function () { S.instSkip = 1; render(); };
+ACT.instCopy = function () { var u = location.origin; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('انتسخ الرابط. الصقه في المتصفح'); }, function () { toast(u); }); };
+var renderApp = render;
+render = function () {
+  var k = instNeed();
+  if (!k) { var o = $('ins'); if (o) o.remove(); document.documentElement.classList.remove('ins-on'); var z = renderApp.apply(this, arguments); setTimeout(updTry, 0); return z; }
+  var e = $('ins'); if (!e) { e = document.createElement('div'); e.id = 'ins'; document.body.appendChild(e); }
+  document.documentElement.classList.add('ins-on');
+  var h = instView(k); if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; }
+  if (S.cfgWa === undefined) { S.cfgWa = ''; call('config', {}, { quiet: true }).then(function (c) { S.cfgWa = (c && c.whatsapp) || ''; render(); }).catch(function () {}); }
+};
+window.addEventListener('beforeinstallprompt', function () { setTimeout(render, 0); });
+
+/* ===================== v4.1.3: إصلاحات الفحص الشامل (1 يناير) ===================== */
+/** الأرقام العربية والفاصلة في كل خانات الأرقام. السالب يبقى عشان ينرفض */
+function numTxt(v) { return String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[٫,،]/g, '.').replace(/\s/g, ''); }
+function numFix(root) { [].forEach.call(root.querySelectorAll ? root.querySelectorAll('input[type=number]') : [], function (e) { var v = e.value; if (!e.getAttribute('inputmode')) e.setAttribute('inputmode', 'numeric'); e.type = 'text'; e.setAttribute('data-num', '1'); e.value = v; }); }
+new MutationObserver(function (L) { L.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.matches('input[type=number]')) numFix(n.parentNode); else numFix(n); } }); }); }).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('input', function (e) {
+  var el = e.target; if (!el || el.tagName !== 'INPUT' || !(el.dataset.num || /^(rowW|rowR|mW|mR)$/.test(el.dataset.bind || ''))) return;
+  var v = numTxt(el.value); if (v !== el.value) el.value = v;
+}, true);
+/** السعرات: «1,200» = ألف ومئتين. والسالب مرفوض */
+numIn = function (v, big) {
+  var s = String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/٬/g, '').trim();
+  if (/^[-−]/.test(s)) return null;
+  if (big && /^\d{1,3}([.,٫،]\d{3})+(\D|$)/.test(s)) s = s.replace(/[.,٫،]/g, '');
+  s = s.replace(/[٫,،]/g, '.').replace(/[^\d.]/g, ''); return s === '' || isNaN(+s) ? null : +s;
+};
+lgVal = function (k) { var e = $('lg_' + k); return e ? numIn(e.value, k === 'k') : null; };
+
+/* ---------- الأكل: المحرك الجديد ---------- */
+Object.assign(MEAL_NM, { x1: 'وجبة خفيفة العصر', x2: 'وجبة خفيفة بالليل' }); Object.assign(MEAL_HR, { x1: 18, x2: 23 });
+function fdOpts(t) { var pr = foodPrefs(); return { date: t, no: pr.no, grp: pr.grp, sel: (LS.get('foodSel', {}) || {})[t] || {}, once: (LS.get('foodOnce', {}) || {})[t] || {} }; }
+ACT.foodSwap = function (el) {
+  var mk = el.dataset.m, t = ymd(), d = foodDay(t);
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">بدّل ' + MEAL_NM[mk] + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="xs mut" style="margin:0">يومك يبقى على نفس السعرات والبروتين، وممكن تتغير كميات باقي الوجبات.</p><div id="swL" class="center mut">نجهّز لك البدائل…</div></div>');
+  setTimeout(function () {
+    var b = $('swL'); if (!b) return; var L = FoodX.swaps(d.f, fdOpts(t), mk); L = L.slice(0, 14); S.swp = {}; L.forEach(function (x) { S.swp[x.id] = x.sel; });
+    b.className = ''; b.innerHTML = L.length ? L.map(function (r) { return '<button class="list-item" data-act="foodPick" data-m="' + mk + '" data-id="' + r.id + '"><div class="grow"><div class="b">' + esc(r.name) + '</div><div class="xs mut">' + r.tot.k + ' سعرة · بروتين ' + r.tot.p + ' · كارب ' + r.tot.c + ' · دهون ' + r.tot.fa + '</div></div>' + ic('chevron-left', 'mut') + '</button>'; }).join('') : '<p class="sm mut">ما فيه بديل يضبط يومك مع اللي استبعدته.</p>';
+  }, 60);
+};
+ACT.foodPick = function (el) { var t = ymd(), a = {}; a[t] = (S.swp || {})[el.dataset.id] || {}; a[t][el.dataset.m] = el.dataset.id; LS.set('foodSel', a); S.fdMemo = null; closeSheet(); foodSaved(); render(); };
+var sitOld = ACT.sitGo;
+ACT.sitGo = function (el) { var o = Food.situation, f = foodDay(ymd()).f; Food.situation = function (k, t, q) { q.date = ymd(); return FoodX.situation(k, f, q); }; try { sitOld(el); } finally { Food.situation = o; } };
+['foodNever', 'foodGrp', 'foodUnNo', 'foodOnce'].forEach(function (k) { var o = ACT[k]; ACT[k] = function (el, ev) { S.fdMemo = null; return o(el, ev); }; });
+
+/* ---------- سؤال الحساسية ---------- */
+function algChips(g, act) { return '<div class="chips" style="flex-wrap:wrap">' + Food.GROUPS.map(function (x) { var on = g.indexOf(x[0]) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-g="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+var ALG_N = 'نشيلها من جدول أكلك. إذا حساسيتك شديدة، اقرأ مكونات أي منتج قبل تاكله، واتبع كلام طبيبك.';
+var obStepsOld = obSteps;
+obSteps = function () { var a = obStepsOld(), i = a.indexOf('plan'); if (S.ob && !S.ob.edit && !S.ob.mig && a.indexOf('data') >= 0 && a.indexOf('hplan') < 0 && i > 0) { a = a.slice(); a.splice(i, 0, 'alg'); } return a; };
+var obOld = SC.onboard;
+SC.onboard = function () {
+  var o = S.ob, st = o && obSteps(); if (!o || st[o.step - 1] !== 'alg') return obOld();
+  var n = o.step, tt = st.length - 1, on = (o.alg || []).length;
+  return '<div class="v-ob"><div class="ob-top"><button class="icon-btn" data-act="obBack" aria-label="رجوع">' + ic('arrow-right') + '</button><div class="ob-dots">' + st.slice(0, tt).map(function (x, i) { return '<i class="' + (i + 1 < n ? 'd' : i + 1 === n ? 'c' : '') + '"></i>'; }).join('') + '</div><span class="vt-l">' + n + ' من ' + tt + '</span></div>' +
+    '<div class="ob-body"><h1 class="ob-h">فيه شي ما تاكله أو عندك حساسية منه؟</h1><p class="vt-l">' + ALG_N + '</p>' + algChips(o.alg || [], 'obAlg') + '</div><div class="ob-foot"><button class="v-btn" data-act="obNext">' + (on ? 'التالي' : 'ما عندي، التالي') + '</button></div></div>';
+};
+ACT.obAlg = function (el) { var a = S.ob.alg = S.ob.alg || [], i = a.indexOf(el.dataset.g); if (i >= 0) a.splice(i, 1); else a.push(el.dataset.g); render(); };
+var obFinOld = ACT.obFinish;
+ACT.obFinish = function (el, ev) { var a = S.ob && S.ob.alg, r = obFinOld(el, ev); if (a) { LS.set('algOk', 1); if (a.length) setTimeout(function () { algSave(a); }, 0); } return r; };
+/** الحساسية ما تضيع: تبقى محفوظة في الجوال (algWait) لين نتأكد إنها وصلت لبيانات الحساب */
+function algSave(g) {
+  LS.set('algWait', g); S.fdMemo = null; if (S.boot && S.boot.settings) { S.boot.settings.foodGrp = g; setBoot(S.boot); }
+  call('saveFood', { grp: g }, { quiet: true }).catch(function () {});
+}
+function algHas(g) { var c = ((S.boot || {}).settings || {}).foodGrp || []; return g.every(function (x) { return c.indexOf(x) >= 0; }); }
+var prefsOld = foodPrefs;
+foodPrefs = function () { var p = prefsOld(), w = LS.get('algWait', null); if (w) { p.grp = Object.assign({}, p.grp); w.forEach(function (x) { p.grp[x] = 1; }); } return p; };
+setInterval(function () { var w = LS.get('algWait', null); if (!w || !S.boot || !S.boot.settings || S.ob || busyN) return; if (algHas(w)) { S.algOk2 = (S.algOk2 || 0) + 1; if (S.algOk2 > 2) { LS.del('algWait'); S.algOk2 = 0; } } else { S.algOk2 = 0; algSave(w); } }, 15000);
+['foodGrp'].forEach(function (k) { var o = ACT[k]; ACT[k] = function (el, ev) { var w = LS.get('algWait', null); if (w) { var st = S.boot.settings, c = (st.foodGrp || []).slice(); w.forEach(function (x) { if (c.indexOf(x) < 0) c.push(x); }); st.foodGrp = c; LS.del('algWait'); } return o(el, ev); }; });
+ACT.algNo = function () { LS.set('algOk', 1); render(); };
+ACT.algYes = function () { LS.set('algOk', 1); ACT.foodNoAsk(); render(); };
+var noAskOld = ACT.foodNoAsk;
+ACT.foodNoAsk = function () { noAskOld(); var p = document.querySelector('.sheet .vsheet > p'); if (p) p.textContent = 'عندك حساسية أو شي ما تحبه؟ اضغط عليه. ' + ALG_N; };
+var foodAlg = SC.food;
+SC.food = function () {
+  var h = foodAlg(), st = S.boot.settings || {}; if (h.indexOf('n-food') < 0) return h;
+  var f = null; try { f = foodDay(ymd()).f; } catch (e) {}
+  var g = f && f.guard ? '<div class="f-msg">' + GUARD_T[f.guard] + '</div>' : '', a = LS.get('algOk', 0) || (st.foodGrp || []).length ? '' : '<div class="card stack" id="algAsk"><b>عندك حساسية من أكل معيّن؟</b><div class="row" style="gap:8px"><button class="v-btn2" data-act="algYes">إيه، أحددها</button><button class="v-btn2" data-act="algNo">لا</button></div></div>';
+  return h.replace('<div class="f-act">', function (x) { return g + a + x; });
+};
+
+/* ---------- السعرات: حماية ---------- */
+var GUARD_T = { teen: 'عمرك أقل من 18، فسعراتك على احتياجك بدون تنقيص. إذا هدفك تنزل، خلها مع أخصائي تغذية.', under: 'وزنك أقل من الطبيعي لطولك، فسعراتك على احتياجك بدون تنقيص. يفيدك تراجع أخصائي تغذية.', bulk: 'وزنك الحين ما يحتاج سعرات زيادة. سعراتك على احتياجك، وعضلك يزيد من التمرين والبروتين.' };
+var kcOld = kcalBody;
+kcalBody = function () { var f = kcalAt(S.kc); return (f && f.guard ? '<p class="sm" style="margin:0 0 8px">' + GUARD_T[f.guard] + '</p>' : '') + kcOld(); };
+
+/* ===================== v4.1.3: فيديو الأداء داخل التطبيق ===================== */
+/** رقم فيديو يوتيوب من الرابط، أو '' إذا كان بحث أو رابط ثاني */
+function ytId(u) { var m = String(u || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; }
+/** نافذة لحالها (مو openSheet) عشان ما تقفل «تعديل التمرين» المفتوحة تحتها */
+function vidOpen(url, name) {
+  vidClose();
+  var id = ytId(url), d = document.createElement('div'); if (!id) return false;
+  d.id = 'vid'; d.dataset.y = id;
+  d.innerHTML = '<div class="vid-c" role="dialog" aria-modal="true" aria-label="طريقة الأداء"><div class="vid-h"><b class="en">' + esc(name || '') + '</b><button class="vs-x" data-act="vidClose" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+    '<div class="vid-f"></div><p class="vid-n">يبدأ بدون صوت. الصوت من داخل الفيديو.</p>' +
+    '<a class="vid-o" data-out="1" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + ic('brand-youtube') + 'ما اشتغل؟ افتحه في يوتيوب</a></div>';
+  d.addEventListener('click', function (e) { if (e.target === d) vidClose(); });
+  document.body.appendChild(d); document.documentElement.classList.add('vid-on');
+  if (navigator.onLine === false) return vidFail('الفيديو يحتاج نت. ارجع له لما يرجع النت.');
+  var f = document.createElement('iframe');
+  f.title = 'طريقة الأداء'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin'; // يوتيوب يرفض التشغيل إذا ما عرف الموقع (خطأ 153)
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0&hl=ar&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+  f.onload = function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'vid', channel: 'widget' }), '*'); } catch (e) {} };
+  d.querySelector('.vid-f').appendChild(f);
+  d.querySelector('.vs-x').focus();
+  return true;
+}
+function vidClose() { var d = $('vid'); if (d) d.remove(); document.documentElement.classList.remove('vid-on'); }
+function vidFail(t) { var d = $('vid'); if (!d) return true; d.querySelector('.vid-f').innerHTML = '<div class="vid-e">' + ic('cloud-off') + '<span>' + t + '</span></div>'; d.classList.add('bad'); return true; }
+ACT.vidClose = vidClose;
+// أي رابط فيديو في التطبيق يفتح داخله. روابط البحث تبقى تفتح يوتيوب
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.out || !ytId(a.href)) return;
+  var h = a.closest('.hs-ex'), n = a.dataset.n || (h && h.querySelector('b') || {}).textContent || '';
+  if (vidOpen(a.href, n)) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+window.addEventListener('message', function (e) {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || !$('vid')) return;
+  var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+  if (m && m.event === 'onError') vidFail('صاحب الفيديو ما يسمح بتشغيله هنا.');
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('vid')) { e.stopImmediatePropagation(); vidClose(); } }, true);
+watchBtn = function (e, cls) { var v = ytId(videoUrl(e)); return '<a class="btn ' + (cls || 'dark') + '" href="' + esc(videoUrl(e)) + '" data-n="' + esc(e.name) + '" target="_blank" rel="noopener">' + ic(v ? 'player-play' : 'brand-youtube') + (v ? ' طريقة الأداء' : ' ابحث عنه في يوتيوب') + '</a>'; };
+ytBtn = function (v) { return v ? '<a class="yt-b" href="' + esc(v) + '" target="_blank" rel="noopener">' + ic('player-play') + 'طريقة الأداء</a>' : ''; };
+
+/* ===================== v4.1.3: بطاقة اليوم بعد التمرين ===================== */
+function setsAr(n) { return n === 1 ? 'مجموعة' : n >= 3 && n <= 10 ? 'مجموعات' : 'مجموعة'; }
+/** ملخص يوم: التمارين، والنشاطات، والأرقام الجديدة */
+function dayDone(t) {
+  var S0 = (S.boot.sessions || []).filter(function (x) { return x.date === t; }), L = S0.filter(function (x) { return x.dayId !== 'act'; }), P = S.boot.prs || {};
+  return { lift: L, act: S0.filter(function (x) { return x.dayId === 'act'; }), min: L.reduce(function (a, x) { return a + (+x.duration || 0); }, 0), sets: L.reduce(function (a, x) { return a + (+x.sets || 0); }, 0), pr: Object.keys(P).filter(function (k) { return P[k].wDate === t; }) };
+}
+var todayCardOld = todayCard;
+todayCard = function (h) {
+  var c = h.card || {}, D = dayDone(ymd()), hm = homeMode();
+  if (S.draft || S.af && S.af.start && !S.af.end || !D.lift.length || (c.type === 'train' && !c.done && !hm) || c.type === 'cardio' || c.type === 'sport') return todayCardOld(h);
+  var x = D.lift[0], tm = hm ? '' : nextTrainName(), st = [[D.min, 'دقيقة'], [D.sets, setsAr(D.sets)], [D.pr.length, D.pr.length > 2 ? 'أرقام جديدة' : 'رقم جديد']].filter(function (q) { return q[0] > 0; });
+  var one = D.pr.length === 1 ? exOf(D.pr[0]) : null;
+  return '<section class="tcard dn"><div class="dn-h"><span class="dn-i">' + ic('check') + '</span><div><div class="tc-title">خلصت تمرينك</div><div class="tc-sub">' + D.lift.map(function (q) { return '<span class="en">' + esc(q.dayName || '') + '</span>'; }).join(' · ') + '</div></div></div>' +
+    (st.length ? '<div class="dn-s">' + st.map(function (q) { return '<div><b class="en">' + fmtN(q[0]) + '</b><span>' + q[1] + '</span></div>'; }).join('') + '</div>' : '') +
+    (one ? '<div class="dn-l">' + ic('trophy') + '<span><bdi class="en">' + esc(one.name) + '</bdi> · <bdi>' + esc(Calc.prText(S.boot.prs[D.pr[0]], one)) + '</bdi></span></div>' : '') +
+    (tm ? '<div class="dn-l nx">' + ic('calendar') + '<span>بكرة <span class="en">' + esc(tm) + '</span></span></div>' : '') +
+    (hm ? '<button class="tc-ghost" data-act="go" data-to="hsess">شوف الجلسة</button>' : '<button class="tc-ghost" data-act="openSess" data-id="' + esc(x.id) + '"' + (x.pending ? ' data-pending="1"' : '') + '>شوف تمرينك</button>') + '</section>';
+};
+// الصورة والحركة ما تلزم بعد ما يخلص
+var homeDn = SC.home;
+SC.home = function () { var s = homeDn(); return s.indexOf('tcard dn') < 0 ? s : s.replace(/(<section class="tcard dn">)<span class="tc-im[^>]*><\/span>/, '$1'); };
+
+/* ===================== v4.1.3: شريط الشهر ===================== */
+function monthCard() {
+  var t = ymd(), m = S.mon || t.slice(0, 7), y = +m.slice(0, 4), mo = +m.slice(5, 7), n = new Date(y, mo, 0).getDate(), off = new Date(y, mo - 1, 1).getDay(), by = {}, first = t, hm = homeMode();
+  (S.boot.sessions || []).forEach(function (x) {
+    if (x.date < first) first = x.date; if (x.date.slice(0, 7) !== m) return;
+    var o = by[x.date] = by[x.date] || { i: 0, c: 0 }; if (x.dayId === 'act') o.c = 1; else { o.i = 1; if ((x.cardio || []).length) o.c = 1; }
+  });
+  var K = Object.keys(by), ni = K.filter(function (k) { return by[k].i; }).length, nc = K.filter(function (k) { return by[k].c; }).length, cells = '', i, k, o, w;
+  for (i = 0; i < off; i++) cells += '<i></i>';
+  for (i = 1; i <= n; i++) {
+    k = m + '-' + pad(i); o = by[k]; w = o ? (o.i && o.c ? 'b' : o.i ? 'i' : 'c') : k > t ? 'f' : '';
+    cells += o ? '<button class="' + w + (k === t ? ' t' : '') + '" data-act="monDay" data-d="' + k + '" aria-label="' + i + ' ' + Calc.MONTHS[mo - 1] + ': ' + (o.i ? (hm ? 'تمرين' : 'حديد') : '') + (o.i && o.c ? ' و' : '') + (o.c ? 'كارديو' : '') + '">' + i + '</button>' : '<span class="' + w + (k === t ? ' t' : '') + '">' + i + '</span>';
+  }
+  var arr = function (to, lb, icn, on) { return on ? '<button class="mo-a" data-act="monGo" data-m="' + to + '" aria-label="' + lb + '">' + ic(icn) + '</button>' : '<span class="mo-a"></span>'; };
+  var pv = mo === 1 ? (y - 1) + '-12' : y + '-' + pad(mo - 1), nx = mo === 12 ? (y + 1) + '-01' : y + '-' + pad(mo + 1);
+  return '<div class="card mo"><div class="mo-h">' + arr(pv, 'الشهر اللي قبله', 'chevron-left', first.slice(0, 7) < m) + '<div><b>' + Calc.MONTHS[mo - 1] + (y !== +t.slice(0, 4) ? ' <bdi>' + y + '</bdi>' : '') + '</b><span>' + (K.length ? 'تحركت ' + daysAr(K.length) : m === t.slice(0, 7) ? 'أول تمرين يلوّن يومه' : 'ما سجّلت شي') + '</span></div>' + arr(nx, 'الشهر اللي بعده', 'chevron-left', m < t.slice(0, 7)) + '</div>' +
+    '<div class="mo-g"><em>' + WD1.join('</em><em>') + '</em>' + cells + '</div>' +
+    (K.length ? '<div class="mo-l">' + (ni ? '<span><i class="i"></i>' + (hm ? 'تمرين' : 'حديد') + ' <bdi>' + ni + '</bdi></span>' : '') + (nc ? '<span><i class="c"></i>كارديو <bdi>' + nc + '</bdi></span>' : '') + '</div>' : '') + '</div>';
+}
+ACT.monGo = function (el) { S.mon = el.dataset.m; render(); };
+ACT.monDay = function (el) {
+  var k = el.dataset.d, D = dayDone(k), A = D.lift.concat(D.act), L = A.map(function (x) {
+    var act = x.dayId === 'act', hs = String(x.dayId).indexOf('h_') === 0, sub = (x.duration ? '<bdi>' + x.duration + '</bdi> دقيقة' : '') + (!act && +x.sets ? ' · <bdi>' + x.sets + '</bdi> ' + setsAr(+x.sets) : '');
+    var tag = act || hs ? 'div' : 'button';
+    return '<' + tag + ' class="list-item"' + (tag === 'button' ? ' data-act="monSess" data-id="' + esc(x.id) + '"' + (x.pending ? ' data-pending="1"' : '') : '') + '><div class="thumb" style="background:' + (act ? 'rgba(18,181,255,.14);color:#6FD2FF' : 'rgba(155,92,255,.16);color:#C3A0FF') + '">' + ic(act ? 'run' : 'barbell') + '</div><div class="grow" style="text-align:right"><div class="b ell' + (act || hs ? '' : ' en') + '">' + esc(x.dayName || 'تمرين') + '</div><div class="xs mut">' + sub + '</div></div>' + (tag === 'button' ? ic('chevron-left', 'mut') : '') + '</' + tag + '>';
+  }).join('');
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:20px">' + Calc.relDate(k, ymd()) + '</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><div class="col">' + L + '</div>' + (D.pr.length ? '<div class="dn-l">' + ic('trophy') + '<span>' + D.pr.map(function (q) { return '<span class="en">' + esc(exOf(q).name) + '</span>'; }).join('، ') + '</span></div>' : '') + '</div>');
+};
+ACT.monSess = function (el) { closeSheet(); ACT.openSess(el); };
+var pgMon = SC.progress;
+/** الشهر أول شي في «التقدم»، وبعده القائمة والرسمة */
+SC.progress = function () { var t = document.createElement('div'); t.innerHTML = pgMon(); var a = t.querySelector('.plan-cut') || t.querySelector('.topbar'); if (a) a.insertAdjacentHTML('afterend', monthCard()); return t.innerHTML; };
+
 start();
 })();
 </script>

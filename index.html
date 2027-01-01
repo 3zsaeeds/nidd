@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'b7e1d6a8';</script>
-  <script src="/config.js?v=b7e1d6a8"></script>
+  <script>window.NIDD_V = '2c3ed846';</script>
+  <script src="/config.js?v=2c3ed846"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -8396,7 +8396,6 @@ function instView(k) {
   else { sub = 'صوّر الباركود بجوالك'; b = '<div class="ins-q"><img src="/img/qr.png" width="190" height="190" alt="باركود نِدّ"></div><button class="ins-l" data-act="instSkip">عندي حساب، دخول من الكمبيوتر</button>'; }
   var copy = /inapp|insta|menu/.test(k) ? '<button class="ins-l" data-act="instCopy">انسخ الرابط</button>' : '';
   return '<main class="ins"><div class="ins-h">' + logo(34) + '<b>نِدّ</b></div><h1>تمرينك وأكلك<br>وتطورك في جوالك</h1><p class="ins-s">' + sub + '</p>' + b + copy +
-    (k === 'desk' ? '' : '<p class="ins-n">بعد التثبيت افتح نِدّ من شاشتك، وسجّل أو ادخل من داخله.</p>') +
     (S.cfgWa ? '<a class="ins-l" href="https://wa.me/' + esc(S.cfgWa) + '?text=' + encodeURIComponent('السلام عليكم، ما ضبط معي تثبيت نِدّ') + '">ما ضبط معك؟ كلمنا واتساب</a>' : '') + '</main>';
 }
 ACT.instSkip = function () { S.instSkip = 1; render(); };

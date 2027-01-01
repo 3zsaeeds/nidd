@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '9e15541a';</script>
-  <script src="/config.js?v=9e15541a"></script>
+  <script>window.NIDD_V = 'b7e1d6a8';</script>
+  <script src="/config.js?v=b7e1d6a8"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -2611,7 +2611,7 @@ var Food = (function () {
         if (c && share(c) > 0.25) { var add = Math.min(k / per(c.f).k, c.g * 1.5); c.g += add; notes.push('زدنا ' + F[c.f][0] + ' عشان توصل ' + (by === 'p' ? 'بروتينك' : 'سعراتك') + '.'); }
         else notes.push('ما لقينا شي نزيده بداله، جرّب «بدّل».');
       }
-      if (once[it.f]) notes.push('شلنا ' + F[it.f][0] + ' لهذي المرة.');
+      if (once[it.f]) notes.push('شلنا ' + F[it.f][0] + ' اليوم.');
       return false;
     });
     flex = items.filter(function (it) { return it.role === 'f'; })[0];
@@ -2885,7 +2885,7 @@ var FoodX = (function () {
   function situation(key, f, o) {
     var s = Food.SIT[key]; if (!s || !s.meals) return s && { key: key, name: s.name, sub: s.sub, tips: s.tips };
     var r = raw(f, Object.assign({}, o, { sit: key, sel: {}, once: {} })), z = { k: 0, p: 0, c: 0, fa: 0 }, L = { f: 1, h: 9, b: 0, l: key === 'ramadan' ? 2 : 1, x: 3, s: 4, d: 5, e: 8 };
-    if (!r.plan) return { key: key, name: s.name, sub: s.sub, tips: ['ما بقى وصفات تكفي يوم كامل بعد اللي استبعدته. خفّف «ما آكله».'].concat(s.tips) };
+    if (!r.plan) return { key: key, name: s.name, sub: s.sub, tips: ['ما بقى وصفات تكفي يوم كامل بعد اللي استبعدته. خفّف «ما أفضّل».'].concat(s.tips) };
     var ms = r.plan.meals.map(function (m) { var p = pick(m); Object.keys(z).forEach(function (k) { z[k] += p.tot[k]; }); return { o: L[m.m], name: m.label + (m.name !== m.label ? ': ' + m.name : ''), lines: p.lines, tot: p.tot, notes: [] }; }).sort(function (a, b) { return a.o - b.o; });
     return { key: key, name: s.name, sub: s.sub, meals: ms, tot: z, tips: s.tips };
   }
@@ -4122,7 +4122,7 @@ SC.food = function () {
       '<div class="fx-2"><button class="v-btn" data-act="ateT" data-m="' + nx.key + '">' + ic('check') + ' أكلتها</button><button class="v-btn2" data-act="foodSwap" data-m="' + nx.key + '">' + ic('arrows-exchange') + ' بدّلها</button></div></section>';
   } else nxHtml = '<div class="card center fx-all">' + ic('circle-check') + ' خلّصت وجبات اليوم. كفو!</div>';
   var rows = d.meals.filter(function (m) { return !nx || m.key !== nx.key; }).map(function (m) {
-    var r = m.pick; if (!r) return '<div class="fx-r"><span class="grow"><b>' + m.name + '</b><span class="xs mut d">ما بقى خيارات بعد الاستبعاد. خفّف «ما آكله».</span></span></div>';
+    var r = m.pick; if (!r) return '<div class="fx-r"><span class="grow"><b>' + m.name + '</b><span class="xs mut d">ما بقى خيارات بعد الاستبعاد. خفّف «ما أفضّل».</span></span></div>';
     var on = !!ate[m.key];
     return '<div class="fx-r' + (on ? ' on' : '') + '"><button class="fx-c" data-act="ateT" data-m="' + m.key + '" aria-label="' + (on ? 'ما أكلتها' : 'أكلتها') + '" aria-pressed="' + on + '">' + ic('check') + '</button>' +
       '<button class="grow plain fx-rb" data-act="tab" data-k="fdOpen" data-v="' + (open === m.key ? '' : m.key) + '"><b>' + m.name + '</b><span class="xs mut d">' + short(r) + '</span></button><span class="fx-rk en">' + fmtN(r.tot.k) + '</span></div>' +
@@ -4130,7 +4130,7 @@ SC.food = function () {
   }).join('');
   var adh = (S.boot.settings || {}).adh || {}, hr = new Date().getHours(), allAte = d.meals.every(function (m) { return !m.pick || ate[m.key]; });
   var adhQ = !adh[t] && (hr >= 17 || hr < 4 || allAte) ? '<section class="card fx-adh"><b>مشيت على جدولك اليوم؟</b><div class="tc-3">' + [['yes', 'أيوه'], ['almost', 'تقريباً'], ['no', 'لا']].map(function (x) { return '<button class="v-btn2" data-act="adh" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></section>' : '';
-  return topbar('جدول أكلك', { right: '<button class="icon-btn" data-act="foodNoAsk" aria-label="ما آكله">' + ic('ban') + '</button><span class="v-chip fx-today">اليوم</span>' }) +
+  return topbar('جدول أكلك', { right: '<button class="icon-btn" data-act="foodNoAsk" aria-label="ما أفضّل">' + ic('ban') + '</button><span class="v-chip fx-today">اليوم</span>' }) +
     '<div class="card fx-h">' + bar('السعرات', eat.k, f.kcal, '', 'k') + bar('البروتين', eat.p, f.protein, 'g', 'p') +
     (f.bonus ? '<p class="xs" style="margin:6px 0 0;color:var(--ok)">+' + f.bonus + ' سعرة: نص اللي حرقته في الكارديو اليوم (لأن هدفك تضخيم)</p>' : '') + '</div>' +
     vegNote + nxHtml + '<div class="card fx-list">' + rows + '</div>' + adhQ +
@@ -6878,8 +6878,8 @@ var ACT = {
   foodPick: function (el) { var a = LS.get('foodSel', {}) || {}, t = ymd(); a = a[t] ? a : {}; a[t] = a[t] || {}; a[t][el.dataset.m] = el.dataset.id; Object.keys(a).forEach(function (k) { if (k !== t) delete a[k]; }); LS.set('foodSel', a); closeSheet(); render(); },
   foodNo: function (el) {
     var fid = el.dataset.f, mk = el.dataset.m, nm = Food.FOODS[fid][0];
-    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما تاكل ' + esc(nm) + '؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
-      '<button class="v-btn" data-act="foodOnce" data-m="' + mk + '" data-f="' + fid + '">لهذي المرة</button><button class="v-btn2" data-act="foodNever" data-f="' + fid + '">ما آكله أبداً</button><p class="xs mut">إذا سعراته كثيرة نزيد المكوّن الأساسي في نفس الوجبة عشان توصل لهدفك.</p></div>');
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما تفضّل ' + esc(nm) + '؟</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div>' +
+      '<button class="v-btn" data-act="foodOnce" data-m="' + mk + '" data-f="' + fid + '">بس اليوم</button><button class="v-btn2" data-act="foodNever" data-f="' + fid + '">دايم</button><p class="xs mut">إذا سعراته كثيرة نزيد المكوّن الأساسي في نفس الوجبة عشان توصل لهدفك.</p></div>');
   },
   foodOnce: function (el) { var a = LS.get('foodOnce', {}) || {}, t = ymd(); var b = {}; b[t] = a[t] || {}; b[t][el.dataset.m] = b[t][el.dataset.m] || {}; b[t][el.dataset.m][el.dataset.f] = 1; LS.set('foodOnce', b); closeSheet(); render(); },
   foodNever: function (el) {
@@ -6889,9 +6889,9 @@ var ACT = {
   },
   foodNoAsk: function () {
     var st = S.boot.settings || {}, g = st.foodGrp || [], no = st.foodNo || [];
-    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما آكله</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">استبعد مجموعة كاملة. أي وصفة فيها تتعدّل أو تنشال من خياراتك.</p><div class="chips" style="flex-wrap:wrap">' +
+    openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">ما أفضّل</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><p class="sm mut" style="margin:0">استبعد مجموعة كاملة. أي وصفة فيها تتعدّل أو تنشال من خياراتك.</p><div class="chips" style="flex-wrap:wrap">' +
       Food.GROUPS.map(function (x) { var on = g.indexOf(x[0]) >= 0; return '<button class="chip' + (on ? ' on' : '') + '" data-act="foodGrp" data-g="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      (no.length ? '<p class="sm b" style="margin:10px 0 4px">ما تاكلها أبداً</p><div class="chips" style="flex-wrap:wrap">' + no.map(function (f) { return Food.FOODS[f] ? '<button class="chip on" data-act="foodUnNo" data-f="' + f + '">' + esc(Food.FOODS[f][0]) + ' ' + ic('x') + '</button>' : ''; }).join('') + '</div>' : '') + '</div>');
+      (no.length ? '<p class="sm b" style="margin:10px 0 4px">ما تفضّلها دايم</p><div class="chips" style="flex-wrap:wrap">' + no.map(function (f) { return Food.FOODS[f] ? '<button class="chip on" data-act="foodUnNo" data-f="' + f + '">' + esc(Food.FOODS[f][0]) + ' ' + ic('x') + '</button>' : ''; }).join('') + '</div>' : '') + '</div>');
   },
   foodGrp: function (el) {
     var st = S.boot.settings, g = (st.foodGrp || []).slice(), k = el.dataset.g, i = g.indexOf(k);
@@ -8036,7 +8036,7 @@ SC.exercise = function (p) { return exOld(p).replace('class="ex-hero"', 'class="
 function noBack(s) { return s.replace(/<div class="topbar"><button class="icon-btn" data-act="back"[^>]*>.*?<\/button>/, '<div class="topbar nb">'); }
 var foodOld = SC.food;
 SC.food = function () {
-  var s = noBack(foodOld()).replace(' أكلتها</button>', ' تمّت</button>').replace('جدول أكلك</h2>', 'أكلي</h2>'), d = null; try { d = foodDay(ymd()); } catch (e) {}
+  var s = noBack(foodOld()).replace(' أكلتها</button>', ' أكلت</button>').replace('جدول أكلك</h2>', 'أكلي</h2>'), d = null; try { d = foodDay(ymd()); } catch (e) {}
   if (d && s.indexOf('class="fx-b"') >= 0) {
     var at = ateOf(ymd()), z = { k: 0, p: 0, c: 0, fa: 0 }, g = { k: 0, p: 0, c: 0, fa: 0 };
     d.meals.forEach(function (m) { if (!m.pick) return; Object.keys(z).forEach(function (q) { var v = +m.pick.tot[q] || 0; g[q] += v; if (at[m.key]) z[q] += v; }); });
@@ -8159,10 +8159,10 @@ SC.food = function () {
     L.innerHTML = d.meals.map(function (m) {
       if (nx && m.key === nx.key) return '';
       if (m.gone) return '<div class="fx-r gone"><span class="fx-c"></span><span class="grow fx-rb"><b><s>' + MEAL_NM[m.key] + '</s></b><span class="xs mut d">شلناه اليوم، أكلك وصّل سعراته</span></span><span class="fx-rk en"><s>' + fmtN(m.gone.tot.k) + '</s></span></div>';
-      var r = m.pick; if (!r) return '<div class="fx-r"><span class="grow"><b>' + MEAL_NM[m.key] + '</b><span class="xs mut d">ما بقى خيارات بعد الاستبعاد. خفّف «ما آكله».</span></span></div>';
+      var r = m.pick; if (!r) return '<div class="fx-r"><span class="grow"><b>' + MEAL_NM[m.key] + '</b><span class="xs mut d">ما بقى خيارات بعد الاستبعاد. خفّف «ما أفضّل».</span></span></div>';
       if (r.own) return own(lg.filter(function (x) { return x.id === r.log; })[0], 'بدل ' + MEAL_NM[m.key]);
       var on = !!at[m.key];
-      return '<div class="fx-r' + (on ? ' on' : '') + '"><button class="fx-c" data-act="ateT" data-m="' + m.key + '" aria-label="' + (on ? 'ما أكلتها' : 'تمّت') + '" aria-pressed="' + on + '">' + ic('check') + '</button><button class="grow plain fx-rb" data-act="tab" data-k="fdOpen" data-v="' + (open === m.key ? '' : m.key) + '"><b>' + MEAL_NM[m.key] + '</b><span class="xs mut d">' + esc(r.name) + '</span></button><span class="fx-rk en">' + fmtN(r.tot.k) + (m.was ? '<small>كان ' + fmtN(m.was) + '</small>' : '') + '</span></div>' +
+      return '<div class="fx-r' + (on ? ' on' : '') + '"><button class="fx-c" data-act="ateT" data-m="' + m.key + '" aria-label="' + (on ? 'ألغِ «أكلت»' : 'أكلت') + '" aria-pressed="' + on + '">' + ic('check') + '</button><button class="grow plain fx-rb" data-act="tab" data-k="fdOpen" data-v="' + (open === m.key ? '' : m.key) + '"><b>' + MEAL_NM[m.key] + '</b><span class="xs mut d">' + esc(r.name) + '</span></button><span class="fx-rk en">' + fmtN(r.tot.k) + (m.was ? '<small>كان ' + fmtN(m.was) + '</small>' : '') + '</span></div>' +
         (open === m.key ? '<div class="fx-rd"><div class="fx-d">' + foodTable(r, on ? '' : m.key) + '</div>' + (on ? '' : '<button class="v-chip" data-act="foodSwap" data-m="' + m.key + '">' + ic('arrows-exchange') + 'بدّلها</button>') + '</div>' : '');
     }).join('') + d.extra.map(function (x) { return own(x, 'زيادة على الجدول'); }).join('');
   }

@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = '3557b147';</script>
-  <script src="/config.js?v=3557b147"></script>
+  <script>window.NIDD_V = '01941768';</script>
+  <script src="/config.js?v=01941768"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -1449,6 +1449,13 @@ html.vid-on{overflow:hidden}
 .mo-g button,.mo-g span{height:36px;border:0;border-radius:11px;display:grid;place-items:center;font-family:inherit;font-size:14.5px;padding:0;box-sizing:border-box;color:#9AA3B5;background:#1D2334}.mo-g .f{background:none;color:#7F889D}
 .mo-g button{color:#fff;font-weight:600}.mo-g .i,.mo-l i.i{background:#7B3CFF}.mo-g .c,.mo-l i.c{background:#0A78AD}.mo-g .b{background:linear-gradient(135deg,#7B3CFF 50%,#0A78AD 50%)}.mo-g .t{box-shadow:0 0 0 2px #FF9A4D}
 .mo-l{display:flex;justify-content:center;gap:22px;margin-top:13px;font-size:15px}.mo-l span{display:flex;align-items:center;gap:7px}.mo-l i{width:13px;height:13px;border-radius:4px}
+</style>
+<style>
+/* v4.1.3: العزيمة على جدول اليوم */
+.sit-on{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2A1D36;border:1px solid #6B3FA0;border-radius:16px;padding:10px 14px;margin:0 0 12px;color:#fff;font-size:15.5px}
+.sit-on span{display:flex;align-items:center;gap:8px}.sit-on .ti{color:#D9C2FF;font-size:19px}
+.sit-off{background:none;border:0;color:#D9C2FF;font-family:inherit;font-size:14.5px;text-decoration:underline;padding:8px 0;min-height:40px}
+.vsheet .sit-btn{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
@@ -8584,6 +8591,47 @@ ACT.monSess = function (el) { closeSheet(); ACT.openSess(el); };
 var pgMon = SC.progress;
 /** الشهر أول شي في «التقدم»، وبعده القائمة والرسمة */
 SC.progress = function () { var t = document.createElement('div'); t.innerHTML = pgMon(); var a = t.querySelector('.plan-cut') || t.querySelector('.topbar'); if (a) a.insertAdjacentHTML('afterend', monthCard()); return t.innerHTML; };
+
+/* ===================== v4.1.3: «عندي ظرف» العزيمة تنطبق على جدول اليوم (اعتمدها عبدالعزيز 1 يناير 4:14 م) ===================== */
+FoodX.NM.e = 'العزيمة'; FoodX.ORD.splice(FoodX.ORD.indexOf('d'), 0, 'e');
+MEAL_NM.e = 'العزيمة'; MEAL_HR.e = 20;
+/** العزيمة مطبّقة على يوم t؟ الأحدث بين الجوال (foodSit) وسجل الأكل في الحساب (fd.sit) يغلب */
+function sitOn(t) {
+  var l = LS.get('foodSit', null), f = ((S.boot || {}).settings || {}).fd, lo = l && l.d === t ? l : null, so = f && f.d === t && f.sit != null ? { k: f.sit, at: +f.at } : null;
+  var w = lo && so ? (+lo.at >= so.at ? lo : so) : lo || so;
+  return !!(w && w.k === 'feast');
+}
+var fxDay = FoodX.day, fxSw = FoodX.swaps;
+FoodX.day = function (f, o) { if (o && !o.sit && sitOn(o.date)) o = Object.assign({}, o, { sit: 'feast' }); return fxDay(f, o); };
+FoodX.swaps = function (f, o, k) { if (o && !o.sit && sitOn(o.date)) o = Object.assign({}, o, { sit: 'feast' }); return fxSw(f, o, k); };
+var fdPackSit = fdPack;
+fdPack = function (t, at, d) { var o = fdPackSit(t, at, d); o.sit = sitOn(t) ? 'feast' : ''; return o; };
+/** يبدّل جدول اليوم. الاختيارات القديمة (بدّل، ما أفضّل لليوم) تنمسح لأن الوجبات تغيّرت */
+function sitSet(k) {
+  var t = ymd(), a = LS.get('foodSel', {}) || {}, b = LS.get('foodOnce', {}) || {};
+  delete a[t]; delete b[t]; LS.set('foodSel', a); LS.set('foodOnce', b);
+  LS.set('foodSit', { d: t, k: k, at: Date.now() }); S.fdMemo = null;
+}
+ACT.sitApply = function () {
+  sitSet('feast');
+  var d = foodDay(ymd());
+  if (!d || !d.meals.some(function (m) { return m.key === 'e'; })) { sitSet(''); return toast('ما قدرنا نطبّقها مع اللي استبعدته من أكلك'); }
+  closeSheet(); foodSaved(); render(); toast('طبّقنا العزيمة على جدول اليوم');
+};
+ACT.sitOff = function () { sitSet(''); closeSheet(); foodSaved(); render(); toast('رجع جدولك'); };
+var sitGoFeast = ACT.sitGo;
+ACT.sitGo = function (el) {
+  var r = sitGoFeast(el); if (el.dataset.k !== 'feast') return r;
+  var v = document.querySelector('.sheet .vsheet') || document.querySelector('#sheet .vsheet');
+  if (v) v.insertAdjacentHTML('beforeend', sitOn(ymd()) ? '<button class="v-btn2 sit-btn" data-act="sitOff">رجّع جدولي</button>' :
+    '<button class="v-btn sit-btn" data-act="sitApply">' + ic('check') + ' طبّقه على اليوم</button><p class="xs mut center" style="margin:8px 0 0">جدولك يتبدل لليوم بس، وبكرة يرجع</p>');
+  return r;
+};
+var foodSit = SC.food;
+SC.food = function () {
+  var h = foodSit(); if (h.indexOf('n-food') < 0 || !sitOn(ymd())) return h;
+  return h.replace('<div class="f-act">', function (x) { return '<div class="sit-on"><span>' + ic('confetti') + 'اليوم: عزيمة</span><button class="sit-off" data-act="sitOff">رجّع جدولي</button></div>' + x; });
+};
 
 start();
 })();

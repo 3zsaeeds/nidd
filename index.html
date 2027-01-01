@@ -34,8 +34,8 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-828x1792.png">
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash-750x1334.png">
-  <script>window.NIDD_V = 'd4208fb8';</script>
-  <script src="/config.js?v=d4208fb8"></script>
+  <script>window.NIDD_V = 'b27f2615';</script>
+  <script src="/config.js?v=b27f2615"></script>
   <script>
   (function () {
     if (window.NIDD_OS) {
@@ -6319,7 +6319,7 @@ SC.more = function () {
     groups.map(function (g) { var xs = g[1].filter(ok); return xs.length ? '<div class="menu-h">' + g[0] + '</div><div class="menu">' + xs.map(row).join('') + '</div>' : ''; }).join('') +
     '<div class="menu"><button data-act="logoutAsk" class="text-danger">' + ic('logout', 'mi') + '<span class="grow">تسجيل الخروج</span></button></div>' +
     '<div class="center xs mut more-plan">باقتك: ' + esc(pn) + (mp.until ? ' · لين ' + fmtDateAr(mp.until) : '') + (mp.next ? ' · بعدها ' + esc(mp.next.name) : '') + '</div>' +
-    '<div class="center xs mut"><span class="en">Nidd v4.1.3 · ' + (window.NIDD_V || '') + ' · All You Nidd</span></div>' + nav('more');
+    '<div class="center xs mut"><span class="en">Nidd v4.1.4 · ' + (window.NIDD_V || '') + ' · All You Nidd</span></div>' + nav('more');
 };
 
 SC.feedback = function () {
@@ -8631,6 +8631,65 @@ SC.food = function () {
   var h = foodSit(); if (h.indexOf('n-food') < 0 || !sitOn(ymd())) return h;
   return h.replace('<div class="f-act">', function (x) { return '<div class="sit-on"><span>' + ic('confetti') + 'اليوم: عزيمة</span><button class="sit-off" data-act="sitOff">رجّع جدولي</button></div>' + x; });
 };
+
+/* ===================== v4.1.4: تقرير PDF من أول ضغطة ===================== */
+/** نجهّز بيانات التقرير في الخلفية أول ما تتغيّر جلساتك أو وزنك، فلما يضغط يطلع التقرير على طول (المشاركة في الآيفون لازم تفتح بعد الضغطة مباشرة) */
+var PDF_C = null, PDF_B = null, PDF_T = 0;
+function pdfPer() { return myPlan().id === 'pro' ? 'all' : '30'; }
+function pdfKey() {
+  var b = S.boot || {}, bd = (b.body || []).slice(-1)[0] || {};
+  return pdfPer() + '|' + (b.sessions || []).filter(function (x) { return x.dayId !== 'act'; }).map(function (x) { return x.id + ':' + x.date + ':' + (x.sets || 0) + ':' + (x.volume || 0); }).join(',') + '|' + (bd.date || '') + ':' + (bd.weight || '');
+}
+function pdfFonts() { return document.fonts && document.fonts.load ? Promise.all(['800 58px Tajawal', '500 27px Tajawal', '700 27px Tajawal'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve(); }
+function pdfPre() {
+  if (!S.boot || !S.token || myPlan().id === 'free') return null;
+  var k = pdfKey(); if (PDF_C && PDF_C.k === k) return Promise.resolve(PDF_C.d);
+  if (PDF_B && PDF_B.k === k) return PDF_B.p;
+  var p = Promise.all([call('pdfData', { period: pdfPer() }, { quiet: true, timeout: 60000 }), pdfFonts()]).then(function (r) { PDF_C = { k: k, d: r[0] }; PDF_B = null; return r[0]; }, function (e) { PDF_B = null; throw e; });
+  PDF_B = { k: k, p: p }; return p;
+}
+/** نقص الفترة المطلوبة من البيانات الجاهزة (نفس حسبة السيرفر). null = ما تكفي */
+function pdfCut(d, per) {
+  var t = ymd(), from = per === '7' ? Calc.addDays(t, -6) : per === '30' ? Calc.addDays(t, -29) : '';
+  var ss = d.sessions.filter(function (s) { return !from || s.date >= from; }).slice(0, per === 'last' ? 1 : 30);
+  if (per === 'last' && !ss.length) return null;
+  if (per === 'all' && d.period !== 'all') return null;
+  return Object.assign({}, d, { period: per, sessions: ss, from: ss.length ? ss[ss.length - 1].date : (from || t), to: ss.length ? ss[0].date : t, more: per !== 'last' && ss.length === 30 });
+}
+function pdfFile(d) {
+  var blob = pdfBlob(pdfPages(d)), nm = 'nidd-report-' + (d.period === 'last' ? (d.sessions[0] || {}).date || ymd() : d.from + '_' + d.to) + '.pdf';
+  S._lastPdf = blob; return new File([blob], nm, { type: 'application/pdf' });
+}
+/** المشاركة تحتاج ضغطة حيّة. إذا راحت (التقرير تأخر)، نعرض زر «شارك التقرير» يفتحها فوراً */
+function pdfOut(f) {
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    if (navigator.userActivation && !navigator.userActivation.isActive) return pdfReady(f);
+    return navigator.share({ files: [f], title: 'تقرير نِدّ' }).catch(function (e) { if (e && e.name === 'NotAllowedError') pdfReady(f); });
+  }
+  var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast('نزّلنا تقريرك PDF');
+}
+function pdfReady(f) {
+  S._pdfF = f;
+  openSheet('<div class="v3 vsheet"><div class="vs-h"><b style="font-size:19px">تقريرك جاهز</b><button class="vs-x" data-act="closeSheet" aria-label="إغلاق">' + ic('x') + '</button></div><button class="v-btn" data-act="pdfShareNow">' + ic('share') + ' شارك التقرير</button></div>');
+}
+ACT.pdfShareNow = function () { var f = S._pdfF; closeSheet(); if (f) navigator.share({ files: [f], title: 'تقرير نِدّ' }).catch(function () {}); };
+pdfMake = function (period) {
+  var d = PDF_C && PDF_C.k === pdfKey() ? pdfCut(PDF_C.d, period) : null;
+  closeSheet();
+  if (d) { try { return pdfOut(pdfFile(d)); } catch (e) { return toast('ما قدرنا نجهّز التقرير، جرّب بعد شوي'); } }
+  toast('نجهّز تقريرك…');
+  return Promise.all([call('pdfData', { period: period }, { quiet: true, timeout: 60000 }), pdfFonts()]).then(function (r) { pdfOut(pdfFile(r[0])); })
+    .catch(function (e) { toast(e && e.message ? e.message : 'ما قدرنا نجهّز التقرير، جرّب بعد شوي'); });
+};
+// نجهّز بعد أي تغيير في الجلسات (بعد 3 ثواني هدوء)، وأول ما تنفتح قائمة التقرير
+var pdfRender = render;
+render = function () {
+  var z = pdfRender.apply(this, arguments);
+  if (S.boot && S.token && !S.draft && myPlan().id !== 'free' && !(PDF_C && PDF_C.k === pdfKey())) { clearTimeout(PDF_T); PDF_T = setTimeout(function () { var p = pdfPre(); if (p) p.catch(function () {}); }, 3000); }
+  return z;
+};
+var pdfSheetOld = pdfSheet;
+pdfSheet = function () { var p = pdfPre(); if (p) p.catch(function () {}); return pdfSheetOld(); };
 
 start();
 })();
